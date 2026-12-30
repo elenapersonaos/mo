@@ -924,24 +924,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .era-team .body-shape img{width:100%;height:auto;display:block;pointer-events:none}
 .era-team .role-ads{--x:50%;--y:0%}.era-team .role-social{--x:96%;--y:34%}.era-team .role-pages{--x:80%;--y:89%}.era-team .role-followup{--x:21%;--y:89%}.era-team .role-data{--x:3%;--y:35%}
 .era-team .mo-face{width:56%}
-.era-bottom,.flow-bar{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px auto 0;min-height:57px;font-size:clamp(16px,1.85vw,20px);letter-spacing:-.024em;color:var(--body)}
+.era-bottom{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px auto 0;min-height:57px;font-size:clamp(16px,1.85vw,20px);letter-spacing:-.024em;color:var(--body)}
 .era-bottom p{width:min(400px,85%);text-wrap:balance}
 #direct{border-top:1px solid var(--line)}
-.lead-map{text-align:center;min-width:0}
-.lead-map .tabs{margin-bottom:24px}
-.flow-box{padding:clamp(17px,3vw,32px) 4%;border:1px solid #dfe6f2;border-radius:26px;background:linear-gradient(135deg,#f5f7fa,#edf3ff);overflow:hidden;letter-spacing:-.02em}
-.flow-in{border-radius:17px;padding:13px 16px;box-shadow:0 6px 20px #2336510d;background:white;display:flex;text-align:left;gap:12px;align-items:center;width:fit-content;margin:auto;line-height:1.3}
-.flow-avatar{background:#e7e9ff;color:#3e4095;display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:50%;font-weight:700}
-.flow-in p{color:var(--body);font-size:15px;margin-top:3px}
-.flow-lines{display:block;width:100%;stroke:#819ac8;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1));stroke-linecap:round}
-.flow-lines path:last-child{display:none}.single .flow-lines path{display:none}.single .flow-lines path:last-child{display:block;stroke:var(--blue);stroke-width:3}
-.flow-out{display:flex;justify-content:space-around;align-items:center}
-.flow-out div{width:25%;line-height:1.2;font-size:clamp(13px,2vw,16px);font-weight:700;transition:opacity .26s,transform .45s var(--curve)}
-.flow-out span{display:grid;place-items:center;color:#526078;background:white;width:min(83%,58px);aspect-ratio:1;margin:0 auto 9px;border-radius:26%;box-shadow:0 3px 10px #253d6715}
-.flow-out div:first-child span{background:var(--blue);color:white}
-.single .flow-out div:first-child{transform:translateX(150%) scale(1.08)}
-.single .flow-out div:not(:first-child){opacity:0;transform:scale(.8)}
-.flow-bar{min-height:44px;font-size:clamp(16px,1.65vw,20px);color:var(--ink);margin-top:8px}
+#direct .wide{max-width:705px}
 #follow-up-chapter{background:white}
 #next.ml{background:#f6f7f9}
 .reply-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -984,8 +970,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .setup-steps p{font-size:16px;margin-top:6px;margin-bottom:0;text-wrap:pretty}
  .setup-illustration{margin:0}
  #shift .era-bottom{min-height:73px}
- #direct .wide{gap:23px}
- .flow-out svg{width:58%}
  .reply-switch button{min-height:44px}
  .recap-wrap{margin-top:25px}
  #how .offer-options{display:grid;grid-template-columns:1fr 1fr}
@@ -1009,7 +993,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:901px){#destination h2{font-size:min(3.78vw,44px)}}
 .era-team{inset:13.5%}
 #destination .phone-stage:before{inset:24% 0 0 -16%}
-.flow-lines path{stroke-dasharray:1 1}
 
 @media(prefers-reduced-motion:no-preference){
  .setup-steps.is-stacked{--in:0;--open:0}
@@ -1121,14 +1104,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #shift .era-track{margin-top:clamp(16px,2.2vw,32px)}
 #shift .era-track button{min-width:0}
 #shift .tr-result{max-width:475px;margin-inline:auto;text-wrap:balance}
-#direct .tr-compare{margin:1px auto 0;max-width:380px;min-height:2.9em;text-wrap:balance}
 @media(max-width:700px){
   #shift .tr-result{max-width:365px}
   #shift .era-track button{font-size:clamp(14px,4.2vw,18px)}
   #shift .era-object{margin-bottom:9px}
-  #direct .lead-map .tabs{margin-bottom:15px}
-  #direct .flow-bar{gap:3px;line-height:1.22}
-  #direct .flow-bar b{text-wrap:balance}
 }
 @media(max-width:370px){
   #shift .era-track button{font-size:13px}
@@ -1250,7 +1229,7 @@ main .brand-toggle>span:last-child{width:7px;height:7px;transform:rotate(45deg);
 main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679afa;outline-offset:3px}
 .week-preview .subbar{justify-content:flex-end}
 @media(min-width:901px){
- :is(#ads,#google,#direct) .example-picker{justify-content:flex-start}
+ :is(#ads,#google) .example-picker{justify-content:flex-start}
 }
 @media(max-width:900px){
  .first-picker{flex-direction:column;gap:10px;padding-top:14px}
@@ -1350,11 +1329,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 #follow-up-chapter .thread .jump{margin-top:10px}
 @media(max-width:900px){
  .mo-output{padding:16px}
- #feeds .mo-output,#direct .mo-output,#google .mo-output{max-width:550px;margin:0 auto}
+ #feeds .mo-output,#google .mo-output{max-width:550px;margin:0 auto}
  #feeds .ff-copy{max-width:550px}
  #destination .dest-chat{max-width:600px}
  #rivals .mo-output{margin-top:0}
- #direct .lead-map .tabs{flex-wrap:wrap}
 }
 @media(max-width:480px){
  .mo-output{padding:14px 10px;border-radius:19px}
@@ -1592,27 +1570,15 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <svg viewBox="0 0 100 30" fill="none" class="link-path" aria-hidden="true"><path d="M1 15h88" stroke="white" stroke-width="9"/><path d="M1 15h88" stroke="#2464e7" stroke-width="4" stroke-dasharray="7 6"/><path d="m80 4 14 11-14 11" stroke="#2464e7" stroke-width="5"/><circle r="7" cy="15" fill="#005aff" stroke="white" stroke-width="2"/></svg></div></div></article></div>
 </section>
 <section id="direct" class="chapter">
- <div class="wide duo">
-  <div>
+ <div class="wide centered">
    <div class="eyebrow">Contact forms</div>
    <h2>Can customers reach you when you’re busy?</h2>
    <p class="lead">Mo writes the questions for your website’s contact form. You add them and connect the form to your inbox. When a customer reaches out, you’ll know what they need before you reply.</p>
    <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-<div class="brief-chat"><span class="you">You</span><p id="flow-ask"></p></div>
-  </div>
+  <div class="brief-chat"><span class="you">You</span><p id="flow-ask"></p></div>
   <article class="mo-output" aria-label="Mo’s answer">
    <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><div id="flow-draft"><p></p></div></div></div>
-  <div class="lead-map">
-   <div class="tabs" role="group" aria-label="Compare ways to get in touch"><button type="button" data-source="0">Shared request</button><button data-source="1" type="button">Your page</button></div>
-   <div class="flow-box">
-    <div class="flow-in"><span class="flow-avatar">JM</span><div><b>Jamie M.</b><p></p></div></div>
-    <svg class="flow-lines" viewBox="0 0 400 98" fill="none" aria-hidden="true"></svg>
-    <div class="flow-out"></div>
-   </div>
-   <div class="flow-bar"><b id="flow-status"></b><span class="flow-control"></span></div>
-   <p class="fine tr-compare"></p>
-  </div>
-</article>
+  </article>
  </div>
 </section>
 
@@ -3558,7 +3524,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('DOMContentLoaded',()=>{
   const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
   const active=(sel,i)=>all(sel).forEach((el,n)=>el.setAttribute('aria-pressed',String(i===n)));
   const rise=(node,distance=10)=>{if(!reduced.matches)node.animate([
    {transform:'translateY('+distance+'px)',opacity:.3},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.22,1,.36,1)'})};
@@ -3629,33 +3594,10 @@ document.addEventListener('DOMContentLoaded',()=>{
    figure.append(q('[data-agent="'+role+'"] .body-shape').cloneNode(true));
    img.replaceWith(figure);
   });
-  const storeIcon='<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13v14h22V13M3 11l3-7h20l3 7c0 5-6 5-6 0 0 5-7 5-7 0 0 5-7 5-7 0 0 5-6 5-6 0Z"/><path d="m9 11 2-7m12 7-2-7m-5 0v7m-4 16v-9h8v9"/></svg>';
-  let mode=-1,online=false;
-  const diagram=q('.lead-map'),paths=q('.flow-lines');
-  paths.innerHTML=[50,150,250,350].map(x=>'<path pathLength="1" d="M200 3V22Q200 43 '+(200+Math.sign(x-200)*20)+' 43H'+(x-Math.sign(x-200)*20)+'Q'+x+' 43 '+x+' 63V95"/>').join('')+'<path pathLength="1" d="M200 3V95"/>';
-  const contacts=['You','Shop B','Shop C','Shop D'];
-  q('.flow-out').innerHTML=contacts.map(s=>'<div><span>'+storeIcon+'</span>'+s+'</div>').join('');
-  function route(i){
-   if(i===mode)return;mode=i;active('[data-source]',i);
-   diagram.classList.toggle('single',i===1);
-   q('#flow-status').textContent=i?'One message. Straight to you.':online?'Four listings to choose from.':'One request. Four companies.';
-   q('.tr-compare').textContent=i?'On your own page, Jamie can ask you directly.':online?'A marketplace can show Jamie several alternatives.':'Some sites send the same request to several businesses.';
-   all('.flow-out div').forEach((node,n)=>node.setAttribute('aria-hidden',String(i===1&&n!==0)));
-   rise(q('#flow-status'),4);
-  }
-  const leadPlayer=make('.lead-map','.flow-control','customer inquiry',8200,t=>{
-   const next=Number(t>3500);route(next);
-   paths.style.setProperty('--draw',ease((t-(next?3920:170))/920));
-  });
-  all('[data-source]').forEach((el,i)=>el.onclick=()=>{leadPlayer.cancel();route(i);paths.style.setProperty('--draw',1)});
   function campaign(b){
    const sample=examples[b.key];
-   online=b.key==='software'||b.key==='coffee';
    q('#flow-ask').textContent=sample.formAsk;
    q('#flow-draft p').textContent=sample.form;
-   q('.flow-in p').textContent=b.replies[b.key==='air'?2:0][1];
-   q('[data-source="0"]').textContent=online?'Marketplace':'Shared request';
-   mode=-1;route(1);
    all('.era-pic').forEach(el=>{
     el.style.backgroundColor=b.bg;el.style.backgroundImage=b.photos[0]?'url("'+b.photos[0]+'")':'none';
     el.textContent=b.photos[0]?'':'Briefly';
@@ -3673,7 +3615,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   campaign(window.moBrand);
   window.addEventListener('mo:brand',e=>{
    campaign(e.detail);
-   if(!reduced.matches){eraPlayer.replay();leadPlayer.replay()}
+   if(!reduced.matches){eraPlayer.replay()}
   });
  });
 })();
