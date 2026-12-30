@@ -976,7 +976,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #shift .era-bottom{min-height:73px}
  #direct .wide{gap:23px}
  .flow-out svg{width:58%}
- #setup .setup-control{display:block;margin-top:5px;text-align:right}
  .reply-switch button{min-height:44px}
  .recap-wrap{margin-top:25px}
  #how .offer-options{display:grid;grid-template-columns:1fr 1fr}
@@ -1001,6 +1000,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .era-team{inset:13.5%}
 #destination .phone-stage:before{inset:24% 0 0 -16%}
 .flow-lines path{stroke-dasharray:1 1}
+
+@media(prefers-reduced-motion:no-preference){
+ .setup-steps.is-stacked{--in:0;--open:0}
+ .setup-steps li{--delay:0s}
+ .setup-steps li:nth-child(2){--delay:.17s}
+ .setup-steps li:nth-child(3){--delay:.34s}
+ .setup-illustration{transition:transform .71s ease-out var(--delay),opacity .71s ease-out var(--delay)}
+ .tools-pair img{transition:rotate .72s ease-out .88s}
+ .setup-chat span{transition:scale .72s ease-out 1.74s}
+ .setup-art>div{transition:rotate .72s ease-out 2.6s,translate .72s ease-out 2.6s}
+}
 
 /* Separate and optional services. */
 :is(#google,#rivals){padding:clamp(50px,6vw,92px) 0}
@@ -1122,7 +1132,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #direct .tr-draft{margin:19px 0 5px;letter-spacing:-.02em}
 #flow-draft p{font-size:clamp(16px,1.45vw,20px);line-height:1.34}
 #direct .tr-compare{margin:1px auto 0;max-width:380px;min-height:2.9em;text-wrap:balance}
-#setup .setup-steps p strong{display:block;color:var(--ink);margin-bottom:8px;font-weight:600}
 @media(max-width:700px){
   #shift .tr-ask,#direct .tr-ask{padding:12px 16px}
   #shift .era-bottom{min-height:132px;margin:4px auto 7px;align-items:center}
@@ -1680,16 +1689,15 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   <h2>How do I run my first ad?</h2>
   <ol class="setup-steps">
    <li><div class="setup-illustration tools-pair"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTE2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNMjIuMjgxOSA5LjgyMTFhNS45ODQ3IDUuOTg0NyAwIDAgMC0uNTE1Ny00LjkxMDggNi4wNDYyIDYuMDQ2MiAwIDAgMC02LjUwOTgtMi45QTYuMDY1MSA2LjA2NTEgMCAwIDAgNC45ODA3IDQuMTgxOGE1Ljk4NDcgNS45ODQ3IDAgMCAwLTMuOTk3NyAyLjkgNi4wNDYyIDYuMDQ2MiAwIDAgMCAuNzQyNyA3LjA5NjYgNS45OCA1Ljk4IDAgMCAwIC41MTEgNC45MTA3IDYuMDUxIDYuMDUxIDAgMCAwIDYuNTE0NiAyLjkwMDFBNS45ODQ3IDUuOTg0NyAwIDAgMCAxMy4yNTk5IDI0YTYuMDU1NyA2LjA1NTcgMCAwIDAgNS43NzE4LTQuMjA1OCA1Ljk4OTQgNS45ODk0IDAgMCAwIDMuOTk3Ny0yLjkwMDEgNi4wNTU3IDYuMDU1NyAwIDAgMC0uNzQ3NS03LjA3Mjl6bS05LjAyMiAxMi42MDgxYTQuNDc1NSA0LjQ3NTUgMCAwIDEtMi44NzY0LTEuMDQwOGwuMTQxOS0uMDgwNCA0Ljc3ODMtMi43NTgyYS43OTQ4Ljc5NDggMCAwIDAgLjM5MjctLjY4MTN2LTYuNzM2OWwyLjAyIDEuMTY4NmEuMDcxLjA3MSAwIDAgMSAuMDM4LjA1MnY1LjU4MjZhNC41MDQgNC41MDQgMCAwIDEtNC40OTQ1IDQuNDk0NHptLTkuNjYwNy00LjEyNTRhNC40NzA4IDQuNDcwOCAwIDAgMS0uNTM0Ni0zLjAxMzdsLjE0Mi4wODUyIDQuNzgzIDIuNzU4MmEuNzcxMi43NzEyIDAgMCAwIC43ODA2IDBsNS44NDI4LTMuMzY4NXYyLjMzMjRhLjA4MDQuMDgwNCAwIDAgMS0uMDMzMi4wNjE1TDkuNzQgMTkuOTUwMmE0LjQ5OTIgNC40OTkyIDAgMCAxLTYuMTQwOC0xLjY0NjR6TTIuMzQwOCA3Ljg5NTZhNC40ODUgNC40ODUgMCAwIDEgMi4zNjU1LTEuOTcyOFYxMS42YS43NjY0Ljc2NjQgMCAwIDAgLjM4NzkuNjc2NWw1LjgxNDQgMy4zNTQzLTIuMDIwMSAxLjE2ODVhLjA3NTcuMDc1NyAwIDAgMS0uMDcxIDBsLTQuODMwMy0yLjc4NjVBNC41MDQgNC41MDQgMCAwIDEgMi4zNDA4IDcuODcyem0xNi41OTYzIDMuODU1OEwxMy4xMDM4IDguMzY0IDE1LjExOTIgNy4yYS4wNzU3LjA3NTcgMCAwIDEgLjA3MSAwbDQuODMwMyAyLjc5MTNhNC40OTQ0IDQuNDk0NCAwIDAgMS0uNjc2NSA4LjEwNDJ2LTUuNjc3MmEuNzkuNzkgMCAwIDAtLjQwNy0uNjY3em0yLjAxMDctMy4wMjMxbC0uMTQyLS4wODUyLTQuNzczNS0yLjc4MThhLjc3NTkuNzc1OSAwIDAgMC0uNzg1NCAwTDkuNDA5IDkuMjI5N1Y2Ljg5NzRhLjA2NjIuMDY2MiAwIDAgMSAuMDI4NC0uMDYxNWw0LjgzMDMtMi43ODY2YTQuNDk5MiA0LjQ5OTIgMCAwIDEgNi42ODAyIDQuNjZ6TTguMzA2NSAxMi44NjNsLTIuMDItMS4xNjM4YS4wODA0LjA4MDQgMCAwIDEtLjAzOC0uMDU2N1Y2LjA3NDJhNC40OTkyIDQuNDk5MiAwIDAgMSA3LjM3NTctMy40NTM3bC0uMTQyLjA4MDVMOC43MDQgNS40NTlhLjc5NDguNzk0OCAwIDAgMC0uMzkyNy42ODEzem0xLjA5NzYtMi4zNjU0bDIuNjAyLTEuNDk5OCAyLjYwNjkgMS40OTk4djIuOTk5NGwtMi41OTc0IDEuNDk5Ny0yLjYwNjctMS40OTk3WiIvPjwvc3ZnPg==" alt=""><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRDk3NzU3IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q2xhdWRlPC90aXRsZT48cGF0aCBkPSJtNC43MTQ0IDE1Ljk1NTUgNC43MTc0LTIuNjQ3MS4wNzktLjIzMDctLjA3OS0uMTI3NWgtLjIzMDdsLS43ODkzLS4wNDg2LTIuNjk1Ni0uMDcyOS0yLjMzNzUtLjA5NzEtMi4yNjQ2LS4xMjE0LS41NzA3LS4xMjE1LS41MzQzLS43MDQyLjA1NDYtLjM1MjIuNDc5Ny0uMzIxOC42ODYuMDYwOCAxLjUxNzkuMTAzMiAyLjI3NjcuMTU3OCAxLjY1MTQuMDk3MiAyLjQ0NjguMjU1aC4zODg2bC4wNTQ2LS4xNTc5LS4xMzM2LS4wOTcxLS4xMDMyLS4wOTcyTDYuOTczIDkuODM1NmwtMi41NS0xLjY4NzktMS4zMzU2LS45NzE0LS43MjI1LS40OTE4LS4zNjQzLS40NjE0LS4xNTc4LTEuMDA3OC42NTU3LS43MjI1Ljg4MDMuMDYwNy4yMjQ2LjA2MDcuODkyNS42ODYgMS45MDY0IDEuNDc1NCAyLjQ4OTMgMS44MzM2LjM2NDMuMzAzNS4xNDU3LS4xMDMyLjAxODItLjA3MjgtLjE2NC0uMjczMy0xLjM1MzktMi40NDY3LTEuNDQ1LTIuNDg5My0uNjQzNS0xLjAzMi0uMTctLjYxOTRjLS4wNjA3LS4yNTUtLjEwMzItLjQ2NzQtLjEwMzItLjcyODVMNi4yODcuMTMzNSA2LjY5OTcgMGwuOTk1Ny4xMzM2LjQxOS4zNjQyLjYxOTIgMS40MTQ3IDEuMDAxOCAyLjIyODIgMS41NTQzIDMuMDI5Ni40NTUzLjg5ODUuMjQyOS44MzE4LjA5MS4yNTVoLjE1Nzl2LS4xNDU3bC4xMjc1LTEuNzA2LjIzNjgtMi4wOTQ3LjIzMDctMi42OTU3LjA3ODktLjc1ODkuMzc2NC0uOTEwNy43NDY4LS40OTE4LjU4MjguMjc5My40Nzk3LjY4Ni0uMDY2OC40NDMzLS4yODUzIDEuODUxNy0uNTU4NiAyLjkwMjEtLjM2NDMgMS45NDI5aC4yMTI1bC4yNDI5LS4yNDI5Ljk4MzUtMS4zMDUzIDEuNjUxNC0yLjA2NDMuNzI4Ni0uODE5Ni44NS0uOTA0Ni41NDY0LS40MzExaDEuMDMyMWwuNzU5IDEuMTI5My0uMzQgMS4xNjU3LTEuMDYyNSAxLjM0NzgtLjg4MDQgMS4xNDE0LTEuMjYyOCAxLjctLjc4OTMgMS4zNi4wNzI5LjEwOTMuMTg4Mi0uMDE4MyAyLjg1MzUtLjYwNyAxLjU0MjEtLjI3OTQgMS44Mzk2LS4zMTU3LjgzMTguMzg4Ni4wOTEuMzk0Ni0uMzI3OC44MDc1LTEuOTY3LjQ4NTctMi4zMDcyLjQ2MTQtMy40MzY0LjgxMzYtLjA0MjUuMDMwNC4wNDg2LjA2MDcgMS41NDgyLjE0NTcuNjYxOC4wMzY0aDEuNjIxbDMuMDE3NS4yMjQ3Ljc4OTIuNTIyLjQ3MzYuNjM3Ni0uMDc5LjQ4NTctMS4yMTQyLjYxOTMtMS42MzkzLS4zODg2LTMuODI1LS45MTA3LTEuMzExMy0uMzI3OWgtLjE4MjJ2LjEwOTNsMS4wOTI5IDEuMDY4NiAyLjAwMzUgMS44MDkyIDIuNTA3NSAyLjMzMTQuMTI3NS41NzY4LS4zMjE4LjQ1NTQtLjM0LS4wNDg2LTIuMjAzOS0xLjY1NzUtLjg1LS43NDY4LTEuOTI0Ni0xLjYyMWgtLjEyNzV2LjE3bC40NDMyLjY0OTYgMi4zNDM2IDMuNTIxNC4xMjE0IDEuMDgwNy0uMTcuMzUyMS0uNjA3MS4yMTI1LS42Njc5LS4xMjE0LTEuMzcyMS0xLjkyNDZMMTQuMzggMTcuOTU5bC0xLjE0MTQtMS45NDI4LS4xMzk3LjA3OS0uNjc0IDcuMjU1Mi0uMzE1Ni4zNzAzLS43Mjg2LjI3OTMtLjYwNzEtLjQ2MTQtLjMyMTgtLjc0NjguMzIxOC0xLjQ3NTMuMzg4Ni0xLjkyNDYuMzE1Ny0xLjUzLjI4NTMtMS45MDA0LjE3LS42MzE0LS4wMTIxLS4wNDI1LS4xMzk3LjAxODItMS40MzI4IDEuOTY3Mi0yLjE3OTYgMi45NDQ2LTEuNzI0MyAxLjg0NTYtLjQxMjguMTY0LS43MTY0LS4zNzA0LjA2NjctLjY2MTguNDAwOC0uNTg4OSAyLjM4Ni0zLjAzNTcgMS40Mzg5LTEuODgyLjkyOS0xLjA4NjgtLjAwNjItLjE1NzloLS4wNTQ2bC02LjMzODUgNC4xMTY0LTEuMTI5My4xNDU3LS40ODU3LS40NTU0LjA2MDgtLjc0NjcuMjMwNy0uMjQyOSAxLjkwNjQtMS4zMTE0WiIvPjwvc3ZnPg==" alt=""></div>
-    <div><h3>Connect Mo.</h3><p>Use a compatible ChatGPT or Claude account with custom connectors and actions.</p><button class="jump" data-open="fit">Check my account <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+    <div><h3>Connect Mo.</h3><p>Connect Mo in ChatGPT or Claude. Your account must allow custom connectors and actions.</p><button class="jump" data-open="fit">Check my account <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
    </li>
    <li><div class="setup-illustration"><div class="setup-chat"><span></span><span></span><span></span></div><span class="mo-face"></span></div>
    <div><h3>Describe your offer.</h3><p id="setup-brief"></p></div>
    </li>
    <li><div class="setup-illustration setup-art"></div>
-    <div><h3>Choose what to run.</h3><p>Check the details. Upload your image and caption to Facebook or Instagram, set your budget and publish.</p></div>
+    <div><h3>Choose what to run.</h3><p>Check the ad. Upload the image and caption to Facebook or Instagram, set your budget and publish.</p></div>
    </li>
   </ol>
-  <span class="setup-control"></span>
  </div>
 </section>
 
@@ -3028,15 +3036,18 @@ document.addEventListener('DOMContentLoaded',()=>{
   goal=b().key==='software'&&i===2?2:b().close[5];
   prompt();if(i===3)field.focus();
  });
- const recap=q('.pass-recap');
  if(!reduced.matches && 'IntersectionObserver' in window){
-  recap.classList.add('is-stacked');
   const observer=new IntersectionObserver(entries=>{
-   if(!entries.some(e=>e.isIntersecting && e.intersectionRatio>=.38))return;
-   observer.disconnect();
-   recap.classList.remove('is-stacked');
+   for(const entry of entries){
+    if(!entry.isIntersecting || entry.intersectionRatio<.38)continue;
+    observer.unobserve(entry.target);
+    entry.target.classList.remove('is-stacked');
+   }
   },{threshold:.38,rootMargin:'-60px 0px -4% 0px'});
-  observer.observe(recap);
+  for(const target of [q('.pass-recap'),q('.setup-steps')]){
+   target.classList.add('is-stacked');
+   observer.observe(target);
+  }
  }
  scene('.closing-fan','.close-control','campaign recap',3300,t=>{
   const p=ease(progress(t,120,1040));q('.closing-fan').style.setProperty('--spread',p);
@@ -3614,19 +3625,6 @@ document.addEventListener('DOMContentLoaded',()=>{
    paths.style.setProperty('--draw',ease((t-(next?3920:170))/920));
   });
   all('[data-source]').forEach((el,i)=>el.onclick=()=>{leadPlayer.cancel();route(i);paths.style.setProperty('--draw',1)});
-  const how=make('.setup-steps','.setup-control','first campaign',4800,t=>{
-   all('.setup-illustration').forEach((el,n)=>{
-    const f=ease((t-170*n)/710);
-    el.style.setProperty('--in',f);
-    el.style.setProperty('--open',ease((t-880-n*860)/720));
-   });
-  });
-  const steps=all('#setup .setup-steps li');
-  steps[0].querySelector('p').textContent='Connect Mo in ChatGPT or Claude. Your account must allow custom connectors and actions.';
-  const result=steps[2].querySelector('p');
-  result.replaceChildren();
-  const caption=document.createElement('strong');
-  result.append(caption,document.createTextNode('Check the ad. Upload the image and caption to Facebook or Instagram, set your budget and publish.'));
   function campaign(b){
    const sample=examples[b.key];
    online=b.key==='software'||b.key==='coffee';
@@ -3647,13 +3645,12 @@ document.addEventListener('DOMContentLoaded',()=>{
    era=-1;
    setEra(previous<0?0:previous);
    q('#setup-brief').textContent='“'+sample.setup+'”';
-   caption.textContent='“'+sample.ad+'”';
    q('.setup-art').innerHTML=[2,0,1].map(i=>'<div>'+window.moArt(b,i)+'</div>').join('');
   }
   campaign(window.moBrand);
   window.addEventListener('mo:brand',e=>{
    campaign(e.detail);
-   if(!reduced.matches){eraPlayer.replay();leadPlayer.replay();how.replay()}
+   if(!reduced.matches){eraPlayer.replay();leadPlayer.replay()}
   });
  });
 })();
