@@ -597,8 +597,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 #social figcaption{padding:13px 15px;font-size:15px;line-height:1.4;letter-spacing:-.02em}
 @media(max-width:960px){#social .meme-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
- #social .meme-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
- #social figure{flex:0 0 90%;scroll-snap-align:start;min-width:0}
+ #social .meme-list{grid-template-columns:minmax(0,1fr);gap:16px}
+ #social .meme-list>figure:nth-child(n+3){display:none}
 }
 
 #social .meme-chat{width:min(100%,705px);margin:0 auto 24px}
@@ -1546,7 +1546,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   </div>
   <article class="mo-output" aria-label="Mo’s answer">
    <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="meme-reply">Let’s show Dad’s face when someone opens a window with the AC on. I’ll put Canyon Air on it so your name gets shared with the joke.</p></div></div>
-  <div class="meme-list" tabindex="0" role="region" aria-label="Sample memes"></div></article>
+  <div class="meme-list" role="region" aria-label="Sample memes"></div></article>
  </div>
 </section>
 
@@ -3291,7 +3291,6 @@ document.addEventListener('DOMContentLoaded',()=>{
       list.innerHTML=library[b.key].map((entry,i)=>
         '<figure><div class="meme-photo">'+artwork(i)+'</div><b style="background:'+b.color+'">'+b.name+'</b><figcaption>'+entry[3]+'</figcaption></figure>'
       ).join('');
-      list.scrollLeft=0;
     }
     render(brand);
     window.addEventListener('mo:brand',e=>render(e.detail));
