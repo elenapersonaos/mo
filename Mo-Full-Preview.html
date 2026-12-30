@@ -1013,8 +1013,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mx-ask .you{margin-bottom:4px;font-size:13px}
 .mx-outcome{font-size:clamp(16px,1.4vw,19px);line-height:1.4;letter-spacing:-.022em;color:#30343d;font-weight:550;text-wrap:pretty;margin:20px 0 0;border-left:3px solid var(--blue);padding:1px 0 1px 14px}
 .mx-tools{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px}
-.mx-tools .brand-toggle,.mx-clock{display:inline-flex;align-items:center}
-.mx-clock .mo-play{min-width:44px;min-height:44px}
+.mx-tools .brand-toggle{display:inline-flex;align-items:center}
 .mx-rival-demo,.mx-local-demo{width:100%;max-width:550px;justify-self:center}
 .mx-panel{border:1px solid #14295312;border-radius:24px;overflow:hidden;background:white;box-shadow:0 15px 44px -12px #20365526,0 2px 6px #1d324409;letter-spacing:-.022em;container-type:inline-size}
 .mx-map{width:100%;aspect-ratio:2.14;min-height:167px;position:relative;isolation:isolate;background:#e9edf0;overflow:hidden}
@@ -1055,7 +1054,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mx-sites button[aria-pressed=true]+button{border-top-color:transparent}
 .mx-sites button:hover{background:#f1f5fa}
 .mx-sites button span:last-child{color:#754000;background:#fff2d9;border-radius:20px;justify-self:end;padding:5px 7px;font-size:clamp(11px,3.15cqi,14px);font-weight:600}
-.mx-sites button[aria-pressed=true]:before{content:'';position:absolute;left:4%;bottom:0;width:92%;background:#1264f6;height:2px;transform:scaleX(var(--mx-read,0));transform-origin:left}
 .mx-quote{padding:4% 2% 3%;min-height:clamp(91px,22cqi,112px)}
 .mx-quote q{display:block;font-size:clamp(14px,3.6cqi,17px);line-height:1.31;margin-top:5px}
 .mx-idea{padding:5%;border-radius:14px;background:var(--mx-paper);color:var(--mx-brand)}
@@ -1270,7 +1268,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
  .first-picker{flex-direction:column;gap:10px;padding-top:14px}
  main .brand-toggle{margin-inline:auto}
  #rivals .mx-tools{position:relative;justify-content:center}
- #rivals .mx-clock{position:absolute;right:0}
 }
 #destination{padding-top:var(--room)}
 #destination .dest-intro{position:relative;z-index:2}
@@ -1640,9 +1637,9 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     <div class="mx-copy">
       <div class="eyebrow">Optional comparison · +$17</div>
       <h2 id="mx-rival-title">Why choose you over the next business?</h2>
-      <div class="mx-ask"><span class="you">You</span><p></p></div>
       <p class="lead">Send Mo three competitors’ websites. He compares them once and writes a headline that shows what makes you different.</p>
-      <div class="mx-tools"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button><span class="mx-clock"></span></div>
+      <div class="mx-ask"><span class="you">You</span><p></p></div>
+      <div class="mx-tools"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
     </div>
     <div class="mx-rival-demo">
       <div class="mx-panel mx-compare">
@@ -3732,8 +3729,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 };
     const rows = [...rivals.querySelectorAll('[data-site]')];
     const map = inMap('.mx-map'), query = inMap('.mx-query span');
-    const quote = inTable('.mx-quote'), insight = inTable('.mx-idea'), sites = inTable('.mx-sites');
-    const motion = matchMedia('(prefers-reduced-motion:reduce)');
+    const quote = inTable('.mx-quote'), insight = inTable('.mx-idea');
     const press = (buttons, n) => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
     let brand, item, cityIndex, siteIndex;
     function setBrand(b) {
@@ -3786,44 +3782,16 @@ document.addEventListener('DOMContentLoaded',()=>{
       quote.querySelector('span').textContent = site.toLowerCase() + '.example';
       quote.querySelector('q').textContent = words;
     }
-    const clamp = n => Math.max(0, Math.min(1, n));
-    const reveal = (el, ratio) => {
-      const left = (1 - clamp(ratio)) ** 3;
-      el.style.transform = 'translateY(' + (8 * left) + 'px)';
-      el.style.opacity = String(1 - .7 * left);
-    };
-    function drawTable(time, still) {
-      const step = Math.min(2, Math.floor(time / 3200));
-      const elapsed = time - 3200 * step;
-      excerpt(still ? 0 : step);
-      sites.style.setProperty('--mx-read', String(still ? 0 : clamp(elapsed / 2600)));
-      reveal(quote, still ? 1 : elapsed / 500);
-      // Keep the takeaway readable during the scan, then draw attention to it.
-      const accent = still ? 0 : Math.sin(Math.PI * clamp((time - 8850) / 1400));
-      insight.style.transform = 'scale(' + (1 + .025 * accent) + ')';
-      insight.style.boxShadow = '0 0 0 3px rgba(18,100,246,' + .45 * accent + ')';
-    }
     setBrand(window.moBrand || window.moPlan[0]);
     mapView(0);
-    const audit = window.moScene({
-      target: inTable('.mx-compare'), mount: inTable('.mx-clock'), label: 'competitor comparison',
-      duration: 12200, slim: true, render: drawTable
-    });
+    excerpt(0);
     towns.forEach((button, i) => button.addEventListener('click', () => mapView(i)));
-    rows.forEach((button, i) => button.addEventListener('click', () => {
-      audit.cancel();
-      drawTable(0, true);
-      excerpt(i);
-    }));
+    rows.forEach((button, i) => button.addEventListener('click', () => excerpt(i)));
     window.addEventListener('mo:brand', e => {
       if (!examples[e.detail?.key]) return;
       setBrand(e.detail);
       mapView(0);
-      if (motion.matches) {
-        drawTable(0, true);
-      } else {
-        audit.replay();
-      }
+      excerpt(0);
     });
   });
 })();
