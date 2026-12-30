@@ -457,8 +457,27 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 
 /* Inside each phone, size the feed relative to the width of that device. */
 #feeds{overflow:hidden;background:white;color:#131315;padding:var(--room) 0}
-.ff-layout{display:grid;grid-template-columns:43% 51%;grid-template-areas:'intro demo' 'payoff demo';gap:0 6%;align-items:center}
-.ff-copy{grid-area:intro;align-self:end}
+.ff-copy{text-align:center;margin-inline:auto}
+.ff-conversation{min-width:0;margin-inline:auto}
+@media(min-width:861px){
+ #feeds .ff-layout{max-width:1000px}
+ #feeds #ff-title{max-width:17em;margin:auto;font-size:clamp(44px,4.3vw,58px)}
+ #feeds .deck{max-width:660px;margin:16px auto 0;text-wrap:balance;font-size:clamp(18px,1.55vw,21px)}
+ #feeds .example-picker{justify-content:center;margin:20px auto 32px}
+ #feeds .ff-conversation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-areas:'ask demo' 'payoff demo';grid-template-rows:.8fr 1.2fr;gap:24px 6%;align-items:center;padding:clamp(24px,3vw,40px);border:1px solid #e4e8ef;border-radius:26px}
+ #feeds .ff-conversation .brief-chat{grid-area:ask;align-self:end;max-width:88%}
+ #feeds .ff-conversation .mo-output{display:contents}
+ #feeds .ff-payoff{width:100%;align-self:start;margin:0}
+ #feeds .ff-payoff strong{margin-bottom:10px}
+ #feeds .ff-demo{max-width:410px}
+ #feeds .ff-controls{margin-top:16px}
+ #feeds .ff-note{font-size:clamp(15px,8.6cqi,17px)}
+ #feeds .ff-answer{font-size:clamp(15px,9.5cqi,18px)}
+}
+@media(max-width:860px){
+ #feeds .ff-conversation{width:100%;max-width:550px}
+ #feeds .ff-conversation .mo-output{margin-top:18px}
+}
 #ff-title{font-size:clamp(41px,4.55vw,63px);letter-spacing:-.057em;text-wrap:balance;line-height:1.035}
 .ff-copy .deck,.ff-payoff{font-size:clamp(18px,1.59vw,22px);line-height:1.4;letter-spacing:-.023em;color:#515156;text-wrap:pretty}
 .ff-payoff{grid-area:payoff;align-self:start;margin-top:23px}
@@ -517,7 +536,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 .ff-note:after{position:absolute;left:50%;bottom:1px;transform:translate(-50%,50%) rotate(45deg);width:.85em;height:.85em;background:inherit;content:''}
 @media(max-width:860px){
  #feeds{padding:clamp(45px,7vw,76px) 0;scroll-margin-top:-42px}
- .ff-layout{display:flex;flex-direction:column;gap:18px;text-align:center}
+ .ff-layout{text-align:center}
  .ff-copy{width:100%}
  .ff-copy .brow{margin-bottom:10px}
  #ff-title{font-size:clamp(30px,8.7vw,50px);max-width:13em;margin-inline:auto}
@@ -532,14 +551,12 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
  .ff-controls .brand-toggle img,.ff-controls .brand-toggle .small-b{width:22px;height:22px}
  #feeds .ff-controls{gap:6px;justify-content:space-between}
  .ff-controls .ff-more{gap:3px}
- .ff-layout{gap:18px}
  .ff-note{font-size:clamp(12px,8.35cqi,13px)}
 }
 
 .ff-answer{display:grid;place-items:center;text-align:center;min-height:2.35em;margin:-3px 0 9px;font-size:clamp(14px,9.5cqi,21px);line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .ff-copy .deck{margin-top:14px}
 @media(max-width:370px){
- .ff-layout{gap:13px}
  .ff-note{padding-inline:3px}
  .ff-controls{flex-wrap:wrap}
 }
@@ -1233,7 +1250,7 @@ main .brand-toggle>span:last-child{width:7px;height:7px;transform:rotate(45deg);
 main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679afa;outline-offset:3px}
 .week-preview .subbar{justify-content:flex-end}
 @media(min-width:901px){
- :is(#ads,#feeds,#google,#direct) .example-picker{justify-content:flex-start}
+ :is(#ads,#google,#direct) .example-picker{justify-content:flex-start}
 }
 @media(max-width:900px){
  .first-picker{flex-direction:column;gap:10px;padding-top:14px}
@@ -1317,9 +1334,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 #week .mo-output{padding-bottom:8px}
 #social .meme-chat{margin-bottom:0}
 #social .mo-output>.brief-reply{max-width:705px}
-.ff-layout{grid-template-areas:'intro demo'}
-.ff-layout>.mo-output{grid-area:demo}
-.ff-copy{align-self:center}
 #shift .mo-output{overflow:hidden}
 #shift .mo-output>.era-bottom{min-height:122px;padding-right:36px}
 #shift .era-bottom .you{padding-right:0}
@@ -1492,9 +1506,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <h2 id="ff-title">Two potential customers. Two different questions.</h2>
       <p class="deck"></p>
       <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-    <div class="brief-chat"><span class="you">You</span><p>Mo, how can I reach people who care about different things?</p></div>
     </div>
-    <article class="mo-output" aria-label="Mo’s answer">
+    <div class="ff-conversation">
+      <div class="brief-chat"><span class="you">You</span><p>Mo, how can I reach people who care about different things?</p></div>
+      <article class="mo-output" aria-label="Mo’s answer">
     <div class="ff-payoff brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p><strong></strong><span></span></p></div></div>
     <figure class="ff-demo">
       <div class="ff-duo" id="ff-examples" role="img" aria-live="polite" aria-atomic="true" aria-label="Different customer questions and the ads that answer them">
@@ -1506,7 +1521,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
         <button type="button" class="ff-more" aria-controls="ff-examples">Show fresh ads <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
       </figcaption>
     </figure>
-</article>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -1514,7 +1530,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
  <div class="wide centered">
   <div class="eyebrow">One offer</div>
   <h2>Make the same promise everywhere.</h2>
-  <p class="lead tr-result">Tell Mo once. He drafts a matching ad, web page and reply. You choose what to publish and send.</p>
+  <p class="lead tr-result">Tell Mo once. He drafts a matching ad, web page and reply to your customers. You choose what to publish and send.</p>
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="shift-chat"><div class="brief-chat"><span class="you">You</span><p id="era-ask"></p></div>
   <article class="mo-output" aria-label="Mo’s answer"><div class="era-bottom brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="era-copy"><strong></strong><span></span></p></div><span class="era-control"></span></div>
