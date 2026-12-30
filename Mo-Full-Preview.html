@@ -584,6 +584,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
  #social figure{flex:0 0 90%;scroll-snap-align:start;min-width:0}
 }
 
+#social .meme-chat{width:min(100%,705px);margin:0 auto 24px}
+
 #next .ml-wrap{width:min(92%,720px);margin:auto;letter-spacing:-.025em}
 #next h2{max-width:650px;margin-inline:auto;text-wrap:balance}
 #next .lead{max-width:585px}
@@ -1476,7 +1478,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
    <p class="lead">A shared joke can reach people who don’t follow you. Tell Mo what makes your customers laugh. He turns it into a meme with your name on it.</p>
   </div>
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-  <div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s memes for <span data-name></span></b></div>
+  <div class="meme-chat">
+   <div class="brief-chat"><span class="you">You</span><p id="meme-ask">Mo, can you make a meme my customers would send to their dad?</p></div>
+   <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="meme-reply">Let’s show Dad’s face when someone opens a window with the AC on. I’ll put Canyon Air on it so your name gets shared with the joke.</p></div></div>
+  </div>
   <div class="meme-list" tabindex="0" role="region" aria-label="Sample memes"></div>
  </div>
 </section>
@@ -3282,9 +3287,19 @@ document.addEventListener('DOMContentLoaded',()=>{
       return '<span class="mm-art mm-'+look+'">'+markup+'</span>';
     };
 
+    const prompts={
+      air:['their dad','Let’s show Dad’s face when someone opens a window with the AC on.'],
+      tidy:['a friend with a dog','Let’s show the dog getting a head start on tomorrow’s shedding just as the cleaners leave.'],
+      lawn:['a dad who loves his lawn','Let’s show the golf course Dad sees after mowing one diagonal stripe.'],
+      coffee:['a friend who lives on coffee','Let’s show what “just one coffee” looks like by 7:24 a.m.'],
+      software:['a freelancer friend','Let’s show a skeleton waiting for feedback on a file the client needed yesterday.']
+    };
     const list=document.querySelector('.meme-list');
     function render(b){
       brand=b;
+      const [recipient,joke]=prompts[b.key];
+      document.querySelector('#meme-ask').textContent='Mo, can you make a meme my customers would send to '+recipient+'?';
+      document.querySelector('#meme-reply').textContent=joke+' I’ll put '+b.name+' on it so your name gets shared with the joke.';
       list.innerHTML=library[b.key].map((entry,i)=>
         '<figure><div class="meme-photo">'+artwork(i)+'</div><b style="background:'+b.color+'">'+b.name+'</b><figcaption>'+entry[3]+'</figcaption></figure>'
       ).join('');
