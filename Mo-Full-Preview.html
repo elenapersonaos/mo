@@ -455,40 +455,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 @media(max-width:360px){.matches span{font-size:12px}.matches{gap:7px}.reply-switch button{padding:8px 10px;font-size:12px}}
 
 
-#destination .dest-examples{display:flex;flex-wrap:wrap;gap:7px;max-width:340px;justify-content:center;margin:22px auto 0}
-#destination .dest-examples button{display:block;min-height:44px;padding:0 17px;border:1px solid #dce0e7;background:white;color:#53575e;border-radius:24px;font-size:14px;letter-spacing:-.02em;font-weight:700}
-#destination .dest-examples button[aria-pressed=true]{background:#17181a;color:white;border-color:#17181a}
-#destination .dest-examples button:focus-visible{outline:3px solid #075feb;outline-offset:2px}
-@media(max-width:360px){#destination .dest-examples button{padding-inline:11px;font-size:13px}}
-@media(min-width:901px){#destination .dest-examples{justify-content:flex-start;margin-left:0}}
-
-#destination .dest-body{min-width:0}
-.dest-comparison{margin-top:24px;position:relative;z-index:1}
-.dest-comparison table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:clamp(14px,1.1vw,16px);letter-spacing:-.02em;text-align:left;line-height:1.35}
-.dest-comparison th,.dest-comparison td{padding:13px 9px;vertical-align:top;text-align:left;border-bottom:1px solid #e3e6ed;overflow-wrap:break-word}
-.dest-comparison th:first-child{width:26%;padding-left:0}
-.dest-comparison thead th{font-size:1.08em;padding-top:10px}
-.dest-comparison thead th:last-child{border-radius:13px 13px 0 0;color:var(--blue)}
-.dest-comparison tr>:last-child{background:#f1f6ff;color:#16304b}
-.dest-comparison td:nth-child(2){color:#595e66}
-.dest-comparison tbody tr:last-child td:last-child{border-radius:0 0 13px 13px}
-.dest-comparison tbody tr:not(:nth-child(2)) td:last-child{font-weight:700}
 .dest-comparison i{display:inline-grid;width:17px;height:17px;place-items:center;background:#e6e9ee;color:transparent;border-radius:50%;font:700 12px Arial;vertical-align:middle;margin-right:5px}
 .dest-comparison .ready i{color:white;background:#16ac66}
-#destination .dest-comparison .subbar{justify-content:space-between;margin:6px 0 0;text-align:left}
-.dest-stage{font-size:14px;color:#505662;font-weight:700;letter-spacing:-.02em}
-@media(max-width:520px),(min-width:901px) and (max-width:1100px){
- .dest-comparison table,.dest-comparison thead,.dest-comparison tbody{display:block}
- .dest-comparison tr{display:grid;grid-template-columns:1fr 1fr}
- .dest-comparison thead th:first-child{display:none}
- .dest-comparison tbody th:first-child{grid-column:1/-1;width:auto;padding:11px 0 4px;border:0}
- .dest-comparison th,.dest-comparison td{padding:8px 9px}
- .dest-comparison tr>:nth-child(2){padding-left:0}
- .dest-comparison tr>:last-child{border-radius:9px}
-}
-@media(prefers-reduced-motion:no-preference){
- .dest-comparison i{transition:background .45s,color .45s}
-}
 
 /* Inside each phone, size the feed relative to the width of that device. */
 #feeds{overflow:hidden;background:white;color:#131315;padding:var(--room) 0}
@@ -579,56 +547,6 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
  .ff-controls{flex-wrap:wrap}
 }
 
-#social.mm-showcase{background:#fff;color:#161719;padding:clamp(48px,6vw,88px) 0}
-#social .mm-inner{width:min(92%,608px);margin:auto;letter-spacing:-.02em}
-#social .mm-inner [hidden]{display:none}
-#social #mm-title{font-size:clamp(34px,5vw,50px);line-height:1.035;text-align:center;letter-spacing:-.055em;text-wrap:balance;margin:0 auto}
-#social .mm-switch,#social .mm-switch button,#social .mm-user,#social .mm-actions,#social .mm-actions button,#social .mm-tools,#social .mm-save{display:flex;align-items:center}
-#social .mm-ask{margin:clamp(20px,3vw,30px) 0 0 auto;display:flex;align-items:baseline;gap:12px;width:fit-content;background:#eff5ff;border-radius:19px 19px 4px 19px;padding:14px 18px;color:#17191d;line-height:1.3;text-align:left;font-size:clamp(16px,2.3vw,19px);text-wrap:pretty}
-#social .mm-ask strong{font-size:.82em;color:#155cca}
-#social .mm-result,#social .mm-from{display:flex;align-items:center;gap:9px}
-#social .mm-result{margin:18px 0 13px;justify-content:space-between}
-#social .mm-from{margin:0;font-size:17px;letter-spacing:-.03em}
-#social .mm-from .mo-face{width:35px}
-#social .mm-switch{justify-content:center;gap:9px}
-#social .mm-why{margin:clamp(20px,3vw,29px) auto;text-wrap:balance;max-width:28em;text-align:center;font-size:clamp(18px,2.6vw,23px);line-height:1.24;color:#525965;letter-spacing:-.035em}
-#social .mm-why strong{color:#161719}
-@media(max-width:600px){
- #social .mm-result{flex-direction:column;align-items:flex-start;gap:11px;margin:12px 0}
- #social .mm-ask{padding:12px 15px;gap:9px}
- #social .mm-switch{align-self:center}
-}
-#social .mm-switch button{font-size:15px;gap:7px;padding:0 13px;border:1px solid #c6ccd5;border-radius:10px;min-height:43px;font-weight:500;color:#15171a;background:white}
-#social .mm-switch button[aria-pressed=true]{font-weight:700;background:#e9edf3;border-color:#e1e5ec}
-#social .mm-switch svg,#social .mm-actions svg{width:20px;height:20px;display:block}
-#social .mm-post{border-radius:14px;border:1px solid #d1d6de;box-shadow:0 2px 4px #12213a09;background:white;overflow:hidden;container-type:inline-size;display:flex;flex-direction:column}
-#social .mm-user{gap:10px;padding:12px 14px;font-size:clamp(14px,3.1cqi,16px)}
-#social .mm-index{color:#626770;margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}
-#social .mm-avatar{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;font-size:22px;font-weight:700;letter-spacing:-.065em}
-#social .mm-body{position:relative;aspect-ratio:1.62;overflow:hidden}
-#social .mm-feature,#social .mm-chat{position:absolute;inset:0}
-#social .mm-feature,#social .mm-shared,#social .mm-grid button{container-type:inline-size}
-#social .mm-actions{padding:0 7px;gap:1px}
-#social .mm-actions button{justify-content:center;gap:5px;min-height:42px;min-width:37px;font-size:13px;font-weight:650}
-#social [data-mm=save]{margin-left:auto}
-#social .mm-actions [aria-pressed=true] svg{fill:currentColor}
-#social .mm-actions [aria-pressed=true],#social .mm-actions [aria-expanded=true],#social .mm-active,#social .mm-actions button:hover{color:#1264f6}
-#social [data-view=instagram] [data-mm=like][aria-pressed=true]{color:#e42c4d}
-#social .mm-caption,#social .mm-comment{padding:0 14px 14px;font-size:clamp(14px,3.2cqi,16px);line-height:1.37}
-#social .mm-comment{color:#50545c}
-#social .mm-post[data-view=facebook] .mm-caption{order:-1}
-#social .mm-user{order:-2}
-#social [data-view=instagram] .mm-actions span,#social [data-mm=save] span{display:none}
-#social [data-view=facebook] .mm-actions button:not([data-mm=save]){flex:1}
-#social .mm-tools{justify-content:space-between;font-size:14px;color:#585e69;padding:3px 0 0}
-#social .mm-tools .mo-play{color:#1264f6;justify-content:end}
-#social .mm-grid-top h3{font-size:20px;letter-spacing:-.035em;margin:16px 0 11px}
-#social .mm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.45vw,12px)}
-#social .mm-grid button{border:1px solid #d6dbe1;background:white;position:relative;border-radius:7px;aspect-ratio:1;overflow:hidden;display:block;padding:0}
-#social .mm-grid button[aria-pressed=true]{outline:2px solid #1264f6;outline-offset:2px}
-#social .mm-grid button:hover{box-shadow:0 3px 10px #2222}
-#social .mm-grid button.mm-kept:after{content:'';position:absolute;right:6%;top:0;width:13%;height:19%;background:#1264f6;clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%)}
-#social .mm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #social .mm-art{position:absolute;inset:0;display:block;font-size:5cqi;letter-spacing:-.035em;text-align:center;line-height:1.06;font-weight:700;overflow:hidden;background:white;color:#141519}
 #social .mm-art img{display:block;width:100%;height:100%;object-fit:cover}
 #social .mm-art b{position:absolute;left:2%;width:96%;font-weight:750;top:5%;z-index:1}
@@ -636,9 +554,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 #social .mm-fur,#social .mm-plate,#social .mm-room,#social .mm-meet,#social .mm-note{color:white;text-shadow:0 .3cqi .7cqi #000c;-webkit-text-stroke:.51cqi #121212;paint-order:stroke fill}
 #social .mm-fur img{object-position:50% 16%}
 #social .mm-fur:after,#social .mm-room:after,#social .mm-plate:after{content:'';position:absolute;inset:0;background:linear-gradient(#0005,transparent 32% 65%,#0006)}
-#social .mm-grid .mm-art{font-size:6.45cqi}
 #social .mm-note i{position:absolute;right:14%;top:37%;width:53%;background:#fff5e4;box-shadow:0 1cqi 4cqi #17243a57;transform:rotate(-7deg);font:italic 4.3cqi/1.1 Georgia,serif;color:#402c28;text-shadow:none;-webkit-text-stroke:0;padding:3.4cqi 1cqi}
-#social .mm-grid .mm-note i{width:84%;font-size:6.6cqi;right:8%;top:45%}
 #social .mm-wait{font-size:4.15cqi}
 #social .mm-wait span{display:block;position:absolute;inset:23% 0 0;overflow:hidden}
 #social .mm-wait img{position:absolute;top:-38%;height:152%;object-fit:contain}
@@ -648,55 +564,27 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 #social .mm-latte em{position:absolute;bottom:7%;left:0;right:0;font-size:4.2cqi;color:white;font-style:normal;text-shadow:0 .4cqi 1cqi #000c;-webkit-text-stroke:.5cqi black;paint-order:stroke fill}
 #social .mm-latte i:nth-child(2) img{transform:scale(1.6)}
 #social .mm-latte i:nth-child(3) img{transform:scale(2.8)}
-#social .mm-grid .mm-latte{padding-top:26cqi}
 #social .mm-plate b:first-of-type{font-size:.9em}
 #social .mm-meet{display:flex;gap:.5cqi;font-size:4.3cqi}
 #social .mm-meet b,#social .mm-meet b+b{width:49%;left:0;top:auto;bottom:5%}
 #social .mm-meet b+b{left:51%}
 #social .mm-yard b{width:max-content;max-width:91%;left:50%;transform:translateX(-50%);padding:1.3cqi 2cqi;border-radius:1cqi;background:#fff;line-height:1.12}
 #social .mm-yard b+b{color:white;background:#121415}
-#social .mm-chat{background:linear-gradient(145deg,#f4f8ff,#e5edf9);pointer-events:none;letter-spacing:-.025em}
-#social .mm-group{font-size:4cqi;font-weight:700;margin-top:3cqi}
-#social .mm-sent{position:absolute;right:5%;width:44%;top:21%;border-radius:2.5cqi;background:#fff;overflow:hidden;box-shadow:0 .6cqi 2cqi #24345819}
-#social .mm-shared{position:relative;aspect-ratio:1.62}
-#social .mm-sent > b{display:flex;align-items:center;gap:1.25cqi;padding:1.3cqi 1.6cqi;font-size:3.6cqi;letter-spacing:-.035em;line-height:1.1}
-#social .mm-sent > b:before{content:attr(data-letter);display:grid;place-items:center;border-radius:50%;width:5.6cqi;aspect-ratio:1;font-size:3.4cqi;color:var(--mm-ink);background:var(--mm-paper)}
-#social .mm-blue,#social .mm-answer,#social .mm-save{position:absolute;line-height:1.2;max-width:42%;text-align:left;font-size:3.65cqi;padding:2cqi 2.5cqi;border-radius:3cqi;letter-spacing:-.025em;font-weight:600}
-#social .mm-blue{left:5%;top:23%;color:#fff;background:#1264f6;border-bottom-right-radius:.7cqi}
-#social .mm-answer{left:5%;top:51%;background:#fff;border-bottom-left-radius:.7cqi}
-#social .mm-save{right:5%;bottom:4%;background:#121518;color:white;font-size:3.1cqi;gap:1.1cqi;padding:1.3cqi 2.2cqi}
-#social .mm-save svg{width:3.3cqi;height:3.3cqi}
-@media(max-width:410px){#social [data-view=facebook] .mm-actions button{font-size:11px;gap:3px}#social .mm-actions svg{width:17px;height:17px}#social .mm-switch button{font-size:14px}}
-#social .mm-feature{isolation:isolate}
-#social .mm-chat{z-index:3}
-#social .mm-group{text-align:center}
-#social .mm-shared .mm-art{font-size:5cqi}
-#social .mm-shared .mm-art.mm-wait{font-size:4.15cqi}
-#social .mm-post button:focus-visible{outline-offset:-3px;border-radius:5px}
-
 #social .mm-meet span{height:100%;position:relative;flex:1;overflow:hidden}
 #social .mm-meet span img{position:absolute;top:0;left:50%;height:301%;width:auto;max-width:none;transform:translateX(-16.65%)}
 #social .mm-meet span+span img{transform:translate(-83.333%,-33.333%)}
-#social .mm-tools .mo-play{display:inline-flex;align-items:center;gap:7px;min-height:42px;font-size:14px;font-weight:650}
-#social .mm-tools .mo-play svg{width:24px;height:24px}
-#social .mm-grid button:focus-visible{outline:3px solid #1264f6;outline-offset:2px}
-#social .mm-grid button[aria-pressed=true]:focus-visible{box-shadow:inset 0 0 0 3px #fff,0 0 0 5px #1264f65e}
-#social .mm-post,#social .mm-ask{scroll-margin-top:80px}
-#social .mm-grid-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 0;border-top:1px solid #d8dce2;padding-top:16px}
-#social .mm-grid-top h3{margin:0;line-height:1.1}
-#social .mm-grid-top .brand-toggle{flex-shrink:0}
 #social .mm-meet b{padding-inline:1.3cqi;text-wrap:balance}
 #social .mm-art b{text-wrap:balance}
-#social .mm-grid .mm-wait{font-size:5.1cqi}
-#social .mm-grid .mm-wait span{top:30%}#social .mm-grid .mm-wait img{height:140%;top:-36%}
-#social .mm-grid .mm-meet{font-size:5.6cqi}
-#social .mm-grid .mm-yard{font-size:5.45cqi}
-#social .mm-grid .mm-yard b{max-width:94%;width:max-content}
-#social .mm-shared .mm-meet{font-size:4.3cqi}
-#social .mm-grid .mm-note i{top:38%;font-size:6.2cqi}
-@media (max-width:410px) {
- #social .mm-grid-top .brand-toggle{font-size:14px;gap:6px;padding-right:10px}
- #social .mm-grid-top h3{font-size:clamp(16px,4.65vw,19px)}
+
+#social .meme-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#social figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
+#social .meme-photo{aspect-ratio:1.62;position:relative;container-type:inline-size;overflow:hidden}
+#social figure>b{display:block;text-align:center;color:white;padding:6px;font-size:14px}
+#social figcaption{padding:13px 15px;font-size:15px;line-height:1.4;letter-spacing:-.02em}
+@media(max-width:960px){#social .meme-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ #social .meme-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+ #social figure{flex:0 0 90%;scroll-snap-align:start;min-width:0}
 }
 
 #next.ml {
@@ -1288,9 +1176,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 #google{padding:clamp(30px,5vw,80px) 0}
 #google .lead{text-wrap:pretty}
-.g-types{display:flex;flex-wrap:wrap;gap:7px;max-width:340px;justify-content:center;margin:19px auto 0}
-.g-types button{min-height:44px;padding:0 17px;border:1px solid #dce0e7;background:white;color:#53575e;border-radius:24px;font-size:14px;letter-spacing:-.025em;font-weight:700}
-.g-types button[aria-pressed=true]{background:#17181a;color:white;border-color:#17181a}
 .g-draft{text-align:left;letter-spacing:-.025em;margin-top:22px}
 .g-draft h3{font-size:clamp(20px,2vw,24px);margin-top:11px}
 .g-draft p{font-size:clamp(16px,1.44vw,19px);line-height:1.38;margin:7px 0}
@@ -1301,8 +1186,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #google.g-online .mx-query{margin-top:6%}
 #google .mx-hit{min-height:116px}
 @media(max-width:849px){#google .mx-layout{max-width:535px;gap:19px}#google h2{font-size:clamp(32px,9.2vw,43px)}#google .lead{font-size:17px;margin-top:13px}}
-@media(max-width:360px){.g-types button{padding-inline:11px;font-size:13px}}
-@media(min-width:850px){.g-types{justify-content:flex-start;margin-left:0}}
 
 /* Sample requests use the same treatment as the opening campaign brief. */
 #shift .tr-ask,#direct .tr-ask{
@@ -1426,10 +1309,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ad-detail-copy button{font-size:16px;min-height:44px;margin-top:6px}
 @media(max-width:365px){.ad-under .brand-toggle{padding:5px 11px}.ad-under .brand-toggle img,.ad-under .brand-toggle .small-b{width:23px;height:23px}}
 /* Responsive review layouts for the offer, ad and social examples */
-#story .sample-pills{display:flex;flex-wrap:wrap;justify-content:center}
-.sample-pills,#story .business{display:flex;flex-wrap:wrap;gap:7px;max-width:340px;justify-content:center;margin:20px auto 23px}
-.sample-pills button{min-height:44px;padding:0 17px;border:1px solid #dce0e7;background:white;color:#53575e;border-radius:24px;font-size:14px;letter-spacing:-.025em;font-weight:700;line-height:1.2}
-.sample-pills button[aria-pressed=true]{background:#17181a;color:white;border-color:#17181a}
 .story-id{display:flex;align-items:center;gap:9px;margin-bottom:18px;font-size:16px;line-height:1.3}
 .story-id small{display:block;color:var(--body);font-size:14px}
 .story-id img,.story-id .small-b{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;color:#282371;background:#dadbff;font-weight:700}
@@ -1460,16 +1339,59 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #feeds .ff-art .creative{width:94cqi}
 #feeds .ff-final .ff-actions{display:none}
 #feeds .ff-post .ff-photo{height:108cqi}
-#feeds .ff-copy .sample-pills{margin-bottom:0}
 #shift .tr-result{max-width:580px}
 #shift .era-track{margin-top:3px}
 #shift .primary{margin-top:27px}
-#social .mm-reason{font-size:16px;line-height:1.36;margin:0 0 15px 44px;text-wrap:pretty}
-#social .mm-result{margin-bottom:6px}
-@media(min-width:861px){.ff-copy .sample-pills,.ad-pitch .sample-pills{margin-left:0;justify-content:flex-start}}
-@media(max-width:360px){.sample-pills button{padding-inline:11px;font-size:13px}.journey li{font-size:11px}#social .mm-reason{margin-left:0}}
-#social .mm-feature .mm-art{bottom:11%}
-#social .mm-feature::after{content:attr(data-brand-name);position:absolute;inset:auto 0 0;display:grid;place-items:center;height:11%;background:var(--meme-color);color:white;font-size:3.9cqi;font-weight:700;letter-spacing:-.02em}
+@media(max-width:360px){.journey li{font-size:11px}}
+.example-picker{display:flex;justify-content:center;align-items:center;margin:22px auto;position:relative;z-index:2}
+.first-picker{gap:14px;flex-wrap:wrap;margin:0;padding:19px 10px 3px;font-size:15px;letter-spacing:-.02em}
+main .brand-toggle{flex:none;min-height:46px;white-space:nowrap;padding:6px 17px 6px 6px;border:1px solid #ced5de;box-shadow:0 2px 5px #2136580a;background:white;color:#17181a;line-height:1.25}
+main .brand-toggle>span:last-child{width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin:-4px 0 0 7px}
+main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679afa;outline-offset:3px}
+#next .ml-ident .brand-toggle{font-size:15px;gap:10px}
+.week-preview .subbar{justify-content:flex-end}
+@media(min-width:901px){
+ :is(#ads,#feeds,#google,#direct) .example-picker{justify-content:flex-start}
+}
+@media(max-width:900px){
+ .first-picker{flex-direction:column;gap:10px;padding-top:14px}
+ main .brand-toggle{margin-inline:auto}
+ #next .ml-ident{flex-direction:column;gap:12px}
+ #rivals .mx-tools{position:relative;justify-content:center}
+ #rivals .mx-clock{position:absolute;right:0}
+}
+#destination{padding-top:var(--room)}
+#destination .dest-intro{position:relative;z-index:2}
+#destination h2{max-width:100%;text-wrap:balance;margin-inline:auto;font-size:clamp(32px,5.2vw,58px)}
+#destination .dest-intro .lead{max-width:625px}
+#destination .dest-body{min-width:0;padding:0;position:relative;z-index:1;pointer-events:auto}
+#destination .phone-stage{align-self:end;margin:-27% auto 0;width:100%}
+#destination .duo{align-items:center;gap:5%;grid-template-columns:1fr 1.06fr}
+.dest-comparison{padding:0 0 24px}
+.dest-comparison :is(table,thead,tbody){display:block;width:100%}
+.dest-comparison table{line-height:1.42;text-align:left;font-size:clamp(14px,1.35vw,16px);letter-spacing:-.02em}
+.dest-comparison tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;border-bottom:1px solid #dce2e9;padding:15px 0}
+.dest-comparison :is(th,td){padding:0;text-align:left}
+.dest-comparison thead th:first-child{display:none}
+.dest-comparison thead th{font-size:1.15em}
+.dest-comparison thead th:last-child{color:var(--blue)}
+.dest-comparison tbody th{grid-column:1/-1;font-size:.94em;margin-bottom:6px}
+.dest-comparison td:nth-child(2){color:#646970}
+.dest-comparison td:last-child{font-weight:600;color:#172a44}
+.dest-comparison i{transition:background .5s,color .5s}
+#destination .dest-comparison .subbar{margin:8px 0 0;justify-content:space-between}
+.dest-stage{font-size:14px;color:var(--body);font-weight:600}
+@media(max-width:900px){
+ #destination .duo{grid-template-columns:100%;gap:0}
+ #destination .phone-stage{margin-top:-31%;max-width:500px}
+ .dest-comparison{padding-bottom:12px}
+ .dest-comparison tr{padding:12px 0}
+}
+.first-picker .brand-toggle{outline:3px solid #679afa;outline-offset:3px}
+.first-picker .brand-toggle:focus-visible{outline-color:#074cc6}
+#change .change-list button{min-height:56px}
+#change .change-list img,#change .small-b{border-radius:50%}
+@media(max-width:360px){#change .change-list button{padding:6px 8px;gap:10px}}
 </style>
 </head><body id="top">
 <a class="skip" href="#main">Skip to the offer</a>
@@ -1478,6 +1400,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <nav aria-label="Main"><a href="#story">Examples</a><a href="#week">Social posts</a><a href="#included">What’s included</a><a href="#questions">FAQ</a></nav>
 <a data-buy class="head-cta" href="#order">Get Mo for $27</a></div></header>
 <main id="main">
+<div class="example-picker first-picker"><strong>Choose your business type</strong><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <section class="proposal-hero" aria-labelledby="hero-title">
 <div class="hero-content">
 <div class="compat"><span>Works in</span><strong><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTE2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNMjIuMjgxOSA5LjgyMTFhNS45ODQ3IDUuOTg0NyAwIDAgMC0uNTE1Ny00LjkxMDggNi4wNDYyIDYuMDQ2MiAwIDAgMC02LjUwOTgtMi45QTYuMDY1MSA2LjA2NTEgMCAwIDAgNC45ODA3IDQuMTgxOGE1Ljk4NDcgNS45ODQ3IDAgMCAwLTMuOTk3NyAyLjkgNi4wNDYyIDYuMDQ2MiAwIDAgMCAuNzQyNyA3LjA5NjYgNS45OCA1Ljk4IDAgMCAwIC41MTEgNC45MTA3IDYuMDUxIDYuMDUxIDAgMCAwIDYuNTE0NiAyLjkwMDFBNS45ODQ3IDUuOTg0NyAwIDAgMCAxMy4yNTk5IDI0YTYuMDU1NyA2LjA1NTcgMCAwIDAgNS43NzE4LTQuMjA1OCA1Ljk4OTQgNS45ODk0IDAgMCAwIDMuOTk3Ny0yLjkwMDEgNi4wNTU3IDYuMDU1NyAwIDAgMC0uNzQ3NS03LjA3Mjl6bS05LjAyMiAxMi42MDgxYTQuNDc1NSA0LjQ3NTUgMCAwIDEtMi44NzY0LTEuMDQwOGwuMTQxOS0uMDgwNCA0Ljc3ODMtMi43NTgyYS43OTQ4Ljc5NDggMCAwIDAgLjM5MjctLjY4MTN2LTYuNzM2OWwyLjAyIDEuMTY4NmEuMDcxLjA3MSAwIDAgMSAuMDM4LjA1MnY1LjU4MjZhNC41MDQgNC41MDQgMCAwIDEtNC40OTQ1IDQuNDk0NHptLTkuNjYwNy00LjEyNTRhNC40NzA4IDQuNDcwOCAwIDAgMS0uNTM0Ni0zLjAxMzdsLjE0Mi4wODUyIDQuNzgzIDIuNzU4MmEuNzcxMi43NzEyIDAgMCAwIC43ODA2IDBsNS44NDI4LTMuMzY4NXYyLjMzMjRhLjA4MDQuMDgwNCAwIDAgMS0uMDMzMi4wNjE1TDkuNzQgMTkuOTUwMmE0LjQ5OTIgNC40OTkyIDAgMCAxLTYuMTQwOC0xLjY0NjR6TTIuMzQwOCA3Ljg5NTZhNC40ODUgNC40ODUgMCAwIDEgMi4zNjU1LTEuOTcyOFYxMS42YS43NjY0Ljc2NjQgMCAwIDAgLjM4NzkuNjc2NWw1LjgxNDQgMy4zNTQzLTIuMDIwMSAxLjE2ODVhLjA3NTcuMDc1NyAwIDAgMS0uMDcxIDBsLTQuODMwMy0yLjc4NjVBNC41MDQgNC41MDQgMCAwIDEgMi4zNDA4IDcuODcyem0xNi41OTYzIDMuODU1OEwxMy4xMDM4IDguMzY0IDE1LjExOTIgNy4yYS4wNzU3LjA3NTcgMCAwIDEgLjA3MSAwbDQuODMwMyAyLjc5MTNhNC40OTQ0IDQuNDk0NCAwIDAgMS0uNjc2NSA4LjEwNDJ2LTUuNjc3MmEuNzkuNzkgMCAwIDAtLjQwNy0uNjY3em0yLjAxMDctMy4wMjMxbC0uMTQyLS4wODUyLTQuNzczNS0yLjc4MThhLjc3NTkuNzc1OSAwIDAgMC0uNzg1NCAwTDkuNDA5IDkuMjI5N1Y2Ljg5NzRhLjA2NjIuMDY2MiAwIDAgMSAuMDI4NC0uMDYxNWw0LjgzMDMtMi43ODY2YTQuNDk5MiA0LjQ5OTIgMCAwIDEgNi42ODAyIDQuNjZ6TTguMzA2NSAxMi44NjNsLTIuMDItMS4xNjM4YS4wODA0LjA4MDQgMCAwIDEtLjAzOC0uMDU2N1Y2LjA3NDJhNC40OTkyIDQuNDk5MiAwIDAgMSA3LjM3NTctMy40NTM3bC0uMTQyLjA4MDVMOC43MDQgNS40NTlhLjc5NDguNzk0OCAwIDAgMC0uMzkyNy42ODEzem0xLjA5NzYtMi4zNjU0bDIuNjAyLTEuNDk5OCAyLjYwNjkgMS40OTk4djIuOTk5NGwtMi41OTc0IDEuNDk5Ny0yLjYwNjctMS40OTk3WiIvPjwvc3ZnPg==" alt="">ChatGPT</strong><span>and</span><strong><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRDk3NzU3IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q2xhdWRlPC90aXRsZT48cGF0aCBkPSJtNC43MTQ0IDE1Ljk1NTUgNC43MTc0LTIuNjQ3MS4wNzktLjIzMDctLjA3OS0uMTI3NWgtLjIzMDdsLS43ODkzLS4wNDg2LTIuNjk1Ni0uMDcyOS0yLjMzNzUtLjA5NzEtMi4yNjQ2LS4xMjE0LS41NzA3LS4xMjE1LS41MzQzLS43MDQyLjA1NDYtLjM1MjIuNDc5Ny0uMzIxOC42ODYuMDYwOCAxLjUxNzkuMTAzMiAyLjI3NjcuMTU3OCAxLjY1MTQuMDk3MiAyLjQ0NjguMjU1aC4zODg2bC4wNTQ2LS4xNTc5LS4xMzM2LS4wOTcxLS4xMDMyLS4wOTcyTDYuOTczIDkuODM1NmwtMi41NS0xLjY4NzktMS4zMzU2LS45NzE0LS43MjI1LS40OTE4LS4zNjQzLS40NjE0LS4xNTc4LTEuMDA3OC42NTU3LS43MjI1Ljg4MDMuMDYwNy4yMjQ2LjA2MDcuODkyNS42ODYgMS45MDY0IDEuNDc1NCAyLjQ4OTMgMS44MzM2LjM2NDMuMzAzNS4xNDU3LS4xMDMyLjAxODItLjA3MjgtLjE2NC0uMjczMy0xLjM1MzktMi40NDY3LTEuNDQ1LTIuNDg5My0uNjQzNS0xLjAzMi0uMTctLjYxOTRjLS4wNjA3LS4yNTUtLjEwMzItLjQ2NzQtLjEwMzItLjcyODVMNi4yODcuMTMzNSA2LjY5OTcgMGwuOTk1Ny4xMzM2LjQxOS4zNjQyLjYxOTIgMS40MTQ3IDEuMDAxOCAyLjIyODIgMS41NTQzIDMuMDI5Ni40NTUzLjg5ODUuMjQyOS44MzE4LjA5MS4yNTVoLjE1Nzl2LS4xNDU3bC4xMjc1LTEuNzA2LjIzNjgtMi4wOTQ3LjIzMDctMi42OTU3LjA3ODktLjc1ODkuMzc2NC0uOTEwNy43NDY4LS40OTE4LjU4MjguMjc5My40Nzk3LjY4Ni0uMDY2OC40NDMzLS4yODUzIDEuODUxNy0uNTU4NiAyLjkwMjEtLjM2NDMgMS45NDI5aC4yMTI1bC4yNDI5LS4yNDI5Ljk4MzUtMS4zMDUzIDEuNjUxNC0yLjA2NDMuNzI4Ni0uODE5Ni44NS0uOTA0Ni41NDY0LS40MzExaDEuMDMyMWwuNzU5IDEuMTI5My0uMzQgMS4xNjU3LTEuMDYyNSAxLjM0NzgtLjg4MDQgMS4xNDE0LTEuMjYyOCAxLjctLjc4OTMgMS4zNi4wNzI5LjEwOTMuMTg4Mi0uMDE4MyAyLjg1MzUtLjYwNyAxLjU0MjEtLjI3OTQgMS44Mzk2LS4zMTU3LjgzMTguMzg4Ni4wOTEuMzk0Ni0uMzI3OC44MDc1LTEuOTY3LjQ4NTctMi4zMDcyLjQ2MTQtMy40MzY0LjgxMzYtLjA0MjUuMDMwNC4wNDg2LjA2MDcgMS41NDgyLjE0NTcuNjYxOC4wMzY0aDEuNjIxbDMuMDE3NS4yMjQ3Ljc4OTIuNTIyLjQ3MzYuNjM3Ni0uMDc5LjQ4NTctMS4yMTQyLjYxOTMtMS42MzkzLS4zODg2LTMuODI1LS45MTA3LTEuMzExMy0uMzI3OWgtLjE4MjJ2LjEwOTNsMS4wOTI5IDEuMDY4NiAyLjAwMzUgMS44MDkyIDIuNTA3NSAyLjMzMTQuMTI3NS41NzY4LS4zMjE4LjQ1NTQtLjM0LS4wNDg2LTIuMjAzOS0xLjY1NzUtLjg1LS43NDY4LTEuOTI0Ni0xLjYyMWgtLjEyNzV2LjE3bC40NDMyLjY0OTYgMi4zNDM2IDMuNTIxNC4xMjE0IDEuMDgwNy0uMTcuMzUyMS0uNjA3MS4yMTI1LS42Njc5LS4xMjE0LTEuMzcyMS0xLjkyNDZMMTQuMzggMTcuOTU5bC0xLjE0MTQtMS45NDI4LS4xMzk3LjA3OS0uNjc0IDcuMjU1Mi0uMzE1Ni4zNzAzLS43Mjg2LjI3OTMtLjYwNzEtLjQ2MTQtLjMyMTgtLjc0NjguMzIxOC0xLjQ3NTMuMzg4Ni0xLjkyNDYuMzE1Ny0xLjUzLjI4NTMtMS45MDA0LjE3LS42MzE0LS4wMTIxLS4wNDI1LS4xMzk3LjAxODItMS40MzI4IDEuOTY3Mi0yLjE3OTYgMi45NDQ2LTEuNzI0MyAxLjg0NTYtLjQxMjguMTY0LS43MTY0LS4zNzA0LjA2NjctLjY2MTguNDAwOC0uNTg4OSAyLjM4Ni0zLjAzNTcgMS40Mzg5LTEuODgyLjkyOS0xLjA4NjgtLjAwNjItLjE1NzloLS4wNTQ2bC02LjMzODUgNC4xMTY0LTEuMTI5My4xNDU3LS40ODU3LS40NTU0LjA2MDgtLjc0NjcuMjMwNy0uMjQyOSAxLjkwNjQtMS4zMTE0WiIvPjwvc3ZnPg==" alt="">Claude</strong></div>
@@ -1574,7 +1497,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="centered"><div class="eyebrow">Your marketing plan</div>
 <h2 id="story-title">A $79 tune-up could be just the start.</h2>
 <p class="lead"><span id="story-example">Canyon Air Heating &amp; Cooling has two openings on Thursday.</span></p></div>
-<div class="sample-pills business" role="group" aria-label="Sample business"></div>
+<div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="brief-stage"><div class="story-id"></div>
 <div class="brief-chat"><span class="you">You</span><p id="brief"></p></div>
 <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="insight"></p></div></div>
@@ -1586,7 +1509,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="eyebrow">Facebook &amp; Instagram ads</div>
   <h2 class="ad-intro" id="ads-title"></h2>
   <p class="lead"></p>
-  <div class="sample-pills" role="group" aria-label="Business examples"></div>
+  <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
  </div>
  <div class="single-demo">
   <p class="single-ask"></p>
@@ -1601,7 +1524,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <span class="brow">Fresh ads as you grow</span>
       <h2 id="ff-title">One offer. Different reasons to call.</h2>
       <p class="deck">“Mo, help me fill Thursday’s openings with $79 tune-ups.”</p>
-      <div class="sample-pills" role="group" aria-label="Business examples"></div>
+      <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
     </div>
     <figure class="ff-demo">
       <div class="ff-duo" id="ff-examples" role="img" aria-live="polite" aria-atomic="true" aria-label="Different customer questions and the ads that answer them">
@@ -1622,7 +1545,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="eyebrow">One offer</div>
   <h2>Make the same promise everywhere.</h2>
   <p class="lead tr-result">Tell Mo once. He drafts a matching ad, web page and reply. You choose what to publish and send.</p>
-  <div class="lead tr-ask"><span class="you">You</span><p id="era-ask"></p></div>
+  <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
+<div class="lead tr-ask"><span class="you">You</span><p id="era-ask"></p></div>
   <div class="era-bottom"><p id="era-copy"><strong></strong><span></span></p><span class="era-control"></span></div>
   <div class="era-track" role="group" aria-label="Explore what Mo writes for the same offer">
    <button type="button" data-era="0" aria-controls="era-copy"><span class="era-object" aria-hidden="true"><span class="era-browser"><i></i><b data-name></b><span class="era-pic"></span><small></small></span></span>Website</button>
@@ -1639,59 +1563,30 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="eyebrow">Social media</div>
 <h2>Will they remember you next week?</h2>
 <p class="lead">Someone who scrolls past today may need you next week. Mo writes seven posts to help them remember you.</p></div>
+<div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="week-preview"><p class="post-request"><strong>You</strong><span id="week-ask"></span></p><div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s posts for <span data-name></span></b></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
 <div class="week-content"><div class="post-preview"></div><div class="post-copy"><div id="post-day"></div><h3 id="post-head"></h3><p id="post-text"></p><button class="jump" data-copy="post-text"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy caption</button></div></div>
-<div class="subbar"><button class="brand-toggle" data-change></button><span class="week-control"></span></div>
+<div class="subbar"><span class="week-control"></span></div>
 </div></div></section>
-<section id="social" class="mm-showcase" aria-labelledby="mm-title">
-  <div class="mm-inner">
-    <div class="centered"><div class="eyebrow">Word of mouth</div><h2 id="mm-title">Your next customer could be in this chat.</h2>
-    <p class="lead">A shared joke can reach people who don’t follow you. Tell Mo what your customers laugh about. He turns it into a meme with your business name on it.</p></div>
-    <div class="sample-pills" role="group" aria-label="Business examples"></div>
-    <p class="mm-ask"><strong>You</strong> <span>Make a meme about dads when the AC is on.</span></p>
-    <div class="mm-result">
-    <p class="mm-from"><span class="mo-face" aria-hidden="true"></span><b>Mo’s post for <span>Canyon Air</span></b></p>
-    <div class="mm-switch" role="group" aria-label="Preview a social network">
-      <button type="button" data-network="facebook" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle fill="#1264f6" cx="12" cy="12" r="12"/><path d="M14 24v-9h3l.5-3.5H14V9c0-1 .4-1.8 1.9-1.8H18V4.1c-.8-.1-1.8-.2-2.8-.2-3.1 0-4.9 1.8-4.9 5v2.6H7V15h3.3v9Z" fill="white"/></svg>Facebook</button>
-      <button type="button" data-network="instagram" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><defs><radialGradient id="mm-ig" cx=".2" cy="1" r="1.2"><stop stop-color="#fede51"/><stop offset=".3" stop-color="#ff794e"/><stop offset=".65" stop-color="#df008c"/><stop offset="1" stop-color="#593beb"/></radialGradient></defs><g stroke="url(#mm-ig)" stroke-width="2.6" fill="none"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.6"/></g><circle fill="#c422ba" cx="18" cy="6.4" r="1.35"/></svg>Instagram</button>
-    </div>
-    </div>
-    <p class="mm-reason"></p>
-    <div class="mm-post" data-view="instagram">
-      <div class="mm-user"><span class="mm-avatar" aria-hidden="true"></span><strong></strong><span class="mm-index"></span></div>
-      <div class="mm-body">
-        <div class="mm-feature"></div>
-        <div class="mm-chat" hidden aria-hidden="true">
-          <div class="mm-group">Group chat</div>
-          <div class="mm-sent"><div class="mm-shared"></div><b></b></div>
-          <div class="mm-blue"></div><div class="mm-answer"></div>
-          <div class="mm-save"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14v19l-7-4-7 4Z"/></svg>Saved</div>
-        </div>
-      </div>
-      <div class="mm-actions">
-        <button type="button" data-mm="like" aria-pressed="false" aria-label="Like this example"></button>
-        <button type="button" data-mm="comment" aria-label="View a sample comment" aria-expanded="false"></button>
-        <button type="button" data-mm="share" aria-label="Preview sharing this post"></button>
-        <button type="button" data-mm="save" aria-label="Save this example for this visit" aria-pressed="false"></button>
-      </div>
-      <p class="mm-caption"><b></b> <span></span></p>
-      <p class="mm-comment" hidden><b>Jamie</b> <span></span></p>
-    </div>
-    <div class="mm-tools"><span>Sample group chat</span></div>
-    <p class="mm-why">Mo adds your business name. <strong>It travels with the joke.</strong></p>
-    <div class="mm-grid-top"><h3>Explore eight memes</h3></div>
-    <div class="mm-grid" role="group" aria-label="Choose a meme"></div>
-    <div class="mm-sr" role="status"></div>
+<section id="social" class="chapter" aria-labelledby="mm-title">
+ <div class="wide">
+  <div class="centered"><div class="eyebrow">Word of mouth</div>
+   <h2 id="mm-title">Make the post they send to a friend.</h2>
+   <p class="lead">A shared joke can reach people who don’t follow you. Tell Mo what makes your customers laugh. He turns it into a meme with your name on it.</p>
   </div>
+  <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
+  <div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s memes for <span data-name></span></b></div>
+  <div class="meme-list" tabindex="0" role="region" aria-label="Sample memes"></div>
+ </div>
 </section>
 
 <section id="destination" aria-labelledby="step-title">
-<div class="wide duo">
-<div class="dest-body"><div class="eyebrow">Your website</div>
+<div class="wide centered dest-intro"><div class="eyebrow">Your website</div>
 <h2 id="step-title">They tapped your ad. Now what?</h2>
-<p class="lead">If people have to hunt for the deal, they may leave. Mo writes a page that shows the offer and what to do next.</p>
-<div class="dest-examples" role="group" aria-label="Business examples"><button type="button" data-brand="2">HVAC</button><button type="button" data-brand="0">Cleaning</button><button type="button" data-brand="1">Lawn care</button><button type="button" data-brand="3">Online store</button><button type="button" data-brand="4">Software</button></div>
-<div class="dest-comparison">
+<p class="lead">If customers can’t find the deal they just saw, they may leave. Mo writes a page with the same offer and one clear next step.</p>
+<div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
+</div>
+<div class="wide duo"><div class="dest-body"><div class="dest-comparison">
 <table aria-label="What changes on the page after a customer taps the ad">
 <thead><tr><th scope="col" aria-label="Page element"></th><th scope="col">Before</th><th scope="col">After with Mo</th></tr></thead>
 <tbody>
@@ -1710,7 +1605,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    <div class="eyebrow">Contact forms</div>
    <h2>Can customers reach you when you’re busy?</h2>
    <p class="lead">Mo writes the questions for your website’s contact form. You add them and connect the form to your inbox. When a customer reaches out, you’ll know what they need before you reply.</p>
-   <div class="lead tr-ask"><span class="you">You</span><p id="flow-ask"></p></div>
+   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
+<div class="lead tr-ask"><span class="you">You</span><p id="flow-ask"></p></div>
    <div class="tr-draft">
     <div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s questions for <span data-name></span></b></div>
     <div id="flow-draft"><p></p></div>
@@ -1735,7 +1631,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="eyebrow">Google Search</div>
       <h2 id="mx-local-title">Will they find you on Google?</h2>
       <p class="lead"></p>
-      <div class="g-types" role="group" aria-label="Business examples"><button type="button" data-brand="2">HVAC</button><button type="button" data-brand="0">Cleaning</button><button type="button" data-brand="1">Lawn care</button><button type="button" data-brand="3">Online store</button><button type="button" data-brand="4">Software</button></div>
+      <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
       <div class="g-draft">
         <div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s draft for <span data-name></span></b></div>
         <h3></h3><p></p>
@@ -1786,7 +1682,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="wide duo">
 <div><div class="eyebrow">Customer replies</div><h2>A customer texts mid-job. What do you say?</h2>
 <p class="lead" id="reply-caption">A quick answer can help someone decide. Paste their question into Mo, then check and send the reply.</p>
-<button data-change class="brand-toggle"></button></div>
+<button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="inbox"><div class="inbox-head"><div class="msg-person"><span class="avatar"></span><div><strong id="sender"></strong><small data-name></small></div></div></div>
 <div class="thread"><p class="incoming"></p><div class="draft-line"><span class="mo-face"></span> Mo’s draft</div>
 <div class="bubble-area"><p id="answer"></p></div>
@@ -1799,7 +1695,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <h2 id="next-title">Which ad brought in more jobs?</h2>
     <p class="ml-intro">More calls don’t always mean more jobs. Give Mo your costs and bookings to see what each job cost you.</p>
     <div class="ml-ident">
-      <button class="brand-toggle" type="button" data-change></button>
+      <button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button>
       <span>Sample results</span>
     </div>
     <div class="ml-film" role="img" aria-label="Sample ad results">
@@ -1832,7 +1728,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <h2 id="mx-rival-title">Why choose you over the next business?</h2>
       <div class="mx-ask"><span class="you">You</span><p></p></div>
       <p class="lead">Send Mo three competitors’ websites. He compares them once and writes a headline that shows what makes you different.</p>
-      <div class="mx-tools"><button type="button" class="brand-toggle" data-change></button><span class="mx-clock"></span></div>
+      <div class="mx-tools"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button><span class="mx-clock"></span></div>
     </div>
     <div class="mx-rival-demo">
       <div class="mx-panel mx-compare">
@@ -1883,11 +1779,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  </div>
 </section>
 
-<section id="questions" class="chapter"><div class="content"><h2>Questions before you buy?</h2><details><summary>Do I have to pay to post?</summary><p>You can share a regular post on your own page for free. To reach more people with a paid ad, you set a separate budget on Facebook or Instagram. The $27 pass doesn’t include ad spend.</p></details><details><summary>How do I get my first ad?</summary><p>Connect Mo to a compatible chat account, then ask for an ad. Try “Make a Facebook ad for Canyon Air’s $79 tune-up in Temecula.” Review the image, download it and upload it to your ad account.</p></details><details><summary>Will Mo work with my chat account?</summary><p>You need a compatible ChatGPT or Claude workspace that allows a custom MCP connection and actions. The connection lets your chat use PersonaOS tools. Your chat account is separate. <button class="inline-link" data-open="fit">See what to check</button></p></details><details><summary>Will it work for my kind of business?</summary><p>You can promote a local service, a physical product, a class or software. Tell Mo what you sell and who you want to reach. Your pass covers one business.</p></details><details><summary>Does Mo run my ads or send messages?</summary><p>No. Mo creates drafts. You approve and publish ads, pay for them separately, send replies and manage bookings. You provide your own website and results.</p></details><details><summary>What can I do with 14 credits?</summary><p>Each finished image uses one credit. Use them all on ads or save some for social posts and new versions of your best ads. You can add 28 credits at checkout.</p></details><details><summary>What about Google and competitor research?</summary><p>Google search and Maps management are separate services. The optional $17 competitor comparison covers three websites you provide. It does not include ongoing monitoring.</p></details><details><summary>Will I be charged again?</summary><p>No. The $27 payment covers one business for 30 days from purchase. Your access and any unused credits expire together. Download your files before then and keep them. Checkout extras are optional.</p></details><details><summary>What if I need help or a refund?</summary><p>Reply to your receipt for setup help. Within seven days of purchase, you can request a full refund of the pass and its checkout extras. A refund closes access to the pass.</p></details></div></section>
+<section id="questions" class="chapter"><div class="content"><h2>Questions before you buy?</h2><details><summary>Do I have to pay to post?</summary><p>You can share a regular post on your own page for free. To reach more people with a paid ad, you set a separate budget on Facebook or Instagram. The $27 pass doesn’t include ad spend.</p></details><details><summary>How do I get my first ad?</summary><p>Connect Mo to a compatible chat account, then ask for an ad. Try “<span id="faq-ad"></span>” Review the image, download it and upload it to your ad account.</p></details><details><summary>Will Mo work with my chat account?</summary><p>You need a compatible ChatGPT or Claude workspace that allows a custom MCP connection and actions. The connection lets your chat use PersonaOS tools. Your chat account is separate. <button class="inline-link" data-open="fit">See what to check</button></p></details><details><summary>Will it work for my kind of business?</summary><p>You can promote a local service, a physical product, a class or software. Tell Mo what you sell and who you want to reach. Your pass covers one business.</p></details><details><summary>Does Mo run my ads or send messages?</summary><p>No. Mo creates drafts. You approve and publish ads, pay for them separately, send replies and manage bookings. You provide your own website and results.</p></details><details><summary>What can I do with 14 credits?</summary><p>Each finished image uses one credit. Use them all on ads or save some for social posts and new versions of your best ads. You can add 28 credits at checkout.</p></details><details><summary>What about Google and competitor research?</summary><p>Google search and Maps management are separate services. The optional $17 competitor comparison covers three websites you provide. It does not include ongoing monitoring.</p></details><details><summary>Will I be charged again?</summary><p>No. The $27 payment covers one business for 30 days from purchase. Your access and any unused credits expire together. Download your files before then and keep them. Checkout extras are optional.</p></details><details><summary>What if I need help or a refund?</summary><p>Reply to your receipt for setup help. Within seven days of purchase, you can request a full refund of the pass and its checkout extras. A refund closes access to the pass.</p></details></div></section>
 <section id="how" class="chapter"><div class="wide duo">
 <div><div class="eyebrow">Your turn</div><h2 id="close-line">What should your first ad say?</h2>
 <p class="lead" id="close-ask">What would you like to book?</p><div class="offer-options tabs" role="group" aria-labelledby="close-ask"></div>
-<p class="lead">Pick an example or add your offer. We’ll write your first request. Paste it into ChatGPT or Claude after connecting Mo.</p><button class="brand-toggle" data-change></button></div>
+<p class="lead">Pick an example or add your offer. We’ll write your first request. Paste it into ChatGPT or Claude after connecting Mo.</p><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="starter"><div class="msg-person"><span class="mo-face"></span><h3>Your first message</h3></div>
 <label>What’s your offer?<input id="svc" autocomplete="off" maxlength="100" placeholder="A free roof inspection"></label>
 <label>Who’s it for?<input id="place" autocomplete="off" maxlength="96" placeholder="Homeowners in Austin"></label>
@@ -1915,7 +1811,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <div id="big-art"></div>
  <div class="ad-detail-copy"><p id="ad-caption"></p><button type="button" class="jump" data-copy="ad-caption"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy caption</button></div>
 </dialog>
-<dialog id="change" class="pop" aria-labelledby="change-title"><button class="x" data-close aria-label="Close">×</button><h2 id="change-title">Choose a business</h2><p>Follow a different offer through the entire campaign.</p><div class="change-list"></div></dialog>
+<dialog id="change" class="pop" aria-labelledby="change-title"><button class="x" data-close aria-label="Close">×</button><h2 id="change-title">Choose your business type</h2><p>Your choice updates every example on this page.</p><div class="change-list"></div></dialog>
 <aside class="mobile-buy" aria-label="Purchase Mo" inert><div><b>30 days of Mo</b><span>No auto-renewal</span></div><a class="primary" data-buy href="#order">Get Mo for $27 <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></aside>
 <style>
   #moCart {
@@ -3053,7 +2949,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  let index=plan.indexOf(window.moBrand),day=0,question=0;
  const order=[2,0,1,3,4];
  const b=()=>plan[index];
- all('.sample-pills').forEach(group=>group.innerHTML=order.map(i=>'<button type="button" data-brand="'+i+'">'+plan[i].tab+'</button>').join(''));
  q('.change-list').innerHTML=order.map(i=>'<button data-brand="'+i+'">'+thumb(plan[i])+'<span><strong>'+plan[i].tab+'</strong><small>'+(plan[i].fullName||plan[i].name)+'</small></span></button>').join('');
  const logo='<img src="data:image/webp;base64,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" alt=""><span class="pupils"></span>';
  all('.mo-face').forEach(el=>el.innerHTML=logo);
@@ -3109,7 +3004,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const before=['Welcome to '+brand.name,'Learn about our story, our team and everything we do.','Learn more'];
   const after=[brand.title,brand.detail,brand.cta];
   const parts=['.lpt-offer-title','.lpt-offer-description','.lpt-cta'];
-  const current=before.map((value,i)=>step>i?after[i]:value);
+  const current=step?after:before;
   comparisonRows.forEach((row,i)=>{
    if(reset){
     txt(row.cells[1],before[i]);
@@ -3119,13 +3014,14 @@ document.addEventListener('DOMContentLoaded',()=>{
    txt(parts[i],current[i]);
    if(animate && step===i+1){
     reveal(row.cells[2]);
-    reveal(q(parts[i]));
+
    }
   });
-  txt('.dest-stage',step===0?'Before · Generic homepage':step===3?'After · The page matches the ad':'Mo’s draft · '+(step===1?'Headline':'Details'));
+  if(animate && step===1)parts.forEach(part=>reveal(q(part)));
+  txt('.dest-stage',step?'On the phone · Mo’s page':'On the phone · Original page');
   q('.phone-stage').classList.toggle('is-generic',step===0);
   txt(formLabel,store?'Quantity     1 bag':app?'Your email':'Your ZIP code');
-  formLabel.hidden=step!==3;
+  formLabel.hidden=step===0;
   screen.setAttribute('role','img');
   screen.setAttribute('aria-label',current.join(' '));
  }
@@ -3144,7 +3040,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  q('.reply-switch').onclick=e=>{const el=e.target.closest('button');if(el)reply(+el.dataset.question)};
  function apply(i,animate){
   index=i;const brand=b();window.moBrand=brand;
-  all('.sample-pills button').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.brand===i)));press('.dest-examples button',order.indexOf(i));press('.change-list button',order.indexOf(i));
+  txt('#faq-ad','Make a Facebook ad for '+brand.topic+'.');
+  press('.change-list button',order.indexOf(i));
   const local=!['coffee','software'].includes(brand.key);
   const example=window.moExamples[brand.key];
   txt('#story-title',example.title.join(' '));txt('#story-example',example.desc.join(' '));
@@ -3158,7 +3055,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   q('.pass-recap').innerHTML=[3,1,0,4,5].map((n,k)=>'<div style="--i:'+(k-2)+';z-index:'+(4-Math.abs(k-2))+'">'+art(brand,n)+'</div>').join('');
   txt('#brief',example.ask.join(' '));txt('#insight',example.reply.join(' '));
   all('[data-name]').forEach(el=>txt(el,brand.name));
-  all('.brand-toggle').forEach(el=>{el.innerHTML=thumb(brand)+brand.tab+'<span>⌄</span>';el.setAttribute('aria-label','Change sample business. Current example is '+brand.tab)});
+  all('.brand-toggle').forEach(el=>{el.innerHTML=thumb(brand)+brand.tab+'<span aria-hidden="true"></span>';el.setAttribute('aria-label','Change sample business. Current example is '+brand.tab)});
   setAds(brand,animate);selectDay(0,false);page();pageMode=-1;destination(reduced.matches?3:0,false);reply(brand.key==='air'?2:0);
   window.dispatchEvent(new CustomEvent('mo:brand',{detail:brand}));
   if(animate){
@@ -3388,78 +3285,58 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 })();
 
-(()=>{
-  'use strict';
-  function start(){
-    const root=document.querySelector('#social.mm-showcase');
-    if(!root||root.querySelector('[data-meme]'))return;
-    const q=selector=>root.querySelector(selector), all=selector=>Array.from(root.querySelectorAll(selector));
-    const paths={
-      instagram:'M20.5 4.8a5.7 5.7 0 0 0-8.5.6 5.7 5.7 0 0 0-8.5-.6C-2 10.6 6.4 17.1 12 22c5.6-4.9 14-11.4 8.5-17.2Z',
-      facebook:'M7 9v12H3V9h4l4-7c2 0 2.8 1 2 4l-.5 3h7c1.5 0 2.2 1 2 2.3l-2.1 8.1c-.2.9-1 1.6-2 1.6H7',
-      comment:'M20.3 17a9.5 9.5 0 1 0-3.3 3.3l5.2 1.9Z',
-      share:'M2 3h20l-7 19-4-9Zm9 10L22 3',
-      save:'M5 3h14v19l-7-4-7 4Z'
-    };
-    const ideas={
-      air:['dads when the AC is on','an AC that only rattles at night','a dog in a heat wave','a freezing guest room','DIY heater repairs','a sweltering upstairs bedroom','a smart thermostat','office air conditioning'],
-      tidy:['the battle with dog hair','cleaning before the kids get home','surprise visitors','taking out the trash','keeping a bathroom spotless','dusty shelves','cooking in a clean kitchen','cleaning before the cleaners come'],
-      lawn:['dads who love mowing','forgetting the mower in the rain','planting grass seed','a dog who loves digging','putting off the mowing','weeds that look like flowers','fixing the mower','how fast grass grows'],
-      coffee:['my “one cup” of coffee','that first sip of coffee','waiting for the kettle','running out of beans','accidentally drinking decaf','saving money on coffee','taking a coffee break','shopping for essentials'],
-      software:['waiting on client feedback','awkward video calls','one tiny client edit','naming design files','a first draft getting approved','forgotten attachments','Friday afternoon feedback','opening a giant file']
-    };
-    const groups={air:'Family group chat',tidy:'Family group chat',lawn:'Neighborhood chat',coffee:'Coffee crew',software:'Design team'};
-    // Each entry contains its layout, two beats, caption, two chat bubbles and a sample comment.
+document.addEventListener('DOMContentLoaded',()=>{
+    'use strict';
     const library={
       air:[
-        ['meet','Dad with the AC on','Someone opens a window','He heard it from two floors away.','This is Dad.','“I’m not cooling the whole street!”','Dad heard it too.'],
-        ['wait','Me waiting for the AC to make','that noise again for the technician','It rehearsed all night.','Still rattling?','Only when we’re alone.','Mine waits for the van to turn the corner.'],
-        ['dog','Everyone says 78° is fine.','Nobody asked the guy in a fur coat.','He would like a word with management.','Look familiar?','He owns the vent.','My dog has claimed the entire tile floor.'],
-        ['room','“Is it cold in here?”','The guest room we keep at 61°','The good blankets are in the closet.','Is this your house?','Bring your ski gear.','The guest book is frozen shut.'],
-        ['tools','My plan to fix the heater','Step 1. Open this. Step 2. Call someone.','I found the phone charger.','What did you fix?','The appointment.','My tool of choice is a phone.'],
-        ['grill','The upstairs bedroom','every day at 4 p.m.','Somehow the hallway is still January.','How warm is it?','Medium rare.','My upstairs has its own climate zone.'],
-        ['note','A love letter to my thermostat','We need some space.<br>Stop following<br>my schedule.','I came home early. The house did not.','Did you reset it?','It reset me.','Ours still thinks we work downtown.'],
-        ['cup','My hands in the office AC','This is a heater with a handle.','The coffee is strictly structural.','Third cup?','Still the first.','I keep an office cardigan in July.']
+        ["meet","Dad with the AC on","Someone opens a window","He heard it from two floors away."],
+        ["wait","Me waiting for the AC to make","that noise again for the technician","It rehearsed all night."],
+        ["dog","Everyone says 78° is fine.","Nobody asked the guy in a fur coat.","He would like a word with management."],
+        ["room","“Is it cold in here?”","The guest room we keep at 61°","The good blankets are in the closet."],
+        ["tools","My plan to fix the heater","Step 1. Open this. Step 2. Call someone.","I found the phone charger."],
+        ["grill","The upstairs bedroom","every day at 4 p.m.","Somehow the hallway is still January."],
+        ["note","A love letter to my thermostat","We need some space.<br>Stop following<br>my schedule.","I came home early. The house did not."],
+        ["cup","My hands in the office AC","This is a heater with a handle.","The coffee is strictly structural."]
       ],
       tidy:[
-        ['dog','The cleaners: “We got all the dog hair.”','Me: “You got yesterday’s.”','He’s already started on tomorrow’s.','Is this our dog?','He’s on shift two.','Mine sheds in two seasons. January to June and July to December.'],
-        ['room','Three hours of cleaning.','Enjoy these nine seconds<br>before the kids get home.','Take a picture. It lasts longer.','How long did it last?','They’re home early.','We waited in the driveway so Mom could have a full minute.'],
-        ['meet','Doorbell rings','“It’s your mother.”','You have eight seconds to hide the laundry.','Where did it go?','The oven. Don’t ask.','My closet is under a lot of pressure right now.'],
-        ['wait','Me waiting for the rest of the family','to notice the full trash can','We’re calling it an installation.','Did they see it?','They added to it.','Someone balanced a yogurt cup on top.'],
-        ['bath','I just cleaned this bathroom.','Please use the one at work.','The fancy towels are for looking at.','Can I wash my hands?','Only in the kitchen.','My mom put a bow on the soap.'],
-        ['note','A note for my houseguests','If you see dust,<br>please write your name.<br>Skip the date.','We’ll pretend it happened this morning.','Can I draw a heart?','No timestamps.','The windowsill is collecting signatures.'],
-        ['pasta','We cleaned the whole kitchen.','Somebody had the nerve to get hungry.','The pan was clean for eleven minutes.','You made dinner?','I have regrets.','This is why I eat over the sink.'],
-        ['home','Me cleaning before the cleaner comes','so they know I clean','The pre-clean is a competitive sport.','Are you vacuuming?','They’re ten minutes away.','I have never felt more seen.']
+        ["dog","The cleaners: “We got all the dog hair.”","Me: “You got yesterday’s.”","He’s already started on tomorrow’s."],
+        ["room","Three hours of cleaning.","Enjoy these nine seconds<br>before the kids get home.","Take a picture. It lasts longer."],
+        ["meet","Doorbell rings","“It’s your mother.”","You have eight seconds to hide the laundry."],
+        ["wait","Me waiting for the rest of the family","to notice the full trash can","We’re calling it an installation."],
+        ["bath","I just cleaned this bathroom.","Please use the one at work.","The fancy towels are for looking at."],
+        ["note","A note for my houseguests","If you see dust,<br>please write your name.<br>Skip the date.","We’ll pretend it happened this morning."],
+        ["pasta","We cleaned the whole kitchen.","Somebody had the nerve to get hungry.","The pan was clean for eleven minutes."],
+        ["home","Me cleaning before the cleaner comes","so they know I clean","The pre-clean is a competitive sport."]
       ],
       lawn:[
-        ['yard','How Dad sees our front lawn','after mowing diagonally once','You have to book a tee time to get the mail.','Can we walk on it?','Use the driveway.','My dad calls the driveway the cart path.'],
-        ['meet','Watching the rain','Remembering I left the mower out','It’s getting a rinse.','Did you bring it in?','I brought in the manual.','Mine is enjoying a spa day.'],
-        ['wait','Me waiting for the grass seed','to grow where I actually put it','Meanwhile, the driveway is thriving.','Any green yet?','Through the concrete.','My patio has a fuller lawn than my lawn.'],
-        ['dog','I spent all weekend filling holes.','The guy who put them there:','He calls it aeration.','Who dug again?','Same contractor.','Mine bills by the hole.'],
-        ['grill','“I’ll mow right after lunch.”','Lunch, six hours later','You can’t rush a brisket.','Did you finish?','The sides, yes.','We had to mow around the smoker.'],
-        ['flowers','A weed with one tiny flower','getting a full pardon from my wife','We’re a wildflower sanctuary now.','Can I mow it?','It has a name.','Ours is called Gerald.'],
-        ['tools','Everything required to fix my mower','except the one socket I need','Last seen right here in 2018.','Which one?','The 10 mm. Again.','Mine is with the spare keys.'],
-        ['home','I cut the grass yesterday.','The grass: “Great. Same time today?”','Spring has entered the chat.','Another mow?','It grew at lunch.','You can almost hear it growing.']
+        ["yard","How Dad sees our front lawn","after mowing diagonally once","You have to book a tee time to get the mail."],
+        ["meet","Watching the rain","Remembering I left the mower out","It’s getting a rinse."],
+        ["wait","Me waiting for the grass seed","to grow where I actually put it","Meanwhile, the driveway is thriving."],
+        ["dog","I spent all weekend filling holes.","The guy who put them there:","He calls it aeration."],
+        ["grill","“I’ll mow right after lunch.”","Lunch, six hours later","You can’t rush a brisket."],
+        ["flowers","A weed with one tiny flower","getting a full pardon from my wife","We’re a wildflower sanctuary now."],
+        ["tools","Everything required to fix my mower","except the one socket I need","Last seen right here in 2018."],
+        ["home","I cut the grass yesterday.","The grass: “Great. Same time today?”","Spring has entered the chat."]
       ],
       coffee:[
-        ['latte','“I only have one coffee in the morning.”','','The other two are emotional support beverages.','How many so far?','In which time zone?','I count cups. Refills are free.'],
-        ['meet','Before coffee','After one sip','The lights are on. Someone finally came home.','Can I call now?','Give it one more sip.','My personality just clocked in.'],
-        ['wait','Me waiting for the kettle','that I forgot to turn on','A watched pot needs electricity.','Is it boiling?','It’s reflecting.','This is why I need coffee to make coffee.'],
-        ['beans','The last three beans in the bag','trying to look like a full scoop','Shake it one more time.','Any left?','Enough to smell.','I was counting individual beans this morning.'],
-        ['dog','When somebody says “decaf”','after you’ve thanked them twice','Betrayal tastes a lot like coffee.','Did you notice?','Three naps later.','I thought it was just a very long Monday.'],
-        ['brew','Me: “I’m saving money brewing at home.”','Also me: buys a scale accurate to 0.1 g','I’ll break even in April of 2047.','Another gadget?','An investment.','The kettle needed a friend.'],
-        ['note','My out-of-office message','Back in five minutes.<br>Or whenever<br>the coffee works.','Response times vary by roast.','Are you online?','Technically.','Putting this in my email signature.'],
-        ['bag','Them: “Just grab the essentials.”','Me:','Forgot the milk. Remembered the beans.','Did you get bread?','I got breakfast.','A balanced diet is a bag in each hand.']
+        ["latte","“I only have one coffee in the morning.”","","The other two are emotional support beverages."],
+        ["meet","Before coffee","After one sip","The lights are on. Someone finally came home."],
+        ["wait","Me waiting for the kettle","that I forgot to turn on","A watched pot needs electricity."],
+        ["beans","The last three beans in the bag","trying to look like a full scoop","Shake it one more time."],
+        ["dog","When somebody says “decaf”","after you’ve thanked them twice","Betrayal tastes a lot like coffee."],
+        ["brew","Me: “I’m saving money brewing at home.”","Also me: buys a scale accurate to 0.1 g","I’ll break even in April of 2047."],
+        ["note","My out-of-office message","Back in five minutes.<br>Or whenever<br>the coffee works.","Response times vary by roast."],
+        ["bag","Them: “Just grab the essentials.”","Me:","Forgot the milk. Remembered the beans."]
       ],
       software:[
-        ['wait','Me waiting for feedback on the file','they urgently needed yesterday','The file has been viewed zero times.','How’s the rush job?','In its third fiscal year.','The deadline has a birthday now.'],
-        ['meet','“Great meeting.”','“Love you, bye.”','The client said it back. We’re in this together now.','Did you say it?','It’s in the minutes.','That’s one way to retain a client.'],
-        ['note','The brief: “Just one tiny edit.”','New logo.<br>New colors.<br>Different company.','Should be done by lunch, right?','Still a quick fix?','Just the rebrand.','They did say we could keep the font.'],
-        ['tools','My file naming system','FINAL · FINAL2 · USE_THIS_ONE','Now accepting suggestions for version 43.','Which file is final?','The one called draft.','Mine is final-final-actually-final.pdf.'],
-        ['dog','When the client approves the first draft','and you’re scared to move','Nobody remind them they had another idea.','First try?','Don’t jinx it.','I took a screenshot for the grandkids.'],
-        ['cup','“I sent the attachment.”','The attachment:','Just the signature and a very small logo.','Did you get it?','I got “Sent from iPhone.”','The second email said “now with the attachment.”'],
-        ['room','My office at 5:00','My client’s feedback at 5:01','The comments have excellent timing.','Are you still there?','My chair is.','Friday at 5:01, specifically.'],
-        ['grill','My laptop opening','the 400 MB “quick preview”','We can hear the fan in the next room.','Is that your laptop?','We’re making dinner.','I thought a plane was taking off.']
+        ["wait","Me waiting for feedback on the file","they urgently needed yesterday","The file has been viewed zero times."],
+        ["meet","“Great meeting.”","“Love you, bye.”","The client said it back. We’re in this together now."],
+        ["note","The brief: “Just one tiny edit.”","New logo.<br>New colors.<br>Different company.","Should be done by lunch, right?"],
+        ["tools","My file naming system","FINAL · FINAL2 · USE_THIS_ONE","Now accepting suggestions for version 43."],
+        ["dog","When the client approves the first draft","and you’re scared to move","Nobody remind them they had another idea."],
+        ["cup","“I sent the attachment.”","The attachment:","Just the signature and a very small logo."],
+        ["room","My office at 5:00","My client’s feedback at 5:01","The comments have excellent timing."],
+        ["grill","My laptop opening","the 400 MB “quick preview”","We can hear the fan in the next room."]
       ]
     };
     const assets={
@@ -3486,130 +3363,18 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
       return '<span class="mm-art mm-'+look+'">'+markup+'</span>';
     };
-    const key=i=>brand.key+'-'+i;
-    const post=q('.mm-post'),feature=q('.mm-feature'),thread=q('.mm-chat'),send=q('.mm-sent'),question=q('.mm-blue'),answer=q('.mm-answer'),save=q('.mm-save');
-    const like=q('[data-mm=like]'),store=q('[data-mm=save]'),comment=q('[data-mm=comment]'),share=q('[data-mm=share]');
-    const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-    let active=0,network='instagram',control,fastStart=false;
-    const liked=new Set(),saved=new Set(),thumbs=[];
-    const icons=()=>all('[data-mm]').forEach(b=>{
-      const type=b.dataset.mm, name=type==='like'?network:type;
-      b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[name]+'"/></svg><span>'+({like:'Like',comment:'Comment',share:'Share',save:'Save'})[type]+'</span>';
-    });
-    function status(s){q('.mm-sr').textContent=s}
-    function select(i,announce=true){
-      active=i;
-      const [kind,top,bottom,caption,sent,reply,commentText]=library[brand.key][i];
-      const {name,bg,color}=brand;
-      const handle=name.replaceAll(' ','').toLowerCase(),letter=name[0],alt=descriptions[kind];
-      const avatar=q('.mm-avatar');
-      avatar.textContent=letter;avatar.style.background=bg;avatar.style.color=color;
-      q('.mm-ask span').textContent='Make a meme about '+ideas[brand.key][i]+'.';
-      q('.mm-from b span').textContent=name;
-      q('.mm-reason').textContent=i===0?window.moExamples[brand.key].reason:'I’ll put '+name+' on the image so your name stays with the joke when it’s shared.';
-      q('.mm-group').textContent=groups[brand.key];
-      q('.mm-user strong').textContent=network==='instagram'?'@'+handle:name;
-      q('.mm-index').textContent=(i+1)+' / 8';
-      feature.dataset.brandName=name;feature.style.setProperty('--meme-color',color);
-      feature.innerHTML=artwork(i);
-      feature.setAttribute('role','img');
-      feature.setAttribute('aria-label',alt+'. '+(top+' '+bottom).replaceAll('<br>',' '));
-      q('.mm-shared').innerHTML=artwork(i);
-      const byline=q('.mm-sent > b');
-      byline.textContent=name;
-      byline.dataset.letter=letter;
-      byline.style.setProperty('--mm-paper',bg);
-      byline.style.setProperty('--mm-ink',color);
-      share.setAttribute('aria-label','Preview sharing this '+name+' post in a group chat');
-      q('.mm-caption b').textContent=network==='instagram'?'@'+handle:'';
-      q('.mm-caption span').textContent=caption;
-      question.textContent=sent;answer.textContent=reply;
-      q('.mm-comment span').textContent=commentText;
-      q('.mm-comment').hidden=true;
-      comment.setAttribute('aria-expanded','false');
-      store.setAttribute('aria-pressed',String(saved.has(key(i))));
-      like.setAttribute('aria-pressed',String(liked.has(key(i))));
-      thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-      if(announce)status(name+'. '+q('.mm-ask span').textContent+' '+feature.getAttribute('aria-label')+'. '+caption);
+
+    const list=document.querySelector('.meme-list');
+    function render(b){
+      brand=b;
+      list.innerHTML=library[b.key].map((entry,i)=>
+        '<figure><div class="meme-photo">'+artwork(i)+'</div><b style="background:'+b.color+'">'+b.name+'</b><figcaption>'+entry[3]+'</figcaption></figure>'
+      ).join('');
+      list.scrollLeft=0;
     }
-    const endPreview=()=>{fastStart=false;control?.finish();render(duration,false);};
-    function refreshGallery(){
-      root.dataset.example=brand.key;
-      q('.mm-grid').replaceChildren();thumbs.length=0;
-      library[brand.key].forEach(([kind,top],i)=>{
-      const b=document.createElement('button');
-      b.type='button';b.dataset.meme=i;b.setAttribute('aria-label',brand.name+'. '+top.replaceAll('<br>',' '));
-      b.innerHTML=artwork(i);b.classList.toggle('mm-kept',saved.has(key(i)));
-      b.addEventListener('click',event=>{
-        endPreview();select(i);
-        const ask=q('.mm-ask');
-        if(event.isTrusted&&ask.getBoundingClientRect().top<64)ask.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
-        else if(post.getBoundingClientRect().top<64)post.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'center'});
-      });
-      q('.mm-grid').append(b);thumbs.push(b);
-    });
-      select(0,false);
-    }
-    all('[data-network]').forEach(button=>button.addEventListener('click',()=>{
-      endPreview();network=button.dataset.network;post.dataset.view=network;
-      all('[data-network]').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
-      icons();select(active);
-    }));
-    [[like,liked],[store,saved]].forEach(([button,set])=>button.addEventListener('click',()=>{
-      endPreview();
-      if(set.has(key(active)))set.delete(key(active));else set.add(key(active));
-      button.setAttribute('aria-pressed',String(set.has(key(active))));
-      if(button===store){thumbs[active].classList.toggle('mm-kept',set.has(key(active)));status(set.has(key(active))?'Saved for this visit.':'Removed from saved examples.')}
-    }));
-    comment.addEventListener('click',()=>{
-      endPreview();
-      const reply=q('.mm-comment');
-      reply.hidden=!reply.hidden;comment.setAttribute('aria-expanded',String(!reply.hidden));
-    });
-    const duration=25000;
-    const ramp=(t,start,len)=>Math.min(1,Math.max(0,(t-start)/len));
-    const ease=x=>1-(1-x)**3;
-    const pop=x=>1+2.6*(x-1)**3+1.6*(x-1)**2;
-    function render(t,staticMode){
-      // A tap on Share skips the introductory pause while keeping the same playback controls.
-      const done=t>=duration;
-      if(fastStart)t=Math.min(duration,10500+t*1.5);
-      t=t<10500?t/5:2100+(t-10500)*6800/14500;
-      if(done||staticMode)fastStart=false;
-      const hold=staticMode||t<2100||t>=8100;
-      thread.hidden=hold;
-      share.classList.toggle('mm-active',!staticMode&&t>1750&&t<3100);
-      store.classList.toggle('mm-active',!staticMode&&t>6420&&t<7780);
-      if(hold)return;
-      const open=ease(ramp(t,2100,490)),exit=ramp(t,7630,470);
-      thread.style.opacity=open*(1-exit);
-      const flight=ease(ramp(t,2180,910));
-      send.style.transform='translate3d('+(-64*(1-flight))+'%,0,0) scale('+(2.05-1.05*flight)+')';
-      const show=(el,at,span)=>{
-        const n=ramp(t,at,span);
-        el.style.opacity=ease(n);
-        el.style.transform='translateY('+((1-ease(n))*80)+'%) scale('+(.78+.22*pop(n))+')';
-      };
-      show(question,3240,480);
-      show(answer,4470,470);
-      show(save,6440,550);
-    }
-    icons();refreshGallery();
-    window.addEventListener('mo:brand',event=>{
-      if(!library[event.detail?.key]||event.detail.key===brand.key)return;
-      brand=event.detail;fastStart=false;refreshGallery();
-      if(reduced.matches)endPreview();else control?.replay();
-    });
-    if(window.moScene)control=window.moScene({target:post,mount:q('.mm-tools'),label:'group chat',duration,render,threshold:.58});
-    share.addEventListener('click',()=>{
-      if(!thread.hidden){endPreview();status('Back to the post.');return}
-      status(groups[brand.key]+'. Shared a post by '+brand.name+'. '+question.textContent+' '+answer.textContent);
-      if(control&&!reduced.matches){fastStart=true;control.replay();return}
-      render(21100,false);
-    });
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
+    render(brand);
+    window.addEventListener('mo:brand',e=>render(e.detail));
+});
 
 (()=>{
  'use strict';
@@ -3832,10 +3597,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   el.addEventListener('touchcancel',()=>start=null,{passive:true});
  }
  swipe(q('.week-content'),n=>window.dispatchEvent(new CustomEvent('cycleDay',{detail:n})));
- swipe(q('.mm-feature'),n=>{
-  const list=all('#social [data-meme]'),i=list.findIndex(b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-current')==='true');
-  if(i>=0)list[(i+n+list.length)%list.length].click();
- });
 });
 })();
 
@@ -4202,7 +3963,6 @@ document.addEventListener('DOMContentLoaded',()=>{
       inMap('.g-scope').textContent=item.online
         ? 'You publish the page. Google Search management and tracking are separate from the $27 pass.'
         : 'You publish the page. Google Search, Maps and Business Profile management are separate from the $27 pass.';
-      google.querySelectorAll('[data-brand]').forEach(el=>el.setAttribute('aria-pressed',String(el.textContent===b.tab)));
       map.hidden=!!item.online;
       google.classList.toggle('g-online',!!item.online);
       inTable('.mx-ask p').textContent = item.rivalAsk;
