@@ -396,8 +396,8 @@ dialog::backdrop{background:#080d19a8;backdrop-filter:blur(10px)}
 .incoming,#answer{border-radius:20px;width:fit-content;max-width:91%;padding:14px 17px;overflow-wrap:anywhere}
 .incoming{background:#eef0f3;border-bottom-left-radius:4px}
 .draft-line{display:flex;justify-content:flex-end;align-items:center;font-size:14px;font-weight:700;gap:7px;margin:12px 0 6px}.draft-line .mo-face{width:28px}
-.bubble-area{position:relative}.typing{display:flex;align-items:center;gap:5px;background:#e4ecff;border-radius:22px;padding:16px;position:absolute;top:0;right:0}
-.typing i{height:8px;width:8px;border-radius:50%;background:var(--blue)}
+.bubble-area{position:relative}
+
 #answer{margin-left:auto;background:#0964eb;color:white;border-bottom-right-radius:4px}
 .thread .jump{margin:12px 0 0 auto;font-size:15px}
 .reply-switch{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #eef0f2;padding:18px 25px}
@@ -411,14 +411,14 @@ dialog::backdrop{background:#080d19a8;backdrop-filter:blur(10px)}
 .credit-dots i{border-radius:6px;height:39px;background:#1767f9;transition:background .32s}.credit-dots i.spent{background:#cdd5e2}.credit-dots i.variation{background:#e3e7ef}
 .purchasing{margin-top:40px;justify-content:center;gap:25px}
 #how{background:linear-gradient(157deg,#fff 25%,#eff6ff 70%,#f7f6ff)}
-.starter{padding:clamp(20px,2.8vw,35px)}.starter-control{margin-left:auto}.starter .mo-face{width:42px;margin-left:-4px}
+.starter{padding:clamp(20px,2.8vw,35px)}.starter .mo-face{width:42px;margin-left:-4px}
 .starter h3{font-size:25px}.starter label,.starter legend{display:block;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.02em;margin-top:19px}
 .starter fieldset{padding:0;border:0;min-width:0;margin-top:19px}.starter legend{margin-top:0;padding:0}
 .starter input{display:block;font-size:16px;line-height:1.3;padding:13px 15px;border-radius:13px;font-weight:400;width:100%;border:1px solid #bbc4d0;letter-spacing:-.012em;margin-top:8px;background:#fff}
 .starter input::placeholder{color:#545b64}
 .starter .goals{justify-content:flex-start;gap:6px;margin-top:9px}.goals button{font-size:14px;padding:8px 11px}
 .prompt-area{padding:20px;margin-top:22px;border-radius:18px;background:#f0f4fb;letter-spacing:-.014em;overflow-wrap:anywhere}
-#prompt-text{opacity:calc(.14 + .86 * var(--reveal,1));transform:translateY(calc((1 - var(--reveal,1)) * 8px))}
+
 .prompt-area .jump{margin-top:12px;font-size:16px}.starter .fine{margin-top:15px;font-size:13px}
 #questions h2{text-align:center;margin-bottom:36px}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:clamp(17px,1.8vw,22px);font-weight:700;letter-spacing:-.025em;list-style:none;padding:22px 0}
 summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 28px/1 Arial;color:#717783}details[open] summary:after{content:"−"}details p{padding:0 30px 22px 0;color:#45484f;font-size:17px;line-height:1.55;letter-spacing:-.014em}
@@ -661,10 +661,9 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 #social .mm-shared{position:relative;aspect-ratio:1.62}
 #social .mm-sent > b{display:flex;align-items:center;gap:1.25cqi;padding:1.3cqi 1.6cqi;font-size:3.6cqi;letter-spacing:-.035em;line-height:1.1}
 #social .mm-sent > b:before{content:attr(data-letter);display:grid;place-items:center;border-radius:50%;width:5.6cqi;aspect-ratio:1;font-size:3.4cqi;color:var(--mm-ink);background:var(--mm-paper)}
-#social .mm-blue,#social .mm-answer,#social .mm-dots,#social .mm-save{position:absolute;line-height:1.2;max-width:42%;text-align:left;font-size:3.65cqi;padding:2cqi 2.5cqi;border-radius:3cqi;letter-spacing:-.025em;font-weight:600}
+#social .mm-blue,#social .mm-answer,#social .mm-save{position:absolute;line-height:1.2;max-width:42%;text-align:left;font-size:3.65cqi;padding:2cqi 2.5cqi;border-radius:3cqi;letter-spacing:-.025em;font-weight:600}
 #social .mm-blue{left:5%;top:23%;color:#fff;background:#1264f6;border-bottom-right-radius:.7cqi}
-#social .mm-answer,#social .mm-dots{left:5%;top:51%;background:#fff;border-bottom-left-radius:.7cqi}
-#social .mm-dots i{display:inline-block;width:1.8cqi;height:1.8cqi;border-radius:50%;background:#777;margin:0 .5cqi}
+#social .mm-answer{left:5%;top:51%;background:#fff;border-bottom-left-radius:.7cqi}
 #social .mm-save{right:5%;bottom:4%;background:#121518;color:white;font-size:3.1cqi;gap:1.1cqi;padding:1.3cqi 2.2cqi}
 #social .mm-save svg{width:3.3cqi;height:3.3cqi}
 @media(max-width:410px){#social [data-view=facebook] .mm-actions button{font-size:11px;gap:3px}#social .mm-actions svg{width:17px;height:17px}#social .mm-switch button{font-size:14px}}
@@ -1361,7 +1360,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ad-input{display:grid;max-width:87%;width:fit-content;margin:0 0 0 auto;background:#f0f2f5;color:#191b1f;padding:2.8cqi 4cqi;border-radius:20px 20px 5px 20px;font-size:clamp(14px,4.4cqi,18px);line-height:1.32;letter-spacing:-.02em}
 .ad-input span{grid-area:1/1}
 .ad-sizer{opacity:0}
-.ad-typed.typing-ad:after{content:'';border-right:2px solid #1766ee}
 .ad-answer{margin:2.2cqi 0;gap:1.6cqi;letter-spacing:-.025em;font-size:clamp(14px,4.3cqi,18px)}
 .ad-answer .mo-face{width:9.3cqi;margin-left:-.7cqi}
 .ad-status{font-size:.94em;color:#535b69;padding-left:1cqi}
@@ -1667,7 +1665,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <div class="mm-group">Group chat</div>
           <div class="mm-sent"><div class="mm-shared"></div><b></b></div>
           <div class="mm-blue"></div><div class="mm-answer"></div>
-          <div class="mm-dots"><i></i><i></i><i></i></div>
           <div class="mm-save"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14v19l-7-4-7 4Z"/></svg>Saved</div>
         </div>
       </div>
@@ -1790,9 +1787,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div><div class="eyebrow">Customer replies</div><h2>A customer texts mid-job. What do you say?</h2>
 <p class="lead" id="reply-caption">A quick answer can help someone decide. Paste their question into Mo, then check and send the reply.</p>
 <button data-change class="brand-toggle"></button></div>
-<div class="inbox"><div class="inbox-head"><div class="msg-person"><span class="avatar"></span><div><strong id="sender"></strong><small data-name></small></div></div><span class="reply-control"></span></div>
+<div class="inbox"><div class="inbox-head"><div class="msg-person"><span class="avatar"></span><div><strong id="sender"></strong><small data-name></small></div></div></div>
 <div class="thread"><p class="incoming"></p><div class="draft-line"><span class="mo-face"></span> Mo’s draft</div>
-<div class="bubble-area"><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div><p id="answer"></p></div>
+<div class="bubble-area"><p id="answer"></p></div>
 <button class="jump" data-copy="answer"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy reply</button></div>
 <div class="reply-switch" aria-label="Choose a customer question" role="group"></div></div>
 </div></section>
@@ -1891,7 +1888,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div><div class="eyebrow">Your turn</div><h2 id="close-line">What should your first ad say?</h2>
 <p class="lead" id="close-ask">What would you like to book?</p><div class="offer-options tabs" role="group" aria-labelledby="close-ask"></div>
 <p class="lead">Pick an example or add your offer. We’ll write your first request. Paste it into ChatGPT or Claude after connecting Mo.</p><button class="brand-toggle" data-change></button></div>
-<div class="starter"><div class="msg-person"><span class="mo-face"></span><h3>Your first message</h3><span class="starter-control"></span></div>
+<div class="starter"><div class="msg-person"><span class="mo-face"></span><h3>Your first message</h3></div>
 <label>What’s your offer?<input id="svc" autocomplete="off" maxlength="100" placeholder="A free roof inspection"></label>
 <label>Who’s it for?<input id="place" autocomplete="off" maxlength="96" placeholder="Homeowners in Austin"></label>
 <fieldset><legend>What’s the goal?</legend><div class="tabs goals" role="group" aria-label="Campaign goal"></div></fieldset>
@@ -3061,15 +3058,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  const logo='<img src="data:image/webp;base64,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" alt=""><span class="pupils"></span>';
  all('.mo-face').forEach(el=>el.innerHTML=logo);
  const briefPlayer=scene('.brief-stage','.cue-control','campaign brief',5300,t=>{
-  const u=ease(progress(t,1000,550));
-  show(q('.brief-reply'),u,10);
-  all('#insight span').forEach((n,i,a)=>n.style.opacity=.09+.91*ease(progress(t,1180+2200*i/a.length,310)));
   q('.journey').style.setProperty('--progress',ease(progress(t,1770,2930)));
   all('.journey li').forEach((n,i)=>n.style.setProperty('--at',ease(progress(t,1630+840*i,480))));
  });
  
  const adPlayer=scene('.single-demo','.ad-control','ad example',4700,t=>{
-  show(q('.single-reply div'),ease(progress(t,480,600)),6);
   show(q('.single-art'),ease(progress(t,1600,780)),12);
  });
  function setAds(brand){
@@ -3148,14 +3141,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   all('.reply-switch button').forEach((el,j)=>txt(el,questions[j][0]));press('.reply-switch button',i);
   txt('#sender','Jamie M.');txt('.avatar','JM');txt('.incoming',questions[i][1]);txt('#answer',questions[i][2]);
  }
- const replyPlayer=scene('.inbox','.reply-control','reply draft',5400,t=>{
-  show(q('.incoming'),ease(progress(t,0,340)),7);
-  show(q('.typing'),progress(t,410,270)*(1-progress(t,1510,250)),0);
-  all('.typing i').forEach((v,i)=>v.style.transform='translateY('+(-3*Math.max(0,Math.sin(t/125-i)))+'px)');
-  show(q('#answer'),ease(progress(t,1690,470)),8);
-  q('.thread .jump').disabled=t<1800;
- });
- q('.reply-switch').onclick=e=>{const el=e.target.closest('button');if(!el)return;reply(+el.dataset.question);if(reduced.matches){replyPlayer.replay();replyPlayer.finish()}else replyPlayer.replay()};
+ q('.reply-switch').onclick=e=>{const el=e.target.closest('button');if(el)reply(+el.dataset.question)};
  function apply(i,animate){
   index=i;const brand=b();window.moBrand=brand;
   all('.sample-pills button').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.brand===i)));press('.dest-examples button',order.indexOf(i));press('.change-list button',order.indexOf(i));
@@ -3170,14 +3156,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   q('.journey ol').innerHTML=example.steps.map((step,n)=>'<li><span>'+('0'+(n+1))+'</span>'+step.join('<br>')+'</li>').join('');
   q('.closing-fan').innerHTML=[1,0,2].map(n=>'<div>'+art(brand,n)+'</div>').join('');
   q('.pass-recap').innerHTML=[3,1,0,4,5].map((n,k)=>'<div style="--i:'+(k-2)+';z-index:'+(4-Math.abs(k-2))+'">'+art(brand,n)+'</div>').join('');
-  txt('#brief',example.ask.join(' '));q('#insight').innerHTML=example.reply.join(' ').split(' ').map(w=>'<span>'+w+' </span>').join('');
+  txt('#brief',example.ask.join(' '));txt('#insight',example.reply.join(' '));
   all('[data-name]').forEach(el=>txt(el,brand.name));
   all('.brand-toggle').forEach(el=>{el.innerHTML=thumb(brand)+brand.tab+'<span>⌄</span>';el.setAttribute('aria-label','Change sample business. Current example is '+brand.tab)});
   setAds(brand,animate);selectDay(0,false);page();pageMode=-1;destination(reduced.matches?3:0,false);reply(brand.key==='air'?2:0);
   window.dispatchEvent(new CustomEvent('mo:brand',{detail:brand}));
   if(animate){
-   reveal(q('.brief-chat'));
-   for(const p of [briefPlayer,adPlayer,weekPlayer,pagePlayer,replyPlayer]){
+   for(const p of [briefPlayer,adPlayer,weekPlayer,pagePlayer]){
     p.replay();if(reduced.matches)p.finish();
    }
   }
@@ -3210,13 +3195,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   txt('#prompt-text','Mo, help me '+intent+'. I’m offering '+val('#svc')+' to '+val('#place')+'. Ask me for any missing details first. Then make one Facebook ad with an image, a short caption and a clear next step.');
  };
  prompt();
- const starter=scene('.starter','.starter-control','first brief',4400,t=>{
-  if(q('#svc').value||q('#place').value)return;
-  q('.starter').style.setProperty('--reveal',ease(progress(t,800,1600)));
- });
- function edit(){starter.cancel();q('.starter').style.setProperty('--reveal',1);q('.starter-control').hidden=true;prompt()}
- all('.starter input').forEach(n=>{n.addEventListener('input',edit);n.addEventListener('focus',edit)});
- q('.goals').onclick=e=>{const btn=e.target.closest('button');if(btn){goal=+btn.dataset.goal;edit();reveal(q('#prompt-text'))}};
+ all('.starter input').forEach(n=>n.addEventListener('input',prompt));
+ q('.goals').onclick=e=>{const btn=e.target.closest('button');if(btn){goal=+btn.dataset.goal;prompt()}};
  function setClose(brand){
   const [title,ask,loc,choices,services,defaultGoal]=brand.close;
   txt('#close-line','What should your first ad say?');txt('#close-ask',ask);
@@ -3235,7 +3215,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   press('.offer-options button',i);
   field.value=b().close[4][i]||'';field.placeholder=i===3?'[your offer]':b().close[4][0];field.dataset.auto='true';
   goal=b().key==='software'&&i===2?2:b().close[5];
-  edit();reveal(q('#prompt-text'));if(i===3)field.focus();
+  prompt();if(i===3)field.focus();
  });
  scene('.pass-recap','.recap-control','campaign examples',2400,t=>{
   q('.pass-recap').style.setProperty('--fan',ease(progress(t,90,1170)));
@@ -3507,7 +3487,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       return '<span class="mm-art mm-'+look+'">'+markup+'</span>';
     };
     const key=i=>brand.key+'-'+i;
-    const post=q('.mm-post'),feature=q('.mm-feature'),thread=q('.mm-chat'),send=q('.mm-sent'),question=q('.mm-blue'),answer=q('.mm-answer'),dots=q('.mm-dots'),save=q('.mm-save');
+    const post=q('.mm-post'),feature=q('.mm-feature'),thread=q('.mm-chat'),send=q('.mm-sent'),question=q('.mm-blue'),answer=q('.mm-answer'),save=q('.mm-save');
     const like=q('[data-mm=like]'),store=q('[data-mm=save]'),comment=q('[data-mm=comment]'),share=q('[data-mm=share]');
     const reduced=matchMedia('(prefers-reduced-motion:reduce)');
     let active=0,network='instagram',control,fastStart=false;
@@ -3611,10 +3591,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         el.style.transform='translateY('+((1-ease(n))*80)+'%) scale('+(.78+.22*pop(n))+')';
       };
       show(question,3240,480);
-      show(answer,5090,470);
+      show(answer,4470,470);
       show(save,6440,550);
-      dots.hidden=t<4080||t>5070;
-      if(!dots.hidden)Array.from(dots.children).forEach((el,i)=>el.style.transform='translateY('+(-55*Math.max(0,Math.sin(t/110-i)))+'%)');
     }
     icons();refreshGallery();
     window.addEventListener('mo:brand',event=>{
