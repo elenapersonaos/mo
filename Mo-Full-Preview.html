@@ -1465,7 +1465,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <h2>Will they remember you next week?</h2>
 <p class="lead">Someone who scrolls past today may need you next week. Mo writes seven posts to help them remember you.</p></div>
 <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-<div class="week-preview"><div class="brief-chat"><span class="you">You</span><p id="week-ask"></p></div><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p>Here’s a week of posts for <span data-name></span>.</p></div></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
+<div class="week-preview"><div class="brief-chat"><span class="you">You</span><p id="week-ask">Mo, how can I promote our $79 tune-up without posting the same thing every day?</p></div><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="week-reply">Start with a filter tip on Monday, share a thermostat joke on Tuesday and invite people to book on Friday. Here’s the full week for Canyon Air.</p></div></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
 <div class="week-content"><div class="post-preview"></div><div class="post-copy"><div id="post-day"></div><h3 id="post-head"></h3><p id="post-text"></p><button class="jump" data-copy="post-text"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy caption</button></div></div>
 <div class="subbar"><span class="week-control"></span></div>
 </div></div></section>
@@ -2279,6 +2279,14 @@ window.moWeeks = {
   ]
 };
 
+window.moWeekAdvice = {
+  air: 'Start with a filter tip on Monday, share a thermostat joke on Tuesday and invite people to book on Friday.',
+  tidy: 'Share a kitchen tip on Monday, joke about crumbs on Tuesday and offer a first clean on Friday.',
+  lawn: 'Share a mowing tip on Monday, joke about fast-growing grass on Tuesday and offer a first mow on Friday.',
+  coffee: 'Share a brewing tip on Monday, joke about noisy grinders on Tuesday and feature House Blend on Friday.',
+  software: 'Share an approval tip on Monday, joke about file names on Tuesday and invite people to try Briefly on Friday.'
+};
+
 // Captions for the six finished designs of each illustrative business.
 window.moCaptions={
  air:[
@@ -2947,7 +2955,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   txt('.story-id b',example.name);txt('.story-id small',example.sub);
   txt('#follow-up-chapter h2',local?'A customer texts mid-job. What do you say?':'What’s holding them back?');
   txt('#reply-caption','A quick answer can help someone decide. Paste their question into Mo, then check and send the reply.');
-  txt('#week-ask','Write a week of posts for '+brand.topic+'.');
+  txt('#week-ask','Mo, how can I promote '+brand.topic+' without posting the same thing every day?');
+  txt('#week-reply',window.moWeekAdvice[brand.key]+' Here’s the full week for '+brand.name+'.');
   txt('.journey p',example.label);
   q('.journey ol').innerHTML=example.steps.map((step,n)=>'<li><span>'+('0'+(n+1))+'</span>'+step.join('<br>')+'</li>').join('');
   q('.closing-fan').innerHTML=[1,0,2].map(n=>'<div>'+art(brand,n)+'</div>').join('');
