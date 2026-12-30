@@ -1305,6 +1305,57 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .ad-inquiry{max-width:360px;margin:20px auto 0;text-align:center;text-wrap:balance}
 .ad-inquiry b{display:block;font-size:14px;color:#515965;margin-bottom:5px}
 .ad-inquiry p{font-size:clamp(16px,1.4vw,18px);text-wrap:balance}
+
+/* Keep each deliverable with the reply that introduces it. */
+.mo-output{min-width:0;width:100%;margin-top:20px;padding:clamp(16px,2.4vw,28px);border-radius:24px;background:#fff;border:1px solid #e4e8ef;box-shadow:0 8px 28px #19315408}
+.mo-output>.brief-reply,#shift .mo-output>.era-bottom{width:100%;max-width:100%;margin:0 0 20px}
+.mo-output>.brief-reply:last-child{margin-bottom:0}
+#story-title{text-wrap:balance}
+#story .journey{border-top:1px solid #e8ecf1;padding-top:20px;margin-top:20px}
+#week .week-content,.mo-output .mx-panel{box-shadow:none;border-radius:16px}
+#week .week-content{padding:16px}
+#week .mo-output{padding-bottom:8px}
+#social .meme-chat{margin-bottom:0}
+#social .mo-output>.brief-reply{max-width:705px}
+.ff-layout{grid-template-areas:'intro demo'}
+.ff-layout>.mo-output{grid-area:demo}
+.ff-copy{align-self:center}
+#shift .mo-output{overflow:hidden}
+#shift .mo-output>.era-bottom{min-height:122px;padding-right:36px}
+#shift .era-bottom .you{padding-right:0}
+#destination .dest-chat>.brief-chat{width:min(85%,600px);margin-inline:auto max(0px,calc(50% - 353px))}
+#destination .mo-output{overflow:hidden;padding-bottom:0}
+#destination .mo-output>.brief-reply{position:relative;z-index:2;max-width:710px}
+#destination .mo-output .duo{width:100%;margin:auto}
+#google .g-draft{margin:0 0 20px}
+#google .g-draft h3{margin-top:0}
+#rivals .mx-panel{padding:10px}
+#follow-up-chapter .thread{background:#f6f7f9}
+.thread .mo-output{padding:16px}
+.thread .mo-output>.brief-reply{margin:0}
+#follow-up-chapter .thread .jump{margin-top:10px}
+@media(max-width:900px){
+ .mo-output{padding:16px}
+ #feeds .mo-output,#direct .mo-output,#google .mo-output{max-width:550px;margin:0 auto}
+ #feeds .ff-copy{max-width:550px}
+ #destination .dest-chat{max-width:600px}
+ #rivals .mo-output{margin-top:0}
+ #direct .lead-map .tabs{flex-wrap:wrap}
+}
+@media(max-width:480px){
+ .mo-output{padding:14px 10px;border-radius:19px}
+ .mo-output>.brief-reply{gap:6px;padding-inline:2px}
+ .mo-output>.brief-reply .mo-face{width:36px}
+ #week .daystrip{gap:3px}
+ #week .daystrip button{padding-inline:0}
+ #week .week-content{padding:14px 8px}
+ #rivals .mx-panel{padding:6px}
+ #shift .mo-output>.era-bottom{min-height:160px;padding-right:0}
+ #shift #era-copy strong{padding-right:8px}
+ #shift .mo-output>.era-bottom .you{padding-right:44px}
+ .thread .mo-output{padding:12px 7px}
+ #destination .dest-chat>.brief-chat{width:92%}
+}
 </style>
 </head><body id="top">
 <a class="skip" href="#main">Skip to the offer</a>
@@ -1407,16 +1458,17 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 </section>
 <section id="story" class="chapter" aria-labelledby="story-title">
 <div class="wide">
-<div class="centered"><div class="eyebrow">Your marketing plan</div>
-<h2 id="story-title">A $79 tune-up could be just the start.</h2>
-<p class="lead"><span id="story-example">Canyon Air Heating &amp; Cooling has two openings on Thursday.</span></p></div>
+<div class="centered"><div class="eyebrow" id="story-brow">Mo gets to know your HVAC business</div>
+<h2 id="story-title">Two openings Thursday. Here’s Mo’s plan.</h2>
+<p class="lead"><span id="story-example">Tell Mo where you work, what you charge and when you’re free. He uses those details to help you reach homeowners who need a tune-up.</span></p></div>
 <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="brief-stage"><div class="story-id"></div>
 <div class="brief-chat"><span class="you">You</span><p id="brief"></p></div>
+<article class="mo-output" aria-label="Mo’s answer">
 <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="insight"></p></div></div>
-<div class="cue-control"></div>
-</div>
 <div class="journey"><p></p><ol aria-label="Possible next steps"></ol></div>
+</article>
+<div class="cue-control"></div></div>
 <section id="ads" aria-labelledby="ads-title">
  <div class="ad-pitch">
   <div class="eyebrow">Facebook &amp; Instagram ads</div>
@@ -1426,8 +1478,9 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
  </div>
  <div class="single-demo">
   <div class="brief-chat"><span class="you">You</span><p class="single-ask"></p></div>
-  <div class="single-reply brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p></p></div><span class="ad-control"></span></div>
+  <article class="mo-output" aria-label="Mo’s answer"><div class="single-reply brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p></p></div><span class="ad-control"></span></div>
   <img class="single-art" loading="lazy" width="384" height="480" alt="">
+  </article>
   <div class="ad-inquiry"><b>Sample message from a potential customer</b><p></p></div>
  </div>
 </section>
@@ -1439,7 +1492,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <h2 id="ff-title">Two potential customers. Two different questions.</h2>
       <p class="deck"></p>
       <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
+    <div class="brief-chat"><span class="you">You</span><p>Mo, how can I reach people who care about different things?</p></div>
     </div>
+    <article class="mo-output" aria-label="Mo’s answer">
+    <div class="ff-payoff brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p><strong></strong><span></span></p></div></div>
     <figure class="ff-demo">
       <div class="ff-duo" id="ff-examples" role="img" aria-live="polite" aria-atomic="true" aria-label="Different customer questions and the ads that answer them">
         <div class="ff-lane" aria-hidden="true"><div class="ff-note"></div><div class="ff-answer"></div><div class="ff-device"></div></div>
@@ -1450,7 +1506,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
         <button type="button" class="ff-more" aria-controls="ff-examples">Show fresh ads <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
       </figcaption>
     </figure>
-    <div class="ff-payoff brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p><strong></strong><span></span></p></div></div>
+</article>
   </div>
 </section>
 
@@ -1461,7 +1517,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   <p class="lead tr-result">Tell Mo once. He drafts a matching ad, web page and reply. You choose what to publish and send.</p>
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="shift-chat"><div class="brief-chat"><span class="you">You</span><p id="era-ask"></p></div>
-  <div class="era-bottom brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="era-copy"><strong></strong><span></span></p></div><span class="era-control"></span></div></div>
+  <article class="mo-output" aria-label="Mo’s answer"><div class="era-bottom brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="era-copy"><strong></strong><span></span></p></div><span class="era-control"></span></div>
   <div class="era-track" role="group" aria-label="Explore what Mo writes for the same offer">
    <button type="button" data-era="0" aria-controls="era-copy"><span class="era-object" aria-hidden="true"><span class="era-browser"><i></i><b data-name></b><span class="era-pic"></span><small></small></span></span>Website</button>
    <button type="button" data-era="1" aria-controls="era-copy"><span class="era-object" aria-hidden="true"><span class="era-phone"><b data-name></b><span class="era-pic"></span><small></small></span></span>Ad</button>
@@ -1469,6 +1525,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
      <span data-specialist="ads"></span><span data-specialist="social"></span><span data-specialist="pages"></span><span data-specialist="followup"></span><span data-specialist="data"></span><span class="mo-face"></span>
     </span></span>Reply</button>
   </div>
+</article></div>
   <a href="#order" data-buy class="primary">Get Mo for $27 <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
  </div>
 </section>
@@ -1478,9 +1535,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <h2>Will they remember you next week?</h2>
 <p class="lead">Someone who scrolls past today may need you next week. Mo writes seven posts to help them remember you.</p></div>
 <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-<div class="week-preview"><div class="brief-chat"><span class="you">You</span><p id="week-ask">Mo, how can I promote our $79 tune-up without posting the same thing every day?</p></div><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="week-reply">Start with a filter tip on Monday, share a thermostat joke on Tuesday and invite people to book on Friday. Here’s the full week for Canyon Air.</p></div></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
+<div class="week-preview"><div class="brief-chat"><span class="you">You</span><p id="week-ask">Mo, how can I promote our $79 tune-up without posting the same thing every day?</p></div><article class="mo-output" aria-label="Mo’s answer">
+<div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="week-reply">Start with a filter tip on Monday, share a thermostat joke on Tuesday and invite people to book on Friday. Here’s the full week for Canyon Air.</p></div></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
 <div class="week-content"><div class="post-preview"></div><div class="post-copy"><div id="post-day"></div><h3 id="post-head"></h3><p id="post-text"></p><button class="jump" data-copy="post-text"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy caption</button></div></div>
-<div class="subbar"><span class="week-control"></span></div>
+<div class="subbar"><span class="week-control"></span></div></article>
 </div></div></section>
 <section id="social" class="chapter" aria-labelledby="mm-title">
  <div class="wide">
@@ -1491,9 +1549,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
   <div class="meme-chat">
    <div class="brief-chat"><span class="you">You</span><p id="meme-ask">Mo, can you make a meme my customers would send to their dad?</p></div>
-   <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="meme-reply">Let’s show Dad’s face when someone opens a window with the AC on. I’ll put Canyon Air on it so your name gets shared with the joke.</p></div></div>
   </div>
-  <div class="meme-list" tabindex="0" role="region" aria-label="Sample memes"></div>
+  <article class="mo-output" aria-label="Mo’s answer">
+   <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="meme-reply">Let’s show Dad’s face when someone opens a window with the AC on. I’ll put Canyon Air on it so your name gets shared with the joke.</p></div></div>
+  <div class="meme-list" tabindex="0" role="region" aria-label="Sample memes"></div></article>
  </div>
 </section>
 
@@ -1503,7 +1562,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <p class="lead">If customers can’t find the deal they just saw, they may leave. Mo writes a page with the same offer and one clear next step.</p>
 <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 </div>
-<div class="wide duo"><div class="dest-body"><div class="dest-comparison">
+<div class="wide dest-chat"><div class="brief-chat"><span class="you">You</span><p>Mo, what should people see when they tap my ad?</p></div><article class="mo-output" aria-label="Mo’s answer"><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p>I’d put the offer they just saw at the top of the page. Here’s what I’d change so they know exactly what to do next.</p></div></div><div class="duo"><div class="dest-body"><div class="dest-comparison">
 <table aria-label="What changes on the page after a customer taps the ad">
 <thead><tr><th scope="col" aria-label="Page element"></th><th scope="col">Before</th><th scope="col">After with Mo</th></tr></thead>
 <tbody>
@@ -1514,7 +1573,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <div class="subbar"><p class="dest-stage"></p><span class="dest-control"></span></div>
 </div></div>
 <div class="phone-stage"><div id="pages-chapter" class="pc"></div><div class="matched-ad" aria-hidden="true"></div>
-<svg viewBox="0 0 100 30" fill="none" class="link-path" aria-hidden="true"><path d="M1 15h88" stroke="white" stroke-width="9"/><path d="M1 15h88" stroke="#2464e7" stroke-width="4" stroke-dasharray="7 6"/><path d="m80 4 14 11-14 11" stroke="#2464e7" stroke-width="5"/><circle r="7" cy="15" fill="#005aff" stroke="white" stroke-width="2"/></svg></div></div>
+<svg viewBox="0 0 100 30" fill="none" class="link-path" aria-hidden="true"><path d="M1 15h88" stroke="white" stroke-width="9"/><path d="M1 15h88" stroke="#2464e7" stroke-width="4" stroke-dasharray="7 6"/><path d="m80 4 14 11-14 11" stroke="#2464e7" stroke-width="5"/><circle r="7" cy="15" fill="#005aff" stroke="white" stroke-width="2"/></svg></div></div></article></div>
 </section>
 <section id="direct" class="chapter">
  <div class="wide duo">
@@ -1524,8 +1583,9 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
    <p class="lead">Mo writes the questions for your website’s contact form. You add them and connect the form to your inbox. When a customer reaches out, you’ll know what they need before you reply.</p>
    <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="brief-chat"><span class="you">You</span><p id="flow-ask"></p></div>
-   <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><div id="flow-draft"><p></p></div></div></div>
   </div>
+  <article class="mo-output" aria-label="Mo’s answer">
+   <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><div id="flow-draft"><p></p></div></div></div>
   <div class="lead-map">
    <div class="tabs" role="group" aria-label="Compare ways to get in touch"><button type="button" data-source="0">Shared request</button><button data-source="1" type="button">Your page</button></div>
    <div class="flow-box">
@@ -1536,6 +1596,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
    <div class="flow-bar"><b id="flow-status"></b><span class="flow-control"></span></div>
    <p class="fine tr-compare"></p>
   </div>
+</article>
  </div>
 </section>
 
@@ -1546,12 +1607,11 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <h2 id="mx-local-title">Will they find you on Google?</h2>
       <p class="lead"></p>
       <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-      <div class="g-draft">
-        <div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s draft for <span data-name></span></b></div>
-        <h3></h3><p></p>
-      </div>
+<div class="brief-chat"><span class="you">You</span><p>Mo, what should I put on my website so people can find me on Google?</p></div>
       <p class="g-scope"></p>
     </div>
+    <article class="mo-output" aria-label="Mo’s answer"><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p>Here’s the page title and description I’d use for <span data-name></span>.</p></div></div>
+    <div class="g-draft"><h3></h3><p></p></div>
     <div class="mx-local-demo">
     <div class="mx-panel mx-local">
       <div class="mx-map" role="group" aria-label="Sample service area">
@@ -1589,6 +1649,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     </div>
 
     </div>
+    </article>
   </div>
 </section>
 
@@ -1598,8 +1659,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <p class="lead" id="reply-caption">A quick answer can help someone decide. Paste their question into Mo, then check and send the reply.</p>
 <button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="inbox"><div class="inbox-head"><div class="msg-person"><span class="avatar"></span><div><strong id="sender"></strong><small data-name></small></div></div></div>
-<div class="thread"><p class="incoming"></p><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="answer"></p></div></div>
-<button class="jump" data-copy="answer"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy reply</button></div>
+<div class="thread"><p class="incoming"></p><article class="mo-output" aria-label="Mo’s answer"><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="answer"></p></div></div>
+<button class="jump" data-copy="answer"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy reply</button></article></div>
 <div class="reply-switch" aria-label="Choose a customer question" role="group"></div></div>
 </div></section>
 <section id="next" class="ml chapter" aria-labelledby="next-title">
@@ -1646,10 +1707,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <div class="eyebrow">Optional comparison · +$17</div>
       <h2 id="mx-rival-title">Why choose you over the next business?</h2>
       <p class="lead">Send Mo three competitors’ websites. He compares them once and writes a headline that shows what makes you different.</p>
-      <div class="mx-ask brief-chat"><span class="you">You</span><p></p></div>
       <div class="mx-tools"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
+      <div class="mx-ask brief-chat"><span class="you">You</span><p></p></div>
     </div>
     <div class="mx-rival-demo">
+      <article class="mo-output" aria-label="Mo’s answer">
+      <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p class="mx-outcome"></p></div></div>
       <div class="mx-panel mx-compare">
         <div class="mx-columns" aria-hidden="true"><span>Sample site</span><span>Offer</span><span class="mx-field"></span></div>
         <div class="mx-sites" role="group" aria-label="Select a sample offer">
@@ -1660,7 +1723,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
         <div class="mx-quote"><span></span><q></q></div>
         <div class="mx-idea"><span></span><strong></strong></div>
       </div>
-      <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p class="mx-outcome"></p></div></div>
+
+      </article>
       <details class="mx-audit">
         <summary>What’s in a full market report?</summary>
         <p>The separate managed service can compare five competitors across ten searches and check their paid ads and social activity.</p>
@@ -2358,23 +2422,16 @@ window.moExamples={
   "sub": "HVAC  ·  Temecula Valley",
   "pic": "technician",
   "title": [
-   "A $79 tune-up could",
-   "be just the start."
+   "Two openings Thursday. Here’s Mo’s plan."
   ],
   "desc": [
-   "A homeowner who trusts you with a tune-up",
-   "may call you back for a bigger job. Tell Mo",
-   "what you sell and he’ll suggest who to",
-   "reach and what to say."
+   "Tell Mo where you work, what you charge and when you’re free. He uses those details to help you reach homeowners who need a tune-up."
   ],
   "ask": [
    "I run Canyon Air in Temecula. We have two openings Thursday for $79 tune-ups. No plan required. How do I fill them?"
   ],
   "reply": [
-   "Let’s offer nearby homeowners a",
-   "$79 tune-up. I’ll draft an ad and a",
-   "page where they can request a",
-   "time for Thursday."
+   "I’d show Temecula homeowners the $79 price and say “No plan required.” I’ll draft the ad and a page where they can request one of Thursday’s two spots."
   ],
   "label": "Where one visit could lead",
   "steps": [
@@ -2413,22 +2470,22 @@ window.moExamples={
     "Two different questions."
    ],
    "desc": [
-    "One homeowner wants to know the price. Another worries about joining a plan. Mo makes two ads for your $79 tune-up so each has a reason to call."
+    "One homeowner wants a price. Another wants to know if there’s a catch. Mo can show both of them why your tune-up might be right for them."
    ],
    "why": [
-    "Keep the ads that bring in jobs.",
-    "When people start scrolling past, I can",
-    "use your image credits to make a fresh",
-    "batch for you to test."
+    "I’d test one ad about the $79 price and one about skipping the plan.",
+    "Keep the ads that bring in jobs. When people start scrolling past, I can use your image credits to make a fresh batch."
    ],
    "extra": [
     "As your budget grows, test new ideas",
     "alongside the ads that already work.",
     "Change one thing at a time so you can",
     "see what made the difference."
-   ]
+   ],
+   "keep": "Keep the ads that bring in jobs."
   },
-  "reason": "I’ll show Dad the second someone cracks a window. Sound familiar?"
+  "reason": "I’ll show Dad the second someone cracks a window. Sound familiar?",
+  "brow": "Mo gets to know your HVAC business"
  },
  "tidy": {
   "tab": "Cleaning",
@@ -2436,23 +2493,16 @@ window.moExamples={
   "sub": "Home cleaning",
   "pic": "interior",
   "title": [
-   "One clean could",
-   "become a routine."
+   "Room for two new clients? Here’s Mo’s plan."
   ],
   "desc": [
-   "Give a family their Saturday back and they",
-   "may want the same help every other week.",
-   "Mo helps you show busy parents what a",
-   "first clean covers and how to book."
+   "Tell Mo what your first clean covers and how many clients you can take. He’ll show busy families why they might want you back every other week."
   ],
   "ask": [
    "We have room for two new clients. Our $99 first clean covers a kitchen and two bathrooms. How do we get the word out?"
   ],
   "reply": [
-   "Let’s show busy parents what $99",
-   "covers. One kitchen, two bathrooms",
-   "and a Saturday off. I’ll draft an ad",
-   "and a form to request a visit."
+   "I’d show parents what $99 buys them. One clean kitchen, two clean bathrooms and a free Saturday. I’ll draft the ad and a form for those two openings."
   ],
   "label": "How a first clean could turn into more",
   "steps": [
@@ -2501,19 +2551,19 @@ window.moExamples={
     "One parent wants Saturday back. Another wants to know the cost. Mo makes one ad about the time they’ll save and another about your $99 first clean."
    ],
    "why": [
-    "Keep the ads that bring in bookings.",
-    "When people start scrolling past, I can",
-    "use your image credits to make a fresh",
-    "batch for you to test."
+    "I’d test one ad about a free Saturday and one about the $99 price.",
+    "Keep the ads that bring in bookings. When people start scrolling past, I can use your image credits to make a fresh batch."
    ],
    "extra": [
     "As your budget grows, test new ideas",
     "alongside the ads that already work.",
     "Change one thing at a time so you can",
     "see what made the difference."
-   ]
+   ],
+   "keep": "Keep the ads that bring in bookings."
   },
-  "reason": "I’ll let the dog explain why a clean house never stays clean."
+  "reason": "I’ll let the dog explain why a clean house never stays clean.",
+  "brow": "Mo gets to know your cleaning business"
  },
  "lawn": {
   "tab": "Lawn care",
@@ -2521,23 +2571,16 @@ window.moExamples={
   "sub": "Lawn care",
   "pic": "home",
   "title": [
-   "More lawns.",
-   "Less driving."
+   "Mo plans around your Thursday route."
   ],
   "desc": [
-   "One new customer on a street you already",
-   "mow could save you a trip across town.",
-   "Mo helps you reach nearby homeowners",
-   "and show them what $49 covers."
+   "Tell Mo which streets you mow and when. He’ll suggest how to reach neighbors so you can spend more time mowing and less time driving."
   ],
   "ask": [
    "I mow on Oak Street every Thursday. Our $49 first mow includes edging and cleanup. Can I add another lawn nearby?"
   ],
   "reply": [
-   "Let’s offer neighbors a $49 first",
-   "mow with edging and cleanup. I’ll",
-   "draft an ad and a form that asks",
-   "for their street and ZIP code."
+   "I’d reach neighbors on Oak Street before Thursday. I’ll show that $49 includes edging and cleanup, then ask for their address so you can check the route."
   ],
   "label": "How one street could fill your route",
   "steps": [
@@ -2586,19 +2629,19 @@ window.moExamples={
     "One homeowner asks about price. Another wants to know who picks up the clippings. Mo makes one ad about your $49 first mow and another about cleanup."
    ],
    "why": [
-    "Keep the ads that bring in jobs.",
-    "When people start scrolling past, I can",
-    "use your image credits to make a fresh",
-    "batch for you to test."
+    "I’d test one ad about the $49 price and one about cleanup.",
+    "Keep the ads that bring in jobs. When people start scrolling past, I can use your image credits to make a fresh batch."
    ],
    "extra": [
     "As your budget grows, test new ideas",
     "alongside the ads that already work.",
     "Change one thing at a time so you can",
     "see what made the difference."
-   ]
+   ],
+   "keep": "Keep the ads that bring in jobs."
   },
-  "reason": "I’ll show the golf course Dad sees after one pass with the mower."
+  "reason": "I’ll show the golf course Dad sees after one pass with the mower.",
+  "brow": "Mo gets to know your lawn care business"
  },
  "coffee": {
   "tab": "Online coffee store",
@@ -2606,23 +2649,16 @@ window.moExamples={
   "sub": "Online coffee shop",
   "pic": "bag",
   "title": [
-   "One bag could start",
-   "a daily habit."
+   "Mo builds your ad around that first sip."
   ],
   "desc": [
-   "People can’t taste your coffee online.",
-   "Mo helps them picture their first cup so",
-   "they can decide if your blend belongs in",
-   "their morning routine."
+   "Tell Mo what your coffee tastes like and who buys it. He’ll help shoppers picture that first sip before they order a bag."
   ],
   "ask": [
    "Our $18 House Blend tastes like cocoa and caramel. How do we get more people to try it?"
   ],
   "reply": [
-   "Let’s reach people who brew at",
-   "home. I’ll write an ad about the",
-   "cocoa and caramel notes, with a",
-   "clear invitation to shop."
+   "I’d lead with cocoa and caramel for people who brew at home. I’ll put those tasting notes and the $18 price in the ad and on your House Blend page."
   ],
   "label": "How a first order could lead to more",
   "steps": [
@@ -2670,42 +2706,35 @@ window.moExamples={
     "One shopper checks the price per bag. Another cares about flavor. Mo makes one ad about the $18 price and another about the cocoa and caramel notes."
    ],
    "why": [
-    "Keep the ads that sell coffee.",
-    "When people start scrolling past, I can",
-    "use your image credits to make a fresh",
-    "batch for you to test."
+    "I’d test one ad about the $18 price and one about the flavor.",
+    "Keep the ads that sell coffee. When people start scrolling past, I can use your image credits to make a fresh batch."
    ],
    "extra": [
     "As your budget grows, test new ideas",
     "alongside the ads that already work.",
     "Change one thing at a time so you can",
     "see what made the difference."
-   ]
+   ],
+   "keep": "Keep the ads that sell coffee."
   },
-  "reason": "I’ll turn “just one cup” into a little timeline of the morning."
+  "reason": "I’ll turn “just one cup” into a little timeline of the morning.",
+  "brow": "Mo gets to know your coffee business"
  },
  "software": {
   "tab": "Software",
   "name": "Briefly",
   "sub": "Client approvals for freelancers",
   "title": [
-   "A free trial needs",
-   "a useful first win."
+   "Mo shows freelancers why your app matters."
   ],
   "desc": [
-   "A freelancer who gets a client’s approval",
-   "without chasing emails has a reason to",
-   "stay. Mo helps you show how that works",
-   "before asking them to sign up."
+   "Tell Mo who uses your app and what slows them down. He’ll show potential customers what they can get done during a free trial."
   ],
   "ask": [
    "Briefly lets freelancers share files and get client approvals with one link. How do we get them to try it free for 14 days?"
   ],
   "reply": [
-   "Let’s show a designer sending one",
-   "link to a client for approval. I’ll",
-   "draft an ad inviting them to try it",
-   "on their next project."
+   "I’d show a freelancer getting client approval with one link. I’ll write an ad inviting them to try Briefly on their next project during the 14-day trial."
   ],
   "label": "How a trial could become a paid plan",
   "steps": [
@@ -2754,19 +2783,19 @@ window.moExamples={
     "One freelancer needs the latest file. Another needs client approval. Mo makes two ads that show how the same free trial could help each of them."
    ],
    "why": [
-    "Keep the ads that bring in customers.",
-    "When people start scrolling past, I can",
-    "use your image credits to make a fresh",
-    "batch for you to test."
+    "I’d test one ad about finding files and one about client approvals.",
+    "Keep the ads that bring in customers. When people start scrolling past, I can use your image credits to make a fresh batch."
    ],
    "extra": [
     "As your budget grows, test new ideas",
     "alongside the ads that already work.",
     "Change one thing at a time so you can",
     "see what made the difference."
-   ]
+   ],
+   "keep": "Keep the ads that bring in customers."
   },
-  "reason": "I’ll show how long “urgent” feedback can take. Freelancers know the feeling."
+  "reason": "I’ll show how long “urgent” feedback can take. Freelancers know the feeling.",
+  "brow": "Mo gets to know your software business"
  }
 };
 
@@ -2931,6 +2960,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   press('.change-list button',order.indexOf(i));
   const local=!['coffee','software'].includes(brand.key);
   const example=window.moExamples[brand.key];
+  txt('#story-brow',example.brow);
   txt('#story-title',example.title.join(' '));txt('#story-example',example.desc.join(' '));
   q('.story-id').innerHTML=thumb(brand)+'<div><b></b><small></small></div>';
   txt('.story-id b',example.name);txt('.story-id small',example.sub);
@@ -3134,7 +3164,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(phase===idx)return;
   phase=idx;
   const sample=window.moExamples[brand.key].feed;
-  root.querySelector('.ff-payoff strong').textContent=sample.why[0];
+  root.querySelector('.ff-payoff strong').textContent=idx?sample.keep:sample.why[0];
   root.querySelector('.ff-payoff p span').textContent=(idx?sample.extra:sample.why.slice(1)).join(' ');
 
   slots.forEach((slot,i)=>renderPair(slot,pairs[idx][i]));
