@@ -393,12 +393,9 @@ dialog::backdrop{background:#080d19a8;backdrop-filter:blur(10px)}
 .inbox-head{padding:20px 25px;border-bottom:1px solid #eef0f2}.msg-person{gap:12px}.msg-person strong,.msg-person small{display:block;letter-spacing:-.022em}.msg-person small{color:var(--body)}
 .avatar{border-radius:50%;width:45px;aspect-ratio:1;display:grid;place-items:center;color:#36468e;background:#e0e7ff;font-size:17px;font-weight:700}
 .thread{padding:25px 28px 22px;font-size:17px;line-height:1.4;letter-spacing:-.012em}
-.incoming,#answer{border-radius:20px;width:fit-content;max-width:91%;padding:14px 17px;overflow-wrap:anywhere}
+.incoming{border-radius:20px;width:fit-content;max-width:91%;padding:14px 17px;overflow-wrap:anywhere}
 .incoming{background:#eef0f3;border-bottom-left-radius:4px}
-.draft-line{display:flex;justify-content:flex-end;align-items:center;font-size:14px;font-weight:700;gap:7px;margin:12px 0 6px}.draft-line .mo-face{width:28px}
-.bubble-area{position:relative}
 
-#answer{margin-left:auto;background:#0964eb;color:white;border-bottom-right-radius:4px}
 .thread .jump{margin:12px 0 0 auto;font-size:15px}
 .reply-switch{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #eef0f2;padding:18px 25px}
 #included{background:#f5f6f8}.entitlements{display:grid;grid-template-columns:repeat(2,1fr);gap:0 54px;margin-top:36px}
@@ -417,7 +414,7 @@ dialog::backdrop{background:#080d19a8;backdrop-filter:blur(10px)}
 .starter input{display:block;font-size:16px;line-height:1.3;padding:13px 15px;border-radius:13px;font-weight:400;width:100%;border:1px solid #bbc4d0;letter-spacing:-.012em;margin-top:8px;background:#fff}
 .starter input::placeholder{color:#545b64}
 .starter .goals{justify-content:flex-start;gap:6px;margin-top:9px}.goals button{font-size:14px;padding:8px 11px}
-.prompt-area{padding:20px;margin-top:22px;border-radius:18px;background:#f0f4fb;letter-spacing:-.014em;overflow-wrap:anywhere}
+.prompt-area{margin-top:22px;letter-spacing:-.014em;overflow-wrap:anywhere}
 
 .prompt-area .jump{margin-top:12px;font-size:16px}.starter .fine{margin-top:15px;font-size:13px}
 #questions h2{text-align:center;margin-bottom:36px}details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:clamp(17px,1.8vw,22px);font-weight:700;letter-spacing:-.025em;list-style:none;padding:22px 0}
@@ -606,12 +603,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 .ml-result > strong{font-size:clamp(22px,6vw,32px);line-height:1.05;margin-top:10px}
 .ml-result > small:last-child{margin:3px 0 7px}
 .ml-best{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#f0f6ff;color:var(--blue)}
-.ml-pick{display:flex;gap:12px;align-items:flex-start;margin:20px auto 0;padding:clamp(14px,3.5vw,24px);border-radius:20px;background:#fff}
-.ml-pick .mo-face{width:clamp(34px,8vw,48px);flex:none}
-.ml-pick strong{display:block;color:var(--blue);font-size:clamp(18px,4.6vw,23px)}
-.ml-pick p{font-size:clamp(15px,4vw,19px);line-height:1.4;margin-top:6px}
 @media(max-width:360px){.ml-result > small:last-child{font-size:11px}}
-.ml-pick p+p{margin-top:10px}
 .ml-test{background:white;padding:clamp(14px,3.5vw,24px);border-radius:20px;margin-top:12px;line-height:1.4}
 .ml-test h3{font-size:clamp(19px,4.7vw,24px);margin:0 0 6px;letter-spacing:-.035em}
 .ml-test p{font-size:clamp(15px,4vw,19px)}
@@ -621,10 +613,6 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 .ml-variants figure:last-child figcaption{color:var(--blue)}
 .ml-variants .creative{border-radius:12px;text-align:left}
 .ml-variants figure:last-child .creative{outline:2px solid var(--blue);outline-offset:2px}
-.ml-question{margin:22px 0 20px auto;max-width:640px;padding:clamp(15px,3.5vw,24px);border-radius:22px 22px 4px 22px;background:#e7eefc}
-.ml-question .you{display:block;font-weight:700;color:#424c5c;font-size:15px}
-.ml-question h3{margin:6px 0 8px;color:var(--blue);font-size:clamp(19px,5vw,24px);letter-spacing:-.035em;line-height:1.2}
-.ml-question p{font-size:clamp(15px,4vw,18px);line-height:1.43}
 
 body #moCart{--ink:#16181c;--green:#17191c;--blue:#075feb;--rule:#e1e3e8}
 body #moCart .mc-bar{background:white}
@@ -632,7 +620,6 @@ body #moCart .mc-logo b span{color:#1264f6}
 body #moCart .mc-base{background:#edf4ff;border-color:#c8dffb;color:#172a52}
 body #moCart .mc-base .mc-desc,body #moCart .mc-desc,body #moCart .mc-note{color:#4f5867}
 body #moCart .mc-primary{border-radius:50px;min-height:51px}body #moCart .mc-close{width:44px;height:44px}
-.brief-reply{width:calc(100% - 42px)}
 .creative.design-2 img{width:61%;left:19.5%;top:15.8%}
 .creative.design-2 .alt-line{font-size:11.1cqi}
 body .mobile-buy{display:none}
@@ -650,7 +637,7 @@ body .mobile-buy{display:none}
  .ad-gallery,.week-content,#social .mm-feature{touch-action:pan-y pinch-zoom}
  .creative{user-select:none}
  .creative .tidy-price,.creative .yard-price,.creative .alt-foot{font-size:6.1cqi}
- .brief-stage{padding-top:3px}.brief-reply{min-height:104px}
+ .brief-stage{padding-top:3px}
  .tabs button,.business a,.daystrip button,.reply-switch button,.brand-toggle,#social .mm-switch button,#social .mm-actions button,.x{min-height:44px}
  .daystrip button{min-width:0;line-height:1}
  #social .mm-actions button{min-width:44px}
@@ -706,14 +693,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:700px){
  .starter .goals button{min-height:44px}
  .inbox .thread{min-height:316px}
- .inbox .thread .bubble-area{min-height:132px}
  #order{padding-bottom:57px}
 }
 @media(max-width:610px){
  .daystrip button{font-size:12.5px}
 }
 @media(min-width:701px){
- .brief-reply{min-height:112px}
  .week-content{min-height:332px}
  .thread{min-height:325px}
 }
@@ -1022,9 +1007,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mx-copy .eyebrow{font-size:clamp(14px,1.2vw,17px);letter-spacing:-.022em;margin-bottom:12px}
 .mx-copy h2{font-size:clamp(35px,5vw,58px)}
 .mx-copy .lead{font-size:clamp(16px,1.45vw,19px);margin-top:15px;text-wrap:pretty}
-.mx-ask{margin:19px auto 0;padding:13px 17px 14px;border-radius:21px 21px 5px 21px;background:#e4ebfa;text-align:left;max-width:420px;font-size:clamp(16px,1.45vw,19px);letter-spacing:-.022em;line-height:1.36}
-.mx-ask .you{margin-bottom:4px;font-size:13px}
-.mx-outcome{font-size:clamp(16px,1.4vw,19px);line-height:1.4;letter-spacing:-.022em;color:#30343d;font-weight:550;text-wrap:pretty;margin:20px 0 0;border-left:3px solid var(--blue);padding:1px 0 1px 14px}
 .mx-tools{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px}
 .mx-tools .brand-toggle{display:inline-flex;align-items:center}
 .mx-rival-demo,.mx-local-demo{width:100%;max-width:550px;justify-self:center}
@@ -1090,7 +1072,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #rivals .mx-copy{grid-column:2;grid-row:1}
   .mx-copy{text-align:left}
   .mx-copy .lead{max-width:430px}
-  .mx-ask{margin-inline:0}
   .mx-tools{justify-content:flex-start;margin-top:24px}
 }
 @media(max-width:370px){
@@ -1112,41 +1093,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #google .mx-hit{min-height:116px}
 @media(max-width:849px){#google .mx-layout{max-width:535px;gap:19px}#google h2{font-size:clamp(32px,9.2vw,43px)}#google .lead{font-size:17px;margin-top:13px}}
 
-/* Sample requests use the same treatment as the opening campaign brief. */
-#shift .tr-ask,#direct .tr-ask{
-  padding:14px 18px;border-radius:21px 21px 5px 21px;
-  background:#e4ebfa;color:var(--ink);text-align:left;font-size:clamp(16px,1.4vw,19px);
-  line-height:1.36;letter-spacing:-.02em
-}
-#shift .tr-ask{max-width:495px;margin:23px auto 0}
-#shift .tr-ask p,#direct .tr-ask p{text-wrap:pretty}
-#shift .tr-ask .you,#direct .you{font-size:14px;margin-bottom:5px}
 #shift .era-track{margin-top:clamp(16px,2.2vw,32px)}
 #shift .era-track button{min-width:0}
-#shift .era-bottom{width:min(595px,100%);min-height:126px;padding:10px 0;margin:6px auto;position:relative}
-#shift #era-copy{width:100%;padding-inline:42px;line-height:1.38}
-#era-copy strong{display:block;font-size:1.13em;line-height:1.18;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
-#shift .era-control{position:absolute;right:0;top:50%;translate:0 -50%}
 #shift .tr-result{max-width:475px;margin-inline:auto;text-wrap:balance}
-#direct .tr-ask{margin:20px 0 0}
-#direct .tr-draft{margin:19px 0 5px;letter-spacing:-.02em}
-#flow-draft p{font-size:clamp(16px,1.45vw,20px);line-height:1.34}
 #direct .tr-compare{margin:1px auto 0;max-width:380px;min-height:2.9em;text-wrap:balance}
 @media(max-width:700px){
-  #shift .tr-ask,#direct .tr-ask{padding:12px 16px}
-  #shift .era-bottom{min-height:132px;margin:4px auto 7px;align-items:center}
-  #shift #era-copy{padding:0 43px 0 0;text-align:left;text-wrap:pretty}
   #shift .tr-result{max-width:365px}
   #shift .era-track button{font-size:clamp(14px,4.2vw,18px)}
   #shift .era-object{margin-bottom:9px}
-  #direct .tr-ask{margin-top:17px}
-  #direct .tr-draft{margin-top:16px}
   #direct .lead-map .tabs{margin-bottom:15px}
   #direct .flow-bar{gap:3px;line-height:1.22}
   #direct .flow-bar b{text-wrap:balance}
 }
 @media(max-width:370px){
-  #shift .era-bottom{min-height:145px}
   #shift .era-track button{font-size:13px}
 }
 
@@ -1218,11 +1177,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(max-width:350px){.ad-switch button{gap:3px;font-size:12px}.ad-hint{font-size:12px}.ad-under .brand-toggle{font-size:13px}.ad-saving{font-size:14px}}
 
-.post-request{display:flex;align-items:baseline;gap:10px;width:fit-content;max-width:95%;margin-left:auto;padding:13px 18px;border-radius:20px 20px 4px 20px;text-align:left;font-size:clamp(15px,2vw,18px);letter-spacing:-.02em;background:#e4ebfa}
-.post-request strong{font-size:.92em;color:#434c5c}
 .week-author{display:flex;align-items:center;gap:6px;margin:12px 0;font-size:clamp(16px,2vw,19px);letter-spacing:-.025em}
 .week-author .mo-face{width:36px}
-@media(max-width:700px){.week-preview{margin-top:21px}.week-author{margin-block:9px}.post-request{padding:11px 14px}}
+@media(max-width:700px){.week-preview{margin-top:21px}.week-author{margin-block:9px}}
 
 
 #fullad{width:min(91vw,51svh,500px);min-width:min(290px,91vw);overflow:auto;max-height:92svh;border-radius:22px}
@@ -1243,15 +1200,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .journey ol:before,.journey ol:after{left:12.5%;right:12.5%}
 .journey li{overflow-wrap:anywhere;line-height:1.22;font-size:clamp(12px,3.4vw,17px)}
 .single-demo{width:100%;max-width:480px;margin:auto;letter-spacing:-.025em;line-height:1.4;font-size:clamp(16px,1.38vw,19px)}
-.single-ask{border-radius:20px 20px 4px 20px;background:#e4ebfa;width:fit-content;padding:13px 17px;margin-left:auto}
-.single-reply{display:flex;align-items:start;gap:9px;margin:18px auto 19px;position:relative}
-.single-reply b{color:var(--blue)}
-.single-reply p{margin-top:5px}
-.single-reply .mo-face{width:40px}
 .single-reply .ad-control{position:absolute;right:0;top:-10px}
 .single-art{width:min(70%,275px);height:auto;display:block;border-radius:16px;box-shadow:0 9px 25px #1f35531a;margin:auto}
 .ff-payoff{display:flex;gap:10px;text-align:left}
-.ff-payoff .mo-face{width:40px}
 #feeds .ff-controls{justify-content:center}
 #feeds .ff-device{padding:2.8cqi;border-radius:17cqi;background:linear-gradient(135deg,#41454d,#0c0e11 45%,#24272f);box-shadow:0 0 0 .5cqi #a8adb5,0 3cqi 8cqi -2cqi #15171e35;aspect-ratio:164/330}
 #feeds .ff-glass{border-radius:14.4cqi}
@@ -1313,6 +1264,35 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 #change .change-list button{min-height:56px}
 #change .change-list img,#change .small-b{border-radius:50%}
 @media(max-width:360px){#change .change-list button{padding:6px 8px;gap:10px}}
+
+/* Shared conversation layout, based on the opening brief. */
+.brief-chat,.brief-reply{font-size:18px;line-height:1.42;letter-spacing:-.02em;text-align:left;color:var(--ink);overflow-wrap:anywhere}
+.brief-reply{position:relative;align-items:flex-start;justify-content:flex-start;gap:10px}
+.brief-reply>div{min-width:0;flex:1}
+.brief-reply>.mo-face{width:57px}
+.brief-chat p,.brief-reply p{font:inherit;color:inherit;margin:0;text-wrap:pretty}
+.brief-reply p+p{margin-top:8px}
+.single-reply,.week-preview .brief-reply{margin-bottom:18px}
+.single-reply .ad-control,.era-bottom .era-control{position:absolute;top:-11px;right:0}
+.single-reply .you,.era-bottom .you{padding-right:44px}
+.shift-chat{width:min(100%,705px);margin:auto}
+#shift .era-bottom{min-height:152px;margin:19px 0 0}
+#shift #era-copy{width:100%}
+#era-copy strong{display:block;margin:0 0 4px}
+#next .brief-chat{margin-block:22px 20px}
+#ml-verdict{display:block;color:var(--blue);margin-bottom:5px}
+#rivals .brief-chat,#setup .brief-chat{margin-top:19px}
+#setup .brief-chat{max-width:95%;padding:14px 17px}
+#setup .brief-chat p{font:inherit;color:inherit;margin:0;text-wrap:pretty}
+.thread .brief-reply{width:100%}
+.prompt-area .jump{margin-left:auto}
+@media(max-width:700px){
+ .brief-chat,.brief-reply{font-size:16px}
+ .brief-reply{width:100%;min-height:0}
+ .brief-reply>.mo-face{width:41px}
+ #shift .era-bottom{min-height:172px}
+ #setup .brief-chat{margin-top:10px;padding:12px;max-width:100%}
+}
 </style>
 </head><body id="top">
 <a class="skip" href="#main">Skip to the offer</a>
@@ -1433,8 +1413,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
  </div>
  <div class="single-demo">
-  <p class="single-ask"></p>
-  <div class="single-reply"><span class="mo-face" aria-hidden="true"></span><div><b>Mo</b><p></p></div><span class="ad-control"></span></div>
+  <div class="brief-chat"><span class="you">You</span><p class="single-ask"></p></div>
+  <div class="single-reply brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p></p></div><span class="ad-control"></span></div>
   <img class="single-art" loading="lazy" width="384" height="480" alt="">
  </div>
 </section>
@@ -1444,7 +1424,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     <div class="ff-copy">
       <span class="brow">Fresh ads as you grow</span>
       <h2 id="ff-title">One offer. Different reasons to call.</h2>
-      <p class="deck">“Mo, help me fill Thursday’s openings with $79 tune-ups.”</p>
+      <p class="deck"></p>
       <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
     </div>
     <figure class="ff-demo">
@@ -1457,7 +1437,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
         <button type="button" class="ff-more" aria-controls="ff-examples">Show fresh ads <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
       </figcaption>
     </figure>
-    <div class="ff-payoff"><span class="mo-face" aria-hidden="true"></span><p><strong></strong><span></span></p></div>
+    <div class="ff-payoff brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p><strong></strong><span></span></p></div></div>
   </div>
 </section>
 
@@ -1467,8 +1447,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   <h2>Make the same promise everywhere.</h2>
   <p class="lead tr-result">Tell Mo once. He drafts a matching ad, web page and reply. You choose what to publish and send.</p>
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-<div class="lead tr-ask"><span class="you">You</span><p id="era-ask"></p></div>
-  <div class="era-bottom"><p id="era-copy"><strong></strong><span></span></p><span class="era-control"></span></div>
+<div class="shift-chat"><div class="brief-chat"><span class="you">You</span><p id="era-ask"></p></div>
+  <div class="era-bottom brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="era-copy"><strong></strong><span></span></p></div><span class="era-control"></span></div></div>
   <div class="era-track" role="group" aria-label="Explore what Mo writes for the same offer">
    <button type="button" data-era="0" aria-controls="era-copy"><span class="era-object" aria-hidden="true"><span class="era-browser"><i></i><b data-name></b><span class="era-pic"></span><small></small></span></span>Website</button>
    <button type="button" data-era="1" aria-controls="era-copy"><span class="era-object" aria-hidden="true"><span class="era-phone"><b data-name></b><span class="era-pic"></span><small></small></span></span>Ad</button>
@@ -1485,7 +1465,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <h2>Will they remember you next week?</h2>
 <p class="lead">Someone who scrolls past today may need you next week. Mo writes seven posts to help them remember you.</p></div>
 <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-<div class="week-preview"><p class="post-request"><strong>You</strong><span id="week-ask"></span></p><div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s posts for <span data-name></span></b></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
+<div class="week-preview"><div class="brief-chat"><span class="you">You</span><p id="week-ask"></p></div><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p>Here’s a week of posts for <span data-name></span>.</p></div></div><div class="daystrip" role="group" aria-label="Choose a day"></div>
 <div class="week-content"><div class="post-preview"></div><div class="post-copy"><div id="post-day"></div><h3 id="post-head"></h3><p id="post-text"></p><button class="jump" data-copy="post-text"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy caption</button></div></div>
 <div class="subbar"><span class="week-control"></span></div>
 </div></div></section>
@@ -1527,11 +1507,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
    <h2>Can customers reach you when you’re busy?</h2>
    <p class="lead">Mo writes the questions for your website’s contact form. You add them and connect the form to your inbox. When a customer reaches out, you’ll know what they need before you reply.</p>
    <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-<div class="lead tr-ask"><span class="you">You</span><p id="flow-ask"></p></div>
-   <div class="tr-draft">
-    <div class="week-author"><span class="mo-face" aria-hidden="true"></span><b>Mo’s questions for <span data-name></span></b></div>
-    <div id="flow-draft"><p></p></div>
-   </div>
+<div class="brief-chat"><span class="you">You</span><p id="flow-ask"></p></div>
+   <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><div id="flow-draft"><p></p></div></div></div>
   </div>
   <div class="lead-map">
    <div class="tabs" role="group" aria-label="Compare ways to get in touch"><button type="button" data-source="0">Shared request</button><button data-source="1" type="button">Your page</button></div>
@@ -1605,8 +1582,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <p class="lead" id="reply-caption">A quick answer can help someone decide. Paste their question into Mo, then check and send the reply.</p>
 <button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
 <div class="inbox"><div class="inbox-head"><div class="msg-person"><span class="avatar"></span><div><strong id="sender"></strong><small data-name></small></div></div></div>
-<div class="thread"><p class="incoming"></p><div class="draft-line"><span class="mo-face"></span> Mo’s draft</div>
-<div class="bubble-area"><p id="answer"></p></div>
+<div class="thread"><p class="incoming"></p><div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p id="answer"></p></div></div>
 <button class="jump" data-copy="answer"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy reply</button></div>
 <div class="reply-switch" aria-label="Choose a customer question" role="group"></div></div>
 </div></section>
@@ -1624,16 +1600,16 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
    <li id="ml-sales">Bookings</li>
    <li>Mo’s pick</li>
   </ol>
-  <div class="ml-question">
+  <div class="brief-chat">
    <span class="you">You</span>
-   <h3>Mo, which ad should I run again?</h3>
+   <p>Mo, which ad should I run again?</p>
    <p id="ml-ask"></p>
   </div>
   <p class="ml-sample"></p>
   <div class="ml-results"></div>
-  <div class="ml-pick">
+  <div class="brief-reply">
    <span class="mo-face" aria-hidden="true"></span>
-   <div><strong id="ml-verdict"></strong><p id="ml-why"></p><p id="ml-cost"></p></div>
+   <div><span class="you">Mo</span><strong id="ml-verdict"></strong><p id="ml-why"></p><p id="ml-cost"></p></div>
   </div>
   <div class="ml-test">
    <h3>What I’d test next</h3>
@@ -1650,7 +1626,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <div class="eyebrow">Optional comparison · +$17</div>
       <h2 id="mx-rival-title">Why choose you over the next business?</h2>
       <p class="lead">Send Mo three competitors’ websites. He compares them once and writes a headline that shows what makes you different.</p>
-      <div class="mx-ask"><span class="you">You</span><p></p></div>
+      <div class="mx-ask brief-chat"><span class="you">You</span><p></p></div>
       <div class="mx-tools"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
     </div>
     <div class="mx-rival-demo">
@@ -1664,7 +1640,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
         <div class="mx-quote"><span></span><q></q></div>
         <div class="mx-idea"><span></span><strong></strong></div>
       </div>
-      <p class="mx-outcome"></p>
+      <div class="brief-reply"><span class="mo-face" aria-hidden="true"></span><div><span class="you">Mo</span><p class="mx-outcome"></p></div></div>
       <details class="mx-audit">
         <summary>What’s in a full market report?</summary>
         <p>The separate managed service can compare five competitors across ten searches and check their paid ads and social activity.</p>
@@ -1692,7 +1668,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     <div><h3>Connect Mo.</h3><p>Connect Mo in ChatGPT or Claude. Your account must allow custom connectors and actions.</p><button class="jump" data-open="fit">Check my account <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
    </li>
    <li><div class="setup-illustration"><div class="setup-chat"><span></span><span></span><span></span></div><span class="mo-face"></span></div>
-   <div><h3>Describe your offer.</h3><p id="setup-brief"></p></div>
+   <div><h3>Describe your offer.</h3><div class="brief-chat"><span class="you">You</span><p id="setup-brief"></p></div></div>
    </li>
    <li><div class="setup-illustration setup-art"></div>
     <div><h3>Choose what to run.</h3><p>Check the ad. Upload the image and caption to Facebook or Instagram, set your budget and publish.</p></div>
@@ -1710,7 +1686,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <label>What’s your offer?<input id="svc" autocomplete="off" maxlength="100" placeholder="A free roof inspection"></label>
 <label>Who’s it for?<input id="place" autocomplete="off" maxlength="96" placeholder="Homeowners in Austin"></label>
 <fieldset><legend>What’s the goal?</legend><div class="tabs goals" role="group" aria-label="Campaign goal"></div></fieldset>
-<div class="prompt-area"><p id="prompt-text"></p><button class="jump copy-btn" data-copy="prompt-text"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy message</button></div>
+<div class="prompt-area"><div class="brief-chat"><span class="you">You</span><p id="prompt-text"></p></div><button class="jump copy-btn" data-copy="prompt-text"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg> Copy message</button></div>
 <p class="fine">Your details stay on this device.</p></div></div></section>
 <section id="order"><div class="closing-fan" aria-hidden="true"></div><h2>Ready for your<br>first ad?</h2>
 <p class="lead">Pay $27 once for one business, 30 days and 14 image credits. Your chat account and ad spend are separate.</p>
@@ -2971,6 +2947,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   txt('.story-id b',example.name);txt('.story-id small',example.sub);
   txt('#follow-up-chapter h2',local?'A customer texts mid-job. What do you say?':'What’s holding them back?');
   txt('#reply-caption','A quick answer can help someone decide. Paste their question into Mo, then check and send the reply.');
+  txt('#week-ask','Write a week of posts for '+brand.topic+'.');
   txt('.journey p',example.label);
   q('.journey ol').innerHTML=example.steps.map((step,n)=>'<li><span>'+('0'+(n+1))+'</span>'+step.join('<br>')+'</li>').join('');
   q('.closing-fan').innerHTML=[1,0,2].map(n=>'<div>'+art(brand,n)+'</div>').join('');
@@ -3345,7 +3322,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    '<b>Ad '+(i+1)+'</b><small>'+leads[i]+' '+interest.toLowerCase()+'</small><small>'+counts[i]+' '+(counts[i]===1?'booking':b.key==='software'?'paid':plural)+'</small>'+
    '<strong>$'+costs[i]+'</strong><small>per '+unit+'</small></div>'
   ).join('');
-  q('#ml-verdict').textContent='Mo’s pick · Keep Ad '+(best+1);
+  q('#ml-verdict').textContent='Keep Ad '+(best+1);
   q('#ml-why').textContent='Ad '+(most+1)+' got the most '+action+', but Ad '+(best+1)+' brought in more '+plural+' for the same money.';
   q('#ml-cost').textContent='I divided $'+spend+' by '+counts[best]+' '+plural+'. That’s $'+costs[best]+' per '+unit+', compared with $'+costs[most]+' for Ad '+(most+1)+'.';
   q('#ml-plan').textContent='I’d keep the offer and design. I’d change just the headline to focus on '+angle+'.';
@@ -3644,7 +3621,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const previous=era;
    era=-1;
    setEra(previous<0?0:previous);
-   q('#setup-brief').textContent='“'+sample.setup+'”';
+   q('#setup-brief').textContent=sample.setup;
    q('.setup-art').innerHTML=[2,0,1].map(i=>'<div>'+window.moArt(b,i)+'</div>').join('');
   }
   campaign(window.moBrand);
