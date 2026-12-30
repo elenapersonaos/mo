@@ -590,12 +590,12 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 #next .ml-wrap{width:min(92%,720px);margin:auto;letter-spacing:-.025em}
 #next h2{max-width:650px;margin-inline:auto;text-wrap:balance}
 #next .lead{max-width:585px}
-.ml-steps,.ml-steps h3,.ml-steps h3 span{display:flex;align-items:center;justify-content:center}
-.ml-steps{gap:12px;margin:26px auto 15px;max-width:530px}
-.ml-steps:before{content:"";height:1px;background:#c1cde2;flex:1}
-.ml-steps h3{font-size:clamp(13px,3.7vw,19px);gap:7px;letter-spacing:-.025em}
-.ml-steps h3:first-child{order:-1}
-.ml-steps h3 span{background:#1264ed;color:white;border-radius:50%;width:1.55em;height:1.55em;font-size:.94em}
+.ml-steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;list-style:none;margin:26px auto 18px;padding:0;counter-reset:step}
+.ml-steps:before{content:"";position:absolute;inset:13px 12.5% auto;height:1px;background:#bccde6}
+.ml-steps li{counter-increment:step;text-align:center;font-size:clamp(13px,3.45vw,17px);font-weight:700;line-height:1.22;text-wrap:balance}
+.ml-steps li:before{content:counter(step);display:grid;position:relative;place-items:center;width:27px;height:27px;margin:0 auto 7px;border-radius:50%;background:#e2ebfb;color:#1759b6;box-shadow:0 0 0 4px #f6f7f9;font-size:14px}
+.ml-steps li:last-child{color:var(--blue)}
+.ml-steps li:last-child:before{background:var(--blue);color:white}
 .ml-sample{text-align:center;font-size:clamp(12px,3.4vw,15px);color:#515865;margin-bottom:15px}
 .ml-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,18px)}
 .ml-result{padding:clamp(5px,1.6vw,14px);border:1px solid #dce1ea;border-radius:16px;background:white;text-align:center;line-height:1.32}
@@ -610,7 +610,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 
 .ml-pick .mo-face{width:clamp(34px,8vw,48px);flex:none}
 .ml-pick strong{display:block;color:var(--blue);font-size:clamp(18px,4.6vw,23px)}
 .ml-pick p{font-size:clamp(15px,4vw,19px);line-height:1.4;margin-top:6px}
-@media(max-width:360px){.ml-steps{gap:5px}.ml-steps h3{gap:4px}.ml-result > small:last-child{font-size:11px}}
+@media(max-width:360px){.ml-result > small:last-child{font-size:11px}}
 
 body #moCart{--ink:#16181c;--green:#17191c;--blue:#075feb;--rule:#e1e3e8}
 body #moCart .mc-bar{background:white}
@@ -1595,10 +1595,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
    <p class="lead" id="ml-intro"></p>
   </div>
   <div class="example-picker"><button type="button" class="brand-toggle" data-change aria-haspopup="dialog" aria-controls="change"></button></div>
-  <div class="ml-steps">
-   <h3><span>1</span>Compare three ads</h3>
-   <h3><span>2</span>Mo’s pick</h3>
-  </div>
+  <ol class="ml-steps" aria-label="Ad comparison">
+   <li>Compare ads</li>
+   <li id="ml-interest">Inquiries</li>
+   <li id="ml-sales">Bookings</li>
+   <li>Mo’s pick</li>
+  </ol>
   <p class="ml-sample"></p>
   <div class="ml-results"></div>
   <div class="ml-pick">
@@ -3265,24 +3267,26 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 document.addEventListener('DOMContentLoaded',()=>{
  const cases={
-  air:{ids:[0,2,1],spend:180,counts:[2,3,1]},
-  tidy:{ids:[1,0,2],spend:150,counts:[2,3,1]},
-  lawn:{ids:[1,0,2],spend:90,counts:[3,5,2]},
-  coffee:{ids:[0,2,1],spend:48,counts:[4,8,3],unit:'order',plural:'orders'},
-  software:{ids:[1,2,0],spend:240,counts:[3,6,4],unit:'customer',plural:'paying customers'}
+  air:{leads:[10,6,4],ids:[0,2,1],spend:180,counts:[2,3,1]},
+  tidy:{leads:[10,6,5],ids:[1,0,2],spend:150,counts:[2,3,1]},
+  lawn:{leads:[10,6,5],ids:[1,0,2],spend:90,counts:[3,5,2]},
+  coffee:{leads:[24,12,9],interest:"Carts",sales:"Orders",ids:[0,2,1],spend:48,counts:[4,8,3],unit:'order',plural:'orders'},
+  software:{leads:[24,16,12],interest:"Trials",sales:"Paid users",ids:[1,2,0],spend:240,counts:[3,6,4],unit:'customer',plural:'paying customers'}
  };
  const q=s=>document.querySelector(s);
  function render(b){
-  const {ids,spend,counts,unit='job',plural='bookings'}=cases[b.key];
+  const {leads,interest="Inquiries",sales="Bookings",ids,spend,counts,unit='job',plural='bookings'}=cases[b.key];
+  q('#ml-interest').textContent=interest;
+  q('#ml-sales').textContent=sales;
   const costs=counts.map(n=>spend/n);
   const best=costs.indexOf(Math.min(...costs));
   const runnerUp=[...costs].sort((a,b)=>a-b)[1];
   const title=b.lines[ids[best]].replace('|',' ').replace(/\.$/,'');
-  q('#ml-intro').textContent='Clicks don’t pay the bills. Show Mo what you spent and how many '+plural+' each ad brought in. He’ll show you which ad cost the least per '+unit+'.';
+  q('#ml-intro').textContent='More '+interest.toLowerCase()+' don’t always mean more '+plural+'. Give Mo your results and ad costs. He’ll recommend which ad to keep and explain why.';
   q('.ml-sample').textContent='Sample results for '+b.name+' · $'+spend+' spent on each ad';
   q('.ml-results').innerHTML=ids.map((id,i)=>
    '<div class="ml-result'+(i===best?' ml-best':'')+'">'+window.moArt(b,id)+
-   '<b>Ad '+(i+1)+'</b><small>'+counts[i]+' '+(counts[i]===1?'booking':b.key==='software'?'paid':plural)+'</small>'+
+   '<b>Ad '+(i+1)+'</b><small>'+leads[i]+' '+interest.toLowerCase()+'</small><small>'+counts[i]+' '+(counts[i]===1?'booking':b.key==='software'?'paid':plural)+'</small>'+
    '<strong>$'+costs[i]+'</strong><small>per '+unit+'</small></div>'
   ).join('');
   q('#ml-verdict').textContent='Mo’s pick · Keep Ad '+(best+1);
