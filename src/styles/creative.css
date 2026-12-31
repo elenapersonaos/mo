@@ -1,0 +1,40 @@
+.creative{display:block;position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:4/5;background:var(--paper);color:var(--brand);font-size:16px;font-weight:700;line-height:1;text-align:left}
+.creative>img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:-2}
+.creative>span{display:block;position:absolute;z-index:1}
+.creative .art-brand{font-size:6.8cqi;left:7%;top:6.4%;letter-spacing:-.045em}
+.creative em{font-family:Serif,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.05em}
+.tidy.design-0{background:#daeee3}
+.tidy.design-0 img{height:53%;top:auto;bottom:0;object-position:50% 57%}
+.creative .tidy-type{left:7%;top:17.8%;font-size:14.9cqi;letter-spacing:-.08em;line-height:.96}
+.tidy-type em{font-size:1.03em}
+.tidy-price,.yard-price,.soft-deal,.alt-foot{bottom:6.5%;left:7%;border-radius:20cqi;background:#fff;color:var(--brand);font-size:5.5cqi;padding:3.1cqi 5.1cqi;letter-spacing:-.035em;line-height:1.08}
+.creative.lawn.design-0:before,.creative.coffee.design-0:before,.design-1:before,.design-2:before{content:"";position:absolute;inset:0;background:linear-gradient(#031d18b8,transparent 64%,#001e123b);z-index:-1}
+.creative.lawn.design-0{color:white}.yard-line{top:17.2%;left:7%;font-size:16cqi;line-height:.9;letter-spacing:-.075em}.yard-price{background:#e7fc88;color:#142c17}
+.air.design-0 .art-brand{font-size:6.2cqi;top:6.4%}
+.air-price{top:15.7%;left:6%;width:92%;display:flex!important;gap:3.6cqi;align-items:center;font-size:7cqi;letter-spacing:-.058em;line-height:.94}.air-price b{font-size:26.2cqi;letter-spacing:-.09em}
+.air.design-0 img{top:39%;height:44%;object-position:50% 43%}
+.air-band{bottom:0;width:100%;font-size:8.45cqi;letter-spacing:-.06em;padding:6.5cqi 6cqi;color:#fff;background:var(--brand)}
+.creative.coffee.design-0{background:#f9e7c8;color:#692804}.creative.coffee.design-0 img{height:75%;top:auto;bottom:0}
+.creative.coffee.design-0:before{background:linear-gradient(transparent 65%,#4b15039c)}
+.bean-words{top:6.4%;left:0;width:100%;text-align:center;font-size:9.8cqi;letter-spacing:-.06em}.bean-words em{display:block;font-size:1.26em;line-height:.95}
+.bean-foot{font-size:6.4cqi;left:7%;width:86%;bottom:6%;color:#fff9e6;letter-spacing:-.05em}.bean-foot b{float:right}
+.soft-type{top:17%;left:7%;font-size:13.4cqi;letter-spacing:-.075em;line-height:.94}.soft-deal{background:#292479;color:#fff}
+.mini-ui{background:#fff;border-radius:4.2cqi;width:83%;padding:5cqi 4cqi;display:block;color:#292644;line-height:1.2;box-shadow:0 3cqi 8cqi #5042a334;letter-spacing:-.02em;font-size:5cqi}
+.creative .mini-ui{top:43%;left:8.5%;rotate:-4deg}.mini-ui b{display:block;font-size:1.22em;margin-bottom:1.2em;letter-spacing:-.05em}
+.mini-ui span{display:block;font-weight:400;margin-top:.63em;letter-spacing:-.02em;font-size:.91em}.mini-ui span em{float:right;color:#167047;background:#dbf5d9;border-radius:1.4em;padding:.24em .8em;font:700 .8em DM;letter-spacing:0}
+.mini-ui span:nth-child(4) em{background:#e2e8ff;color:#2b3fa1}
+.design-1{color:white}.design-1:before{background:linear-gradient(#06131b7a,transparent 27%,#0509176e 50%,#050917c9)}
+.design-1 .alt-line{font-size:13.5cqi;line-height:.97;letter-spacing:-.075em;bottom:22%;left:6%;width:94%}
+.design-1 .alt-line em{letter-spacing:-.056em;font-size:.96em}
+.design-2{background:var(--brand);color:white}
+.design-2:before{display:none}.design-2 img{width:67%;left:16.5%;height:auto;aspect-ratio:1;top:16.8%;border-radius:50%;box-shadow:0 0 0 1.2cqi var(--paper)}
+.design-2 .art-brand{width:100%;left:0;text-align:center;top:5.3%;color:var(--paper)}
+.design-2 .alt-line{font-size:11.65cqi;line-height:.96;letter-spacing:-.075em;bottom:14.5%;text-align:center;left:0;width:100%;text-shadow:0 .6cqi 2cqi #0003}
+.design-2 .alt-line em{font-weight:700;font-style:normal;font-family:DM;letter-spacing:-.065em}
+.design-2 .alt-foot{bottom:3.8%;padding:2.1cqi 4.7cqi;left:50%;translate:-50%;white-space:nowrap;color:var(--brand);background:var(--paper);font-size:4.9cqi}
+.software.design-1 .mini-ui,.software.design-2 .mini-ui{top:15.8%;scale:.91}
+.software.design-1 .alt-line{font-size:11cqi}
+.software.design-1:before{background:linear-gradient(#5147d0,#282563)}
+.software.design-2 .mini-ui{rotate:4deg}
+#fullad .x{width:9%;min-width:34px;right:2.5%;top:2%;font-size:22px}
+

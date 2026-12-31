@@ -1,0 +1,11 @@
+#shift .era-track{margin-top:clamp(16px,2.2vw,32px)}
+#shift .era-track button{min-width:0}
+#shift .tr-result{max-width:475px;margin-inline:auto;text-wrap:balance}
+@media(max-width:700px){
+  #shift .tr-result{max-width:365px}
+  #shift .era-track button{font-size:clamp(14px,4.2vw,18px)}
+  #shift .era-object{margin-bottom:9px}
+}
+@media(max-width:370px){
+  #shift .era-track button{font-size:13px}
+}
