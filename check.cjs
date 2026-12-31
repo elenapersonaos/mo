@@ -6,9 +6,9 @@ const page = fs.readFileSync('public/index.html', 'utf8');
 const scripts = [...page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 for (const script of scripts) new vm.Script(script);
 const markup = page.slice(page.indexOf('<body')).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '');
-assert.equal((markup.match(/<section\b/g) || []).length, 1);
+assert.equal((markup.match(/<section\b/g) || []).length, 2);
 assert.doesNotMatch(markup, /<(nav|footer)\b/);
-assert.match(markup, /id="watch-agents"[^>]*aria-controls="demo-video"[^>]*>[\s\S]*?Watch all 8 agents<\/span>[\s\S]*?<\/button>\s*<\/div>\s*<\/div>\s*<\/section>\s*<\/main>/);
+assert.match(markup, /id="watch-agents"[^>]*aria-controls="demo-video"[^>]*>[\s\S]*?Watch all 8 agents<\/span>[\s\S]*?<\/button>\s*<\/div>\s*<\/div>\s*<\/section>\s*<section class="mo-faq"[\s\S]*?<\/section>\s*<\/main>/);
 for (const [, id] of markup.matchAll(/(?:href="#|aria-controls=")([^"]+)"/g)) {
   assert.ok(markup.includes('id="' + id + '"'), 'Missing link target ' + id);
 }
@@ -40,7 +40,8 @@ for (const script of ['samples', 'art']) {
   vm.runInNewContext(fs.readFileSync('src/scripts/' + script + '.js', 'utf8'), context);
 }
 const {moSamples, moArt, moMeme} = context.window;
-assert.deepEqual(Array.from(moSamples, b => b.key).sort(), ['air','coffee','lawn','software','tidy']);
+assert.deepEqual(Array.from(moSamples, b => b.key).sort(), ['air']);
+assert.doesNotMatch(markup,/demo-business|Change sample business/);
 for (const b of moSamples) {
   assert.ok(fs.existsSync('public/' + b.ad));
   assert.ok(b.reply[1] && b.search.query && b.comparison.headline);
@@ -150,4 +151,17 @@ skip.click();
 expectStep('receipt');
 assert.equal(find('.mc-price').textContent, '$44');
 assert.equal(find('.mc-lines').children.length, 0);
-console.log('Passed hero, video, eight agents, five sample businesses, $27 pass, post-purchase offers and skip.');
+console.log('Passed hero, video, eight agents, Canyon Air HVAC, $27 pass, post-purchase offers and skip.');
+
+const storyContext={window:{moMeme,moArt}};
+vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks};window.moConversation ='),storyContext);
+const story=storyContext.window.story;
+for(const brand of moSamples){
+  for(const key of ['mo',...story.assigned]){
+    const sample=story.example(key,brand);
+    assert.equal(sample.lines.length,4);
+    assert.ok(sample.lines.every(x=>typeof x==='string'&&x.trim()));
+    assert.doesNotMatch(sample.result,/\bundefined\b|NaN/);
+    if(key==='data') console.log(brand.key,sample.lines[3]);
+  }
+}

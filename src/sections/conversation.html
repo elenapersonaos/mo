@@ -9,7 +9,7 @@
   </div>
   <div class="demo-tabs" role="group" aria-label="Watch another agent"></div>
   <div class="demo-meta">
-    <h2 id="demo-title"><span id="demo-label"></span><select id="demo-business" aria-label="Change sample business"></select></h2>
+    <h2 id="demo-title">Sample chat · Canyon Air</h2>
     <button type="button" data-back-plan hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5-5 5 5 5M5 10h11"/></svg>Mo’s plan</button>
     <span id="demo-scope"></span>
   </div>
@@ -26,6 +26,12 @@
         <div class="demo-words" id="demo-answer"></div>
         <div id="demo-result" hidden></div>
       </div>
+      <div class="owner-says" hidden><span id="demo-whats-next"></span></div>
+      <div class="mo-says" hidden>
+        <div class="speaker"><span class="mo-face" aria-hidden="true"></span><b>Mo</b></div>
+        <div class="demo-words" id="demo-suggestion"></div>
+        <div id="demo-next-card" hidden></div>
+      </div>
     </div>
   </div>
   <div class="demo-input" aria-hidden="true">
@@ -39,10 +45,9 @@
       <button type="button" data-demo-action="pause" aria-label="Pause conversation">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path class="demo-stop" d="M8.5 6v12m7-12v12"/><path class="demo-resume" d="M7 5l11 7L7 19Z"/></svg><span>Pause</span>
       </button>
-      <button type="button" data-demo-action="replay" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>Replay</button>
       <button type="button" data-demo-action="finish">Show result</button>
       <span id="demo-count" hidden></span>
-      <button type="button" data-demo-action="next">Next agent {{arrow}}</button>
+      <button type="button" data-demo-action="next">What’s next? ↓</button>
     </div>
     <button class="primary" data-buy type="button">Get Mo for $27 {{arrow}}</button>
   </div>

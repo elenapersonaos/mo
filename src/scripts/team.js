@@ -55,26 +55,24 @@ document.addEventListener('DOMContentLoaded',()=>{
     const ms=lead+970+workMs+1000+receipt.duration+1480;
     return {worker,sample,request,receipt,workMs,palette,lead,ms};
   }
-  // A campaign, an inquiry and an offer each tell a short story. Change
-  // the order of the stories without separating a question from its payoff.
-  const plan=job('ads','image-ad','Let’s plan next|month’s ads.','First ad’s ready.',850,'blue');
+  // Follow the same campaign order as the sample chat.
+  const plan=job('ads','image-ad','Eight openings.|Let’s run ads.','First ad’s ready.',850,'blue');
   const results=[
     job('data','results','Which ad booked|the most jobs?','Ad 2 got 3 jobs.',970),
     job('ads','image-ad','Let’s try a twist|on the winner.','Ready to test.',795,'violet')
   ];
   const leads=[
-    job('followup','reply','Yesterday’s leads|need a reply.','Replies drafted.',820),
-    job('pages','page','Can they book|after hours?','Page drafted.',870),
+    job('followup','reply','A Thursday lead|needs a reply.','Reply drafted.',820),
+    job('pages','page','Can they book|after hours?','Page built.',870),
     job('google','search','How will locals|find that page?','“AC tune-ups”',955)
   ];
   const research=[
     job('competitors','prices','What do others|charge nearby?','$69 to $89.',1040),
     job('ads','image-ad','Let’s show what|you include.','Ad copy ready.',830,'teal')
   ];
-  const social=job('social','post','Friday’s post?|Meet the intern.','Paid in treats.',750);
+  const social=job('social','post','An AC joke|for Friday?','Meme ready.',750);
   function schedule(){
-    const [first,second]=Math.random()<.5?[leads,research]:[research,leads];
-    const queue=[plan,...results,...first,...second,social];
+    const queue=[plan,leads[1],leads[2],leads[0],social,...research,...results];
     let end=0;
     for(const item of queue){item.start=end;end+=item.ms}
     return queue;

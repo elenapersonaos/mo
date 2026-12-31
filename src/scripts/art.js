@@ -1,9 +1,7 @@
 // Render the same ad thumbnails and branded meme in every chat preview.
 (() => {
   'use strict';
-  const plan=window.moSamples;
   const color=b=>'--brand:'+b.color+';--paper:'+b.bg;
-  const miniLogo=['✳','✤','△','☼','◩'];
   const software='<span class="mini-ui"><i></i><b>Client review</b><span>Brand guide <em>Approved</em></span><span>Logo files <em>Shared</em></span><span>Home page <em>Approved</em></span></span>';
   function art(b,i=0,headline=b.lines[i]){
    if(b.artwork?.[i])return '<span class="creative print-ad" style="'+color(b)+'"><img src="'+b.artwork[i]+'" alt="'+b.name+' · '+b.lines[i].replace('|',' ')+'" draggable="false"></span>';
@@ -11,7 +9,7 @@
    const file=pic?'<img src="'+pic+'" alt="" draggable="false">':software;
    const [a,z]=headline.split('|');
    const price=b.key==='software'?'Free for 14 days':b.price+' '+b.label.toLowerCase();
-   const brand='<span class="art-brand">'+miniLogo[plan.indexOf(b)]+' '+b.name+'</span>';
+   const brand='<span class="art-brand">△ '+b.name+'</span>';
    let body='';
    if(i===0){
     if(b.key==='tidy') body=brand+'<span class="tidy-type">'+a+'<br><em>'+z+'</em></span>'+file+'<span class="tidy-price">First clean · $99 ↗</span>';

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Tell Mo what you sell. Plan your campaign, make up to 14 static ads, and draft posts, landing pages and replies in ChatGPT or Claude. $27 for 30 days.">
+<meta name="description" content="Tell Mo what you sell. Plan your campaign, make up to 14 static ads, build a complete landing page, and draft posts and replies in ChatGPT or Claude. $27 for 30 days.">
 <title>Mo by PersonaOS | Your AI marketing department for $27</title>
 <link rel="icon" href="assets/mo.svg"><style>@font-face{font-family:DM;src:url(assets/sans-400.ttf);font-weight:400;font-display:swap}@font-face{font-family:DM;src:url(assets/sans-700.ttf);font-weight:600 900;font-display:swap}@font-face{font-family:Serif;src:url(assets/serif-italic.ttf);font-style:italic;font-display:swap}
 
@@ -88,6 +88,17 @@ dialog::backdrop{background:#080d19a8;backdrop-filter:blur(10px)}
 .mo-play.mo-compact span{display:none}
 .mo-play.mo-compact svg{width:25px;height:25px}
 .mo-play[data-state=replay] .mo-progress{opacity:.1}
+
+.mo-faq{background:linear-gradient(180deg,#f3f7ff,#f9faff);padding:clamp(32px,5vw,60px) 0}
+.mo-faq>div{width:min(89%,740px);margin:auto}
+.mo-faq h2{text-align:center;font-size:clamp(32px,4vw,46px);margin-bottom:26px}
+.mo-faq details{border-bottom:1px solid #d6deeb}
+.mo-faq summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;list-style:none;font-size:clamp(17px,2vw,20px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+.mo-faq summary::-webkit-details-marker{display:none}
+.mo-faq summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--blue),var(--blue)) center/100% 2px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2px 100% no-repeat}
+.mo-faq details[open] summary::after{background-size:100% 2px,0 0}
+.mo-faq summary:hover{color:var(--blue)}
+.mo-faq p{color:#424d5e;line-height:1.55;font-size:clamp(16px,1.6vw,18px);margin:-4px 0 20px;max-width:66ch}
 
 .creative{display:block;position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:4/5;background:var(--paper);color:var(--brand);font-size:16px;font-weight:700;line-height:1;text-align:left}
 .creative>img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:-2}
@@ -728,15 +739,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .proposal-hero .team-stage{width:min(94cqi,51svh,548px);min-width:320px;margin-top:clamp(12px,1.8svh,28px)}
 .team-start{position:absolute;top:30%;left:36%;width:28%;height:49%;border-radius:46% 46% 24% 24%;z-index:1}
 .team-stage:has(.team-start:hover) .mo-character{filter:brightness(1.025)}
-.agent-hint{margin:clamp(13px,2.2svh,25px) auto 0;display:flex;align-items:center;justify-content:center;gap:7px;color:#485467;font-size:clamp(15px,1.9svh,18px);letter-spacing:-.02em}
-.agent-hint svg{width:1.22em;flex:none;color:var(--blue)}
 .hero-content .actions{display:flex;margin:clamp(15px,2.4svh,28px) auto 0;gap:14px}
 #watch-agents{min-height:54px;font-weight:700;font-size:18px;letter-spacing:-.025em;line-height:1.2}
 @media(max-width:610px){
   .proposal-hero{padding-top:clamp(16px,3svh,30px);padding-bottom:clamp(23px,4svh,40px)}
   .proposal-hero #hero-title{font-size:min(10.85cqi,51px);line-height:1.02;letter-spacing:-.063em;margin:clamp(13px,2.2svh,22px) -3% 0}
   .proposal-hero .team-stage{width:min(96cqi,46svh,470px);min-width:0;margin-top:clamp(14px,2svh,21px)}
-  .agent-hint{margin-top:clamp(14px,2.35svh,24px);font-size:clamp(14px,4.05vw,17px)}
   .hero-content .actions{width:min(100%,370px);display:grid;grid-template-columns:1fr;gap:14px;margin-top:clamp(14px,2.2svh,20px)}
   #watch-agents{min-height:clamp(48px,6.45svh,56px);padding:9px}
 }
@@ -744,7 +752,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .proposal-hero{padding:13px 0 18px}
   .proposal-hero #hero-title{font-size:min(10.6cqi,5.8svh);margin-top:11px}
   .proposal-hero .team-stage{width:min(93cqi,44svh);margin-top:10px}
-  .agent-hint{margin-top:12px}
   .hero-content .actions{gap:10px;margin-top:11px}
   #watch-agents{min-height:44px}
 }
@@ -864,9 +871,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 [data-back-plan]{display:flex;align-items:center;gap:4px;min-height:40px;margin:-10px 0;color:var(--blue);font-size:14px;font-weight:700}
 [data-back-plan] svg{width:18px;height:18px}
 .demo-meta h2{position:relative;font-size:inherit;line-height:inherit;letter-spacing:-.017em;font-weight:400}
-.demo-meta h2::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 3px 7px}
-.demo-meta h2:focus-within{outline:2px solid var(--blue);outline-offset:3px}
-#demo-business{position:absolute;inset:-8px 0;width:100%;height:calc(100% + 16px);cursor:pointer;opacity:0;font-size:16px}
 #demo-scope{font-weight:700;flex:none}
 #agent-preview:is([data-agent-key=competitors],[data-agent-key=google]) #demo-scope{color:#945006}
 .demo-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdc4d052 transparent;outline-offset:-3px}
@@ -901,7 +905,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 #agent-preview[data-app=claude] .demo-entry:empty+i{opacity:.48}
 .demo-log.has-history{mask-image:linear-gradient(to bottom,transparent,#000 18px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18px)}
 @media(max-height:560px){.demo-input{margin-block:3px 8px;min-height:40px;font-size:14px;padding-block:4px}}
-/* Mo's plan doubles as navigation to the three assigned agents. */
+/* Mo's plan doubles as navigation to the conversation. */
 .plan-title{padding:13px 16px;background:linear-gradient(105deg,#ecf4ff,#f6f2ff);border-bottom:1px solid #e4e9f1}
 .plan-title small{display:block;color:#2359c5;font-size:13px;font-weight:700}
 .plan-title strong{display:block;font-size:clamp(18px,5.2vw,22px);line-height:1.16;letter-spacing:-.04em;margin-top:3px}
@@ -947,8 +951,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .chat-stat>span:last-child{display:block;padding:6px}
 .chat-stat strong{font-size:20px;display:block}
 .chat-stat.best{background:#e1f7ee;box-shadow:0 0 0 2px #219e77;color:#07624b}
-.chat-compare ul{list-style:none;margin:0 0 13px;padding:0}
-.chat-compare li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.chat-compare table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:clamp(13px,3.7vw,15px);line-height:1.3;text-align:left}
+.chat-compare :is(th,td){text-align:left;padding:9px 3px;border-bottom:1px solid var(--edge)}
+.chat-compare thead th{color:#505967;font-size:13px;font-weight:600;vertical-align:bottom}
+.chat-compare tr>:last-child{text-align:right;width:37%}
+.chat-compare td span{display:inline-block;padding:3px 8px;border-radius:20px;background:#fff2d7;color:#804400;font-size:13px;font-weight:600}
+@media(max-width:380px){.chat-compare{padding:11px}.chat-compare thead th{font-size:12px}.chat-compare tr>:last-child{width:42%}}
 .chat-compare small{color:var(--blue)}
 .chat-compare strong{display:block;font-size:21px;letter-spacing:-.035em;line-height:1.14;margin-top:6px}
 .demo-footer{flex:none;padding:0 var(--pad) max(14px,env(safe-area-inset-bottom))}
@@ -997,6 +1005,51 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   #agent-preview[open],#agent-preview::backdrop,.demo-words.waiting:before{animation:none}
   .demo-tabs .guide-icon{transition:none}
 }
+
+/* Let the first example open the same plan as the central Mo character. */
+.meet-mo{margin:14px auto 0;font-size:clamp(16px,2.15svh,21px);line-height:1.32;color:#414856;letter-spacing:-.024em;text-wrap:balance}
+#open-mo-chat{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px auto 0;width:min(100%,635px);padding:14px 15px 14px 22px;text-align:left;border:1px solid #d7e4ff;border-radius:23px 23px 6px 23px;background:#eff4ff;color:#151922;font-size:17px;font-weight:450;letter-spacing:-.02em;line-height:1.32;cursor:pointer}
+.mo-question{display:grid;gap:3px;text-wrap:balance}
+.mo-question b{font-weight:650;color:#465265;font-size:14px}
+.mo-invite{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;background:#095ce4;color:white;font-size:16px;font-weight:650;letter-spacing:-.02em;padding:0 18px;min-height:46px;border-radius:28px;box-shadow:0 3px 7px #114db425}
+.mo-invite svg{width:19px;height:19px}
+#open-mo-chat:hover,#open-mo-chat:focus-visible{border-color:#619afa}
+#open-mo-chat:hover .mo-invite{background:#064dc4}
+.proposal-hero .team-stage{width:min(94cqi,43svh,500px)}
+@media(max-width:650px){
+  #open-mo-chat{display:grid;width:min(100%,390px);gap:11px;padding:12px 16px 14px;margin-top:14px;font-size:16px}
+  .meet-mo{max-width:36ch;margin-top:12px}
+  .mo-invite{min-height:44px}
+  .proposal-hero .team-stage{width:min(96cqi,40svh,410px)}
+}
+
+.month-test{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--edge);font-size:15px;line-height:1.4}
+.month-test b{display:block;margin-bottom:5px}
+.task-copy b{flex-wrap:wrap;gap:3px 8px}
+.plan-tasks button{min-height:48px}
+@media(max-width:380px){
+  .demo-meta:has([data-back-plan]:not([hidden])){flex-wrap:wrap}
+  [data-back-plan]{font-size:12px}
+  .demo-job{font-size:11px}
+}
+
+
+#demo-next-card{border:1px solid var(--edge);border-radius:17px;overflow:hidden;background:white;color:#15191f;margin-top:5px}
+#demo-next-card .plan-title{padding-block:9px}
+#demo-next-card button:focus-visible{outline-offset:-4px}
+
+.chat-compare caption{text-align:left;font-weight:700;font-size:16px;letter-spacing:-.025em;padding-bottom:5px}
+.chat-compare tbody th{font-weight:700;color:#161b24}
+
+.head-actions,.rep-cta{display:flex;align-items:center;gap:10px}
+.rep-cta{gap:7px;white-space:nowrap;min-height:38px;border-radius:99px;border:1px solid #ced8e9;background:white;color:#354964;font-size:14px;font-weight:650;letter-spacing:-.02em;padding:8px 15px}
+.rep-cta:disabled{opacity:1;cursor:default}
+@media(max-width:550px){
+  .topbar .head .branding>span{display:none}
+  .topbar .head,.head-actions{gap:6px}
+  .rep-cta{font-size:13px;padding:7px 10px;gap:5px;min-height:36px}
+}
+@media(max-width:360px){.rep-cta svg{display:none}.rep-cta,.head-actions .head-cta{font-size:12px;padding-inline:8px}}
 
 /* The player occupies the whole viewport, even in an embedded phone preview. */
 #demo-video {
@@ -1471,12 +1524,19 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 <a class="skip" href="#main">Skip to the offer</a>
 <header class="topbar"><div class="head wrap">
 <a class="branding" href="#top" aria-label="Mo by PersonaOS"><b>Mo<span>.</span></b><span>by <strong>PersonaOS</strong></span></a>
-<button type="button" data-buy class="head-cta" aria-haspopup="dialog" aria-controls="moCart">Get Mo for $27</button></div></header>
+<div class="head-actions">
+<button type="button" class="rep-cta" disabled title="Coming soon" aria-label="Talk to a rep — coming soon"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9c-1.6 0-3.1-.4-4.4-1.1L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M7 12h2m2 0h2m2 0h2"/></svg>Talk to a rep</button>
+<button type="button" data-buy class="head-cta" aria-haspopup="dialog" aria-controls="moCart">Get Mo for $27</button></div></div></header>
 <main id="main">
 <section class="proposal-hero" aria-labelledby="hero-title">
 <div class="hero-content">
 <div class="compat"><span>Works in</span><strong><img src="assets/openai.svg" alt="">ChatGPT</strong><span>and</span><strong><img src="assets/claude.svg" alt="">Claude</strong></div>
 <h1 id="hero-title">Your AI marketing<br>department.</h1>
+<p class="meet-mo">Meet Mo. See how he turns one conversation into a month of marketing.</p>
+<button type="button" id="open-mo-chat" aria-haspopup="dialog" aria-controls="agent-preview">
+  <span class="mo-question"><b>You</b><span id="mo-question-text">Hey Mo, I run an HVAC business. I need a monthly marketing plan to fill eight openings. Can you help?</span></span>
+  <span class="mo-invite">See Mo’s plan to fill all 8 <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</button>
 <div class="team-stage" role="group" aria-label="Mo assigns work to the team and collects the results. Choose Mo or one of his seven specialists to watch a sample chat.">
   <svg class="team-network" aria-hidden="true" viewBox="0 0 1000 950" fill="none">
     <defs>
@@ -1635,7 +1695,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     </span>
     <span class="role-label">Social</span>
   </button>
-  <button class="specialist role-pages" data-agent="pages" type="button" aria-label="Pages — Landing page copy" aria-haspopup="dialog" aria-controls="agent-preview">
+  <button class="specialist role-pages" data-agent="pages" type="button" aria-label="Pages — Build a complete landing page" aria-haspopup="dialog" aria-controls="agent-preview">
     <span class="role-art" aria-hidden="true">
       <span class="body-shape"><img src="assets/optimized/agent-pages.webp" alt="" width="800" height="800" draggable="false"><i class="role-eyes"></i></span>
       <span class="role-badge"><svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="7" stroke="currentColor" stroke-width="4.5" fill="#f4ecff"/><path d="M4 14q0-6 6-6h44q6 0 6 6v9H4Z" fill="currentColor"/><g fill="white"><circle cx="12" cy="15" r="2.2"/><circle cx="19" cy="15" r="2.2"/><circle cx="26" cy="15" r="2.2"/></g><circle cx="44" cy="33" r="4.4" fill="#9a66ec"/><path d="M10 49l13-16 10 10 6-5 12 11Z" fill="#9966ef"/></svg></span>
@@ -1672,7 +1732,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   </button>
 </div>
 
-<p class="agent-hint"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8a4 4 0 1 1 6-1"/><path d="M10 13V6a1.5 1.5 0 1 1 3 0v5l1.4-.4c1-.2 1.7.3 1.9 1l1.2-.2c.8 0 1.5.5 1.5 1.3 1.5-.2 2 .5 2 1.8v1.2c0 2-1.3 4.4-2.4 5.3h-8L5 15a1.6 1.6 0 0 1 2-2.4l3 2Z"/></svg>Tap Mo to see his plan for the team</p>
 <div class="actions">
   <button type="button" id="buy-mo" data-buy class="primary" aria-haspopup="dialog" aria-controls="moCart">
     <span class="buy-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
@@ -1691,6 +1750,35 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   </button>
 </div>
 </div>
+</section>
+<section class="mo-faq" aria-labelledby="faq-title">
+  <div>
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details open>
+      <summary>What do I get for $27?</summary>
+      <p>You get 30 days with Mo for one business, including 14 image credits for ads and social posts. Mo helps you plan your month, create ads, build a landing page and draft replies to customers.</p>
+    </details>
+    <details>
+      <summary>Do I need ChatGPT or Claude?</summary>
+      <p>Yes. You’ll need an account that lets you connect Mo in either ChatGPT or Claude. If you use a work account, check that your team allows custom connectors and actions. Any chat subscription is separate.</p>
+    </details>
+    <details>
+      <summary>Will Mo work for my business?</summary>
+      <p>Canyon Air is an example. Tell Mo what you sell, who you want to reach and what you want to achieve. A cleaner might want more weekly clients, while a coffee shop might want to sell more of a new blend. Mo uses those details to tailor your plan.</p>
+    </details>
+    <details>
+      <summary>Does Mo publish my ads or send replies?</summary>
+      <p>You review the work, choose what to publish and send customer replies yourself. You also set your ad budget and pay the ad platform directly.</p>
+    </details>
+    <details>
+      <summary>What costs extra?</summary>
+      <p>Comparing three competitors’ websites is an optional $17 add-on. Extra image credits and ready-made marketing workflows are also optional. Google campaign management is separate.</p>
+    </details>
+    <details>
+      <summary>Will I be charged again after 30 days?</summary>
+      <p>No. The $27 pass ends after 30 days. It doesn’t renew automatically, so there’s nothing to cancel.</p>
+    </details>
+  </div>
 </section>
 </main>
 </div>
@@ -1781,7 +1869,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   </div>
   <div class="demo-tabs" role="group" aria-label="Watch another agent"></div>
   <div class="demo-meta">
-    <h2 id="demo-title"><span id="demo-label"></span><select id="demo-business" aria-label="Change sample business"></select></h2>
+    <h2 id="demo-title">Sample chat · Canyon Air</h2>
     <button type="button" data-back-plan hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5-5 5 5 5M5 10h11"/></svg>Mo’s plan</button>
     <span id="demo-scope"></span>
   </div>
@@ -1798,6 +1886,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
         <div class="demo-words" id="demo-answer"></div>
         <div id="demo-result" hidden></div>
       </div>
+      <div class="owner-says" hidden><span id="demo-whats-next"></span></div>
+      <div class="mo-says" hidden>
+        <div class="speaker"><span class="mo-face" aria-hidden="true"></span><b>Mo</b></div>
+        <div class="demo-words" id="demo-suggestion"></div>
+        <div id="demo-next-card" hidden></div>
+      </div>
     </div>
   </div>
   <div class="demo-input" aria-hidden="true">
@@ -1811,10 +1905,9 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <button type="button" data-demo-action="pause" aria-label="Pause conversation">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path class="demo-stop" d="M8.5 6v12m7-12v12"/><path class="demo-resume" d="M7 5l11 7L7 19Z"/></svg><span>Pause</span>
       </button>
-      <button type="button" data-demo-action="replay" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>Replay</button>
       <button type="button" data-demo-action="finish">Show result</button>
       <span id="demo-count" hidden></span>
-      <button type="button" data-demo-action="next">Next agent <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+      <button type="button" data-demo-action="next">What’s next? ↓</button>
     </div>
     <button class="primary" data-buy type="button">Get Mo for $27 <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </div>
@@ -1843,7 +1936,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <ul class="mc-benefits">
         <li>Plan your campaign with Mo</li>
         <li>Get 14 image credits for ads and posts</li>
-        <li>Draft page copy and customer replies</li>
+        <li>Get a complete landing page and draft customer replies</li>
       </ul>
       <p class="mc-terms">Requires a ChatGPT or Claude account. Chat subscriptions and ad spend are separate.</p>
       <div class="mc-total"><span>One-time total</span><strong><small>USD</small> $27</strong></div>
@@ -1989,46 +2082,6 @@ window.moScene=({target,mount,label,duration,render,change=()=>{},threshold=.42,
 // Self-contained chat examples for the eight agents.
 window.moSamples = [
   {
-    key: "tidy",
-    name: "Tidy Club",
-    tab: "Cleaning",
-    color: "#10503d",
-    bg: "#ccefdc",
-    price: "$99",
-    label: "First clean",
-    cta: "Request a quote",
-    title: "Your first clean for $99",
-    detail: "One kitchen. Two bathrooms. A Saturday you can spend somewhere else.",
-    photos: ["assets/optimized/interior.webp","assets/optimized/bathroom.webp","assets/optimized/dog.webp"],
-    lines: ["Take back|Saturday.","First clean.|Only $99.","Fur|happens."],
-    reply: ["Does the $99 cover my whole house?","It covers one kitchen and two bathrooms on your first visit. Which other rooms would you like us to quote?"],
-    ad: "assets/campaign/tidy-sample.webp",
-    meme: ["dog","The cleaners: “We got all the dog hair.”","Me: “You got yesterday’s.”","He’s already started on tomorrow’s."],
-    search: {"query":"house cleaning in Temecula","title":"House cleaning in Temecula","offer":"$99 for one kitchen and two bathrooms."},
-    adResults: {"ids":[1,0,2],"spend":150,"counts":[2,3,1]},
-    comparison: {"sites":[["Neat","$89 clean"],["Bloom","From $105"],["Linen","$95 visit"]],"note":"None of these offers names the rooms. Yours lets people compare the work behind the price.","headline":"One kitchen and two bathrooms for $99."},
-  },
-  {
-    key: "lawn",
-    name: "Fieldwork",
-    tab: "Lawn care",
-    color: "#093e2a",
-    bg: "#dcf785",
-    price: "$49",
-    label: "First mow",
-    cta: "Get a lawn quote",
-    title: "Your first mow for $49",
-    detail: "We mow, edge and clean up the clippings. You get the view.",
-    photos: ["assets/optimized/home.webp","assets/campaign/thumbs/ad-comfort-384.webp","assets/optimized/home.webp"],
-    lines: ["Goodbye,|tall grass.","Your first|mow for $49.","Mow. Edge.|Clean up."],
-    reply: ["Do you come to my neighborhood?","Send your ZIP code and nearest cross street and I’ll check the route for you."],
-    ad: "assets/campaign/lawn-sample.webp",
-    meme: ["yard","How Dad sees our front lawn","after mowing diagonally once","You have to book a tee time to get the mail."],
-    search: {"query":"lawn mowing in Temecula","title":"Lawn mowing in Temecula","offer":"$49 first mow with edging and cleanup."},
-    adResults: {"ids":[1,0,2],"spend":90,"counts":[3,5,2]},
-    comparison: {"sites":[["Turf","$45 mow"],["Leaf","From $50"],["Grove","$55 cut"]],"note":"The other offers leave cleanup open. Your customer knows who handles the clippings.","headline":"First mow, edging and cleanup for $49."},
-  },
-  {
     key: "air",
     name: "Canyon Air",
     tab: "HVAC",
@@ -2047,56 +2100,14 @@ window.moSamples = [
     meme: ["meet","Dad with the AC on","Someone opens a window","He heard it from two floors away."],
     search: {"query":"AC tune-up in Temecula","title":"AC tune-ups in Temecula","offer":"$79 for one system. No membership required."},
     adResults: {"ids":[0,2,1],"spend":180,"counts":[2,3,1]},
-    comparison: {"sites":[["Breeze","$69 visit"],["Summit","$89 service"],["Peak","$75 check"]],"note":"All three leave the membership question open. Your headline answers it before someone calls.","headline":"$79 AC tune-up. No membership required."},
-  },
-  {
-    key: "coffee",
-    name: "Daymark Coffee",
-    tab: "Online coffee store",
-    color: "#713015",
-    bg: "#fee8c6",
-    price: "$18",
-    label: "House Blend",
-    cta: "Shop House Blend",
-    title: "House Blend · $18",
-    detail: "12 oz of whole bean coffee with notes of caramel and cocoa.",
-    photos: ["assets/optimized/bag.webp","assets/optimized/brew.webp","assets/optimized/beans.webp"],
-    lines: ["A better|morning.","Worth waking|up for.","Cocoa meets|caramel."],
-    reply: ["Is it ground coffee?","House Blend comes as whole beans in a 12 oz bag for $18. What do you use to brew at home?"],
-    ad: "assets/campaign/coffee-sample.webp",
-    meme: ["latte","“I only have one coffee in the morning.”","","The other two are emotional support beverages."],
-    search: {"query":"whole bean coffee online","title":"House Blend whole bean coffee","offer":"$18 for a 12 oz bag of whole beans."},
-    adResults: {"ids":[0,2,1],"spend":48,"counts":[4,8,3],"unit":"order","plural":"orders"},
-    comparison: {"sites":[["Dawn","$16 blend"],["Cedar","$19 bag"],["Slope","$20 roast"]],"note":"The other blends list a price without a weight. Yours gives shoppers a way to compare value.","headline":"12 oz of whole bean House Blend for $18."},
-  },
-  {
-    key: "software",
-    name: "Briefly",
-    tab: "Software",
-    color: "#282371",
-    bg: "#dadbff",
-    price: "14 days",
-    label: "Free trial",
-    cta: "Start free trial",
-    title: "Try Briefly free for 14 days",
-    detail: "Share files and collect client approvals in one place, with one link.",
-    photos: [null,null,null],
-    lines: ["Less chasing.|More doing.","Where’s the|latest file?","One link.|All approved."],
-    reply: ["How long can I try it?","The free trial runs for 14 days. Do you have a project you’d like to try with a client?"],
-    ad: "assets/campaign/software-sample.webp",
-    meme: ["wait","Me waiting for feedback on the file","they urgently needed yesterday","The file has been viewed zero times."],
-    search: {"query":"client approval software","title":"Client approvals for freelancers","offer":"Share files and get approvals. Try it free for 14 days."},
-    adResults: {"ids":[1,2,0],"spend":240,"counts":[3,6,4],"unit":"customer","plural":"paying customers"},
-    comparison: {"sites":[["Frame","Try free"],["Stack","Free trial"],["Draft","Test free"]],"note":"Only your headline tells freelancers how much time they have to test a real project.","headline":"Try Briefly free for 14 days."},
+    comparison: {"sites":[["Breeze HVAC","$69 visit"],["Summit HVAC","$89 service"],["Peak HVAC","$75 check"]],"note":"All three sites list a price, but none says whether you have to join a service plan. I’d put “No membership required” right next to your $79 price.","headline":"$79 AC tune-up. No membership required."},
   },
 ];
 
 // Render the same ad thumbnails and branded meme in every chat preview.
 (() => {
   'use strict';
-  const plan=window.moSamples;
   const color=b=>'--brand:'+b.color+';--paper:'+b.bg;
-  const miniLogo=['✳','✤','△','☼','◩'];
   const software='<span class="mini-ui"><i></i><b>Client review</b><span>Brand guide <em>Approved</em></span><span>Logo files <em>Shared</em></span><span>Home page <em>Approved</em></span></span>';
   function art(b,i=0,headline=b.lines[i]){
    if(b.artwork?.[i])return '<span class="creative print-ad" style="'+color(b)+'"><img src="'+b.artwork[i]+'" alt="'+b.name+' · '+b.lines[i].replace('|',' ')+'" draggable="false"></span>';
@@ -2104,7 +2115,7 @@ window.moSamples = [
    const file=pic?'<img src="'+pic+'" alt="" draggable="false">':software;
    const [a,z]=headline.split('|');
    const price=b.key==='software'?'Free for 14 days':b.price+' '+b.label.toLowerCase();
-   const brand='<span class="art-brand">'+miniLogo[plan.indexOf(b)]+' '+b.name+'</span>';
+   const brand='<span class="art-brand">△ '+b.name+'</span>';
    let body='';
    if(i===0){
     if(b.key==='tidy') body=brand+'<span class="tidy-type">'+a+'<br><em>'+z+'</em></span>'+file+'<span class="tidy-price">First clean · $99 ↗</span>';
@@ -2154,155 +2165,52 @@ window.moSamples = [
   const $ = (s, root = document) => root.querySelector(s);
   const list = (s, root = document) => Array.from(root.querySelectorAll(s));
   const compactNames = {mo:'Mo',ads:'Ads',social:'Social',pages:'Pages',google:'Google',followup:'Replies',data:'Data',competitors:'Rivals'};
-  const jobs = {mo:'Team lead',ads:'Image ads',social:'Social posts',pages:'Page copy',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
-  const offers = {
-    air: {
-      need:'I have two tune-up slots open Thursday. Make me a Facebook ad.',
-      ask:'What’s the price? Do customers need a plan?',
-      facts:'$79 for one AC or heater. No plan needed.',
-      pitch:'Here’s the ad and caption. You can review them before you post.',
-      caption:'Two spots this Thursday. Get one system checked for $79. No membership needed. Message Canyon Air for a time.',
-      joke:'When Dad hears a window open with the AC on.',
-      goal:'Request a $79 tune-up. No membership required.',
-      compare:'People assume they have to buy a service plan.'
-    },
-    tidy: {
-      need:'Two cleaning slots just opened. Can you make an ad?',
-      ask:'What’s in the first clean, and how much is it?',
-      facts:'One kitchen and two bathrooms for $99.',
-      pitch:'I’d show them the Saturday they get back. Here’s your ad.',
-      caption:'Spend Saturday your way. Get one kitchen and two bathrooms cleaned for $99 on your first visit.',
-      joke:'Our customers’ dogs start shedding the second we leave.',
-      goal:'Request a quote for the $99 clean.',
-      compare:'Nobody knows how many rooms they get.'
-    },
-    lawn: {
-      need:'I need more lawns on my route. Make me an ad.',
-      ask:'How much is the first mow? What’s included?',
-      facts:'$49. We edge and clean up the clippings, too.',
-      pitch:'I’d show the finished yard and the price of the first mow.',
-      caption:'Your first mow is $49, including edging and cleanup. Send your ZIP code to check our route.',
-      joke:'Dad mows one stripe and thinks he owns a golf course.',
-      goal:'Get a quote for the $49 first mow.',
-      compare:'Homeowners wonder who handles the clippings.'
-    },
-    coffee: {
-      need:'Make an Instagram ad for our House Blend.',
-      ask:'How much is a bag, and what does it taste like?',
-      facts:'$18 for 12 oz. Cocoa and caramel notes.',
-      pitch:'Here’s a morning coffee ad with a caption about the flavor.',
-      caption:'A hint of cocoa and caramel in your morning cup. Try 12 oz of whole bean House Blend for $18.',
-      joke:'“Just one coffee” turns into three before 7:30.',
-      goal:'Order a 12 oz bag of House Blend for $18.',
-      compare:'Shoppers want to know the bag size.'
-    },
-    software: {
-      need:'Can you make an ad for our client portal?',
-      ask:'Who is it for, and how can they try it?',
-      facts:'Freelancers chasing client approvals. 14 days free.',
-      pitch:'I’d show them how easy approvals can be. Here’s your ad.',
-      caption:'Send one link. Get client feedback and approvals in one place. Try Briefly free for 14 days.',
-      joke:'The client needed it yesterday. Now we wait for feedback.',
-      goal:'Start a free 14-day trial.',
-      compare:'People ask how long the free trial lasts.'
-    }
-  };
-
-  // Mo's brief follows the owner into each assigned conversation.
+  const jobs = {mo:'Team lead',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
+  // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
-      request:'I’ve got two openings Thursday. How do I fill them?',
-      ask:'Who do you want to reach, and what can you offer them?',
-      details:'Temecula homeowners. $79 for an AC or heater tune-up. No plan required.',
-      advice:'Let’s lead with $79 and no membership. Here’s how I’ll split up the work.',
-      title:'Fill two spots this Thursday',
-      pageAction:'Request a Thursday visit',
-      steps:['Lead with the $79 tune-up.','Invite people to request Thursday.','Ask for a ZIP code and a time.'],
-      adQuestion:'I’ll put $79 on the image. What should the caption say about Thursday?',
-      adChoice:'Mention both openings and ask them to message us.',
-      pageDetail:'Make it clear there’s no membership.',
+      request:'Hey Mo, I run an HVAC business. I need a monthly marketing plan to fill eight openings. Can you help?',
+      ask:'Let’s do it. Where do you work, which days are slow, and what can a homeowner book?',
+      details:'Canyon Air serves Temecula. We have two spots every Thursday. It’s $79 for one AC or heater tune-up, no membership.',
+      advice:'Here’s your four-week plan. Let’s give people a reason to book this Thursday. Pick where you’d like to start.',
+      title:'Book eight Thursday tune-ups',
+      steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
+      ad:['What should I run for those Thursday spots?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'Start with $79. For the other two ads, try a warm home and what the visit includes. Send all three to the same page.'],
+      caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
+      page:'Let them pick a Thursday without signing up for a service plan.',
+      action:'Request a Thursday tune-up',
+      google:'Can people find that page if they search for AC service instead of seeing my ad?',
+      reply:'A homeowner just texted about one of those Thursday spots. What should I say?',
+      social:'We still have next Thursday to fill. What could neighbors share besides another $79 ad?',
+      joke:'Dad can hear a window open from two floors away when the AC is on.',
+      post:'The joke gets the family talking. I’d put Canyon Air on it and link to Thursday’s openings in the caption.',
+      compare:'Even after seeing the price, people ask if they have to join a service plan.',
+      test:'Come home to a warm house. $79 tune-ups this Thursday.',
+      goal:8, target:'tune-ups'
     },
-    tidy: {
-      request:'We have two openings this week. How do we book them?',
-      ask:'Who’s the clean for, and what’s included?',
-      details:'Busy families. $99 for a first clean of one kitchen and two bathrooms.',
-      advice:'Let’s sell the free Saturday, then spell out what $99 covers. I’ll divide up the drafts.',
-      title:'Book two first cleans this week',
-      steps:['Show a Saturday free of cleaning.','List the rooms covered for $99.','Check the rooms they need cleaned.'],
-      adQuestion:'Should we lead with $99 or the time families get back?',
-      adChoice:'Show them a free Saturday. Keep the price visible.',
-      pageDetail:'Name the rooms we’ll clean for $99.'
-    },
-    lawn: {
-      request:'How do I add more homes to my mowing route?',
-      ask:'What can you offer neighbors on the route?',
-      details:'A $49 first mow with edging and cleanup.',
-      advice:'Let’s reach neighbors along your route and check each ZIP code before you quote. Here’s the plan.',
-      title:'Add homes to the mowing route',
-      steps:['Show a freshly cut lawn.','List what the $49 mow includes.','Check if they’re on the route.'],
-      adQuestion:'Would you rather show your equipment or a finished yard?',
-      adChoice:'The finished yard. Include the $49 price.',
-      pageDetail:'Make edging and cleanup clear.',
-    },
-    coffee: {
-      request:'Help me sell more House Blend online.',
-      ask:'Who would love it, and what do they get?',
-      details:'Home brewers. $18 for 12 oz of whole beans with cocoa and caramel notes.',
-      advice:'Let’s lead with the flavor and make the bag size easy to find. I’ll split up the work.',
-      title:'Sell more bags of House Blend',
-      steps:['Show a morning cup at home.','Feature the flavor and bag size.','Answer questions about the grind.'],
-      adQuestion:'Should we show a morning at home or the roastery?',
-      adChoice:'A morning at home. Talk about the flavor.',
-      pageDetail:'Include the tasting notes and bag size.'
-    },
-    software: {
-      request:'How do we get more people to try Briefly?',
-      ask:'Who is it for, and what gets easier for them?',
-      details:'Freelancers get client approvals in one place. The first 14 days are free.',
-      advice:'Let’s show a client approval, then invite freelancers to try it on one project. Here’s the plan.',
-      title:'Get freelancers to try Briefly',
-      steps:['Show how to stop chasing clients.','Explain the free 14-day trial.','Help them start a first project.'],
-      adQuestion:'Would you show a feature list or a quick client approval?',
-      adChoice:'An approval. Make the free trial easy to spot.',
-      pageDetail:'Explain how they can use one link.'
-    }
   };
-  const assigned = ['ads','pages','followup'];
-  const taskNames = ['Ads','Pages','Follow-up'];
 
-  function planner(plan) {
-    const tasks=assigned.map((key,i)=>
-      `<button type="button" data-plan-agent="${key}">
+  const assigned = ['ads','pages','google','followup','social','competitors','data'];
+  const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors · optional $17','Ad results'];
+  const weeks = [1,1,2,2,3,3,4];
+  function taskCard(plan,key) {
+    const i=assigned.indexOf(key);
+    return `<button type="button" data-plan-agent="${key}">
         <span class="guide-icon" aria-hidden="true"></span>
-        <span class="task-copy"><b>${taskNames[i]}</b><span>${plan.steps[i]}</span></span>
+        <span class="task-copy"><b>Week ${weeks[i]} · ${taskNames[i]}</b><span>${plan.steps[i]}</span></span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
-      </button>`).join('');
+      </button>`;
+  }
+  function planner(plan) {
+    const tasks=assigned.map(key=>taskCard(plan,key)).join('');
     return {
       lines:[plan.request,plan.ask,plan.details,plan.advice],
-      result:`<div class="chat-plan"><div class="plan-title"><small>Mo’s plan</small><strong>${plan.title}</strong></div>
-        <div class="plan-tasks" role="group" aria-label="Choose an assignment to watch the agent work">${tasks}</div></div>`
+      result:`<div class="chat-plan"><div class="plan-title"><small>Mo’s four-week plan · Choose where to start</small><strong>${plan.title}</strong></div>
+        <div class="plan-tasks" role="group" aria-label="Choose a task to see the conversation">${tasks}</div></div>`
     };
   }
-  function handoff(key, brand, plan) {
-    // The owner already gave Mo the brief. Ask for a decision, not the same details again.
-    switch(key){
-      case 'ads':
-        return ['Let’s start with the ad.',plan.adQuestion,plan.adChoice,offers[brand.key].pitch];
-      case 'pages':
-        return ['What should people see after they tap the ad?',
-          'I’ll match the page to the ad. What should I make extra clear?',plan.pageDetail,
-          'Here’s the page copy and one clear next step.'];
-      case 'followup': {
-        const question=brand.reply[0];
-        return ['Someone replied to the ad. Can you help me answer?',
-          'What did they ask?', '“'+question+'”', 'Here’s a draft you can review and send.'];
-      }
-    }
-  }
 
-  // Every chat renders from sample data without depending on other page sections.
-  function example(key, brand, briefed) {
-    const d = offers[brand.key];
+  function example(key, brand) {
     const plan=plans[brand.key];
     const chat = (request, question, details, answer, result) =>
       ({lines:[request,question,details,answer], result});
@@ -2310,30 +2218,30 @@ window.moSamples = [
       case 'mo':
         return planner(plan);
       case 'ads':
-        return chat(d.need, d.ask, d.facts, d.pitch,
-          `<figure class="chat-ad"><img src="${brand.ad}" width="384" height="480" alt="${brand.name} · ${brand.title}"><figcaption>${d.caption}</figcaption></figure>`);
+        return chat(...plan.ad,
+          `<figure class="chat-ad"><img src="${brand.ad}" width="384" height="480" alt="${brand.name} · ${brand.title}"><figcaption>${plan.caption}</figcaption></figure>`);
       case 'social':
-        return chat('Can you make a meme my customers would share?',
-          'What’s an inside joke your customers would get?', d.joke,
-          'Here’s one they can send to a friend. I put '+brand.name+' on it.',
+        return chat(plan.social,
+          'What’s an inside joke your customers would get?', plan.joke,
+          plan.post,
           '<div class="chat-meme">'+window.moMeme(brand)+'</div>');
       case 'pages':
-        return chat('Someone taps my ad. What should the page say?',
-          'What’s the one thing you want them to do?', d.goal,
-          'I’d repeat the offer and give them one clear button. Here’s the copy.',
+        return chat('Where should all three ads send people?',
+          'I’ll build one landing page for all three ads. What should homeowners be able to do there?', plan.page,
+          'Here’s your complete landing page. I designed the layout, added a photo and put the $79 offer above the button to request a Thursday visit. Once you publish it, link all three ads to it.',
           `<div class="chat-page" style="--color:${brand.color};--paper:${brand.bg}">
             ${brand.photos[0]?'<img src="'+brand.photos[0]+'" alt="">':''}
-            <div><small>${brand.name}</small><strong>${brand.title}</strong><p>${brand.detail}</p><b>${briefed && plan.pageAction || brand.cta} ↗</b></div></div>`);
+            <div><small>${brand.name}</small><strong>${brand.title}</strong><p>${brand.detail}</p><b>${plan.action} ↗</b></div></div>`);
       case 'google':
-        return chat('What should my page say for Google?',
-          'What would a customer type into search?', '“'+brand.search.query+'”',
-          'Use this title and description on your site. Here’s how they could look in search.',
+        return chat(plan.google,
+          'What would they search for before they know your name?', '“'+brand.search.query+'”',
+          'Add this title and description to the landing page we built last week. Here’s how it could look in search.',
           `<div class="chat-search"><span><i style="background:${brand.color}">${brand.name[0]}</i>${brand.name}</span><strong>${brand.search.title}</strong><p>${brand.search.offer}</p></div>`);
       case 'followup': {
         const [question,reply] = brand.reply;
-        return chat('A customer just texted. Help me reply.',
+        return chat(plan.reply,
           'Sure. What did they ask?', '“'+question+'”',
-          'Here’s a reply you can check and send.',
+          'I’d answer their question first, then give them an easy next step.',
           `<div class="chat-sms"><small>Draft reply</small><p>${reply}</p></div>`);
       }
       case 'data': {
@@ -2343,18 +2251,21 @@ window.moSamples = [
         const best = amounts.indexOf(Math.max(...amounts));
         const comparison = amounts.map((n,i)=>
           `<div class="chat-stat${i===best?' best':''}">${window.moArt(brand,results.ids[i])}<span>Ad ${i+1}<strong>$${results.spend/n}</strong></span></div>`).join('');
-        return chat('Which of my three ads should I keep?',
-          'What did each cost, and how many '+units+' did each bring in?',
-          `$${results.spend} each. I got ${amounts[0]} ${units} from Ad 1, ${amounts[1]} from Ad 2 and ${amounts[2]} from Ad 3.`,
-          `Keep Ad ${best+1}. You paid just $${results.spend/amounts[best]} per ${results.unit||'job'}. I’d test a new headline against it.`,
-          `<div class="chat-stats"><small>Cost per ${results.unit||'job'} · Sample results</small><div>${comparison}</div></div>`);
+        const total=amounts.reduce((sum,n)=>sum+n,0);
+        const gap=plan.goal-total;
+        return chat('It’s week four. Which of the three ads should I run again?',
+          'How much did you spend on each ad, and how many '+units+' came from each?',
+          `$${results.spend} each. Ad 1 brought in ${amounts[0]} ${units}, Ad 2 brought in ${amounts[1]} and Ad 3 brought in ${amounts[2]}.`,
+          `You’re at ${total} of ${plan.goal} ${plan.target}. For the last ${gap}, I’d run Ad ${best+1} again. It brought in the most ${units} for the same spend.`,
+          `<div class="chat-stats"><small>Cost per ${results.unit||'booking'} · Sample results</small><div>${comparison}</div>
+          <p class="month-test"><b>Keep Ad ${best+1}. Test one new headline.</b>“${plan.test}”</p></div>`);
       }
       case 'competitors': {
-        const sites=brand.comparison.sites.map(([name,offer])=>'<li><b>'+name+'</b>'+offer+'</li>').join('');
-        return chat('Here are three competitors’ sites. How can I stand out?',
-          'What do customers ask about before they buy?', d.compare,
+        const sites=brand.comparison.sites.map(([name,offer])=>'<tr><th scope="row">'+name+'</th><td>'+offer+'</td><td><span>Unclear</span></td></tr>').join('');
+        return chat('Before we change the ad, can you compare our page with the websites of my three competitors, Breeze, Summit and Peak?',
+          'What do customers ask about before they buy?', plan.compare,
           brand.comparison.note,
-          `<div class="chat-compare"><ul>${sites}</ul><small>Try this headline</small><strong>${brand.comparison.headline}</strong></div>`);
+          `<div class="chat-compare"><table><caption>How three HVAC competitors describe their offers</caption><thead><tr><th scope="col">Competitor</th><th scope="col">Offer</th><th scope="col">Membership required?</th></tr></thead><tbody>${sites}</tbody></table><small>My headline for Canyon Air</small><strong>${brand.comparison.headline}</strong></div>`);
       }
     }
   }
@@ -2369,14 +2280,17 @@ window.moSamples = [
     const draft = $('.demo-entry',input);
     const meter = $('.demo-timeline i', dialog);
     const result = $('#demo-result');
-    const nodes = ['#demo-question','#demo-clarify','#demo-details','#demo-answer'].map(s=>$(s));
+    const nodes = ['#demo-question','#demo-clarify','#demo-details','#demo-answer','#demo-whats-next','#demo-suggestion'].map(s=>$(s));
     const actions = Object.fromEntries(list('[data-demo-action]',dialog).map(b=>[b.dataset.demoAction,b]));
-    const picker=$('#demo-business');
-    for(const brand of window.moSamples){
-      picker.add(new Option(brand.tab+' · '+brand.name,brand.key));
-    }
-    picker.value='air';
-    picker.addEventListener('change',()=>open(current));
+    const brand=window.moSamples.find(sample=>sample.key==='air');
+    const storageKey='mo:monthly-chat:v2';
+    let progress={};
+    try {
+      const saved=JSON.parse(sessionStorage.getItem(storageKey));
+      if(saved && typeof saved==='object' && !Array.isArray(saved))progress=saved;
+    } catch {} // Keep in-memory progress when browser storage is unavailable.
+    $('#mo-question-text').textContent=plans[brand.key].request;
+    $('#open-mo-chat').addEventListener('click',()=>open(0));
     list('.speaker .mo-face',dialog).forEach(el=>{
       el.innerHTML='<img src="assets/optimized/mo.webp" alt=""><span class="pupils"></span>';
     });
@@ -2385,8 +2299,26 @@ window.moSamples = [
     // The chat tabs follow the plan first. The original wire order stays on the circle.
     const keys = [...new Set(['mo',...assigned,...memberByKey.keys()])];
     const reviewed = new Set();
-    let planReady=false;
-    const keysEnd = keys.length-1;
+    let active='', suggestion='', scrollPosition=0;
+    function save(){
+      if(!active)return;
+      if(dialog.open)scrollPosition=log.scrollTop;
+      progress[active]={elapsed,paused,complete,follow,scrollPosition,suggestion,viewed:!result.hidden||reviewed.has(keys[current])};
+      try {sessionStorage.setItem(storageKey,JSON.stringify(progress))} catch {}
+    }
+
+    const card=$('#demo-next-card');
+    let resultAt=0;
+    const suggestions={
+      ads:'Let’s test three ways to introduce your offer.',
+      pages:'Let’s build a complete landing page where homeowners can request a Thursday tune-up.',
+      google:'Let’s help people find that page when they search on Google.',
+      followup:'Let’s draft a reply for the first person who gets in touch.',
+      social:'Let’s make a post your customers will want to share with a friend.',
+      competitors:'If you’d like a second opinion on your offer, I can compare three competitors’ sites. That’s an optional $17 extra.',
+      data:'Let’s check which ad brought in the most customers for your money.',
+      mo:'That covers your month. Let’s revisit the plan and decide what to repeat.'
+    };
     let current = 0, paused = false, complete = false, follow = true;
     let frame = 0, last = 0, elapsed = 0, duration = 0, beats = [];
     const curve = 'cubic-bezier(.22,1,.36,1)';
@@ -2396,12 +2328,19 @@ window.moSamples = [
     const scrollEnd = smooth => {
       if(follow) log.scrollTo({top:log.scrollHeight,behavior:smooth&&!reduced.matches?'smooth':'instant'});
     };
+    // Keep the recommendation visible after late image loads or viewport changes.
+    const resize=new ResizeObserver(()=>{
+      if(dialog.open && current && complete && follow)scrollEnd(false);
+    });
+    resize.observe(messages);
+    resize.observe(log);
     // Let the viewer scroll back without the next streamed word stealing their place.
     const manual = () => {follow=false};
     log.addEventListener('wheel',manual,{passive:true});
     log.addEventListener('touchmove',manual,{passive:true});
     log.addEventListener('keydown',e=>{if(['ArrowUp','PageUp','Home'].includes(e.key))manual()});
     log.addEventListener('scroll',()=>{
+      if(dialog.open)scrollPosition=log.scrollTop;
       log.classList.toggle('has-history',log.scrollTop>6);
       if(log.scrollHeight-log.clientHeight-log.scrollTop<6) follow=true;
     });
@@ -2413,28 +2352,29 @@ window.moSamples = [
       cancel();
       dialog.classList.toggle('demo-paused',paused);
       actions.pause.hidden=complete;
-      actions.replay.hidden=!complete;
       actions.finish.hidden=complete;
       $('#demo-count').hidden=!complete;
       $('#demo-count').textContent=(current+1)+' of '+keys.length;
       actions.pause.classList.toggle('is-paused',paused);
       $('span',actions.pause).textContent=paused?'Play':'Pause';
       actions.pause.setAttribute('aria-label',(paused?'Resume':'Pause')+' conversation');
-      actions.next.firstChild.nodeValue=current===keysEnd?'First agent ':'Next agent ';
+      actions.next.hidden=!complete||!current||card.getBoundingClientRect().bottom<=log.getBoundingClientRect().bottom+1;
       actions.finish.textContent=keys[current]==='mo'?'Show plan':'Show result';
       if(dialog.open && !document.hidden && !paused && !complete) frame=requestAnimationFrame(play);
     }
+    const typingTime=line=>Math.min(3050,Math.max(1350,line.length*39));
+    const typedLength=(line,ms,time)=>Math.min(line.length,1+Math.floor(ms*line.length/time));
     function render(fast=false) {
       let changed=false;
       for(const beat of beats) {
         if(elapsed<beat.start) break;
-        const {node,words,time,start,agent}=beat;
+        const {node,line,time,start,agent}=beat;
         const row=node.parentElement;
         if(beat.draft && !beat.sent){
           const typing = elapsed-start;
           if(typing < time+450) {
             // A customer watches the owner's reply being composed, then sent.
-            const chars = Math.min(beat.line.length,1+Math.floor(typing*beat.line.length/time));
+            const chars = typedLength(line,typing,time);
             if(chars!==beat.typed) {
               draft.textContent=beat.line.slice(0,chars);
               draft.classList.toggle('streaming',chars<beat.line.length);
@@ -2448,26 +2388,24 @@ window.moSamples = [
           beat.sent=true;
         }
         if(row.hidden){
+          if(node===nodes[4] || node===nodes[5])follow=true;
           row.hidden=false;
           if(!fast)animate(row,agent?10:18,300);
           changed=true;
         }
-        const t=elapsed-start-(agent?460:0);
-        const n=!agent?words.length:t<0?0:Math.min(words.length,1+Math.floor(t*words.length/time));
+        const n=agent?typedLength(line,elapsed-start,time):line.length;
         if(n===beat.seen)continue;
         beat.seen=n;
-        node.classList.toggle('waiting',n===0);
-        node.classList.toggle('streaming',n>0 && n<words.length);
-        node.textContent=words.slice(0,n).join(' ');
-        if(n===words.length)live.textContent=(agent?'Mo. ':'You. ')+node.textContent;
+        node.classList.toggle('streaming',n<line.length);
+        node.textContent=line.slice(0,n);
+        if(n===line.length)live.textContent=(agent?'Mo. ':'You. ')+line;
         changed=true;
       }
       if(changed)scrollEnd(false);
-      if(elapsed>=duration && !complete){
-        complete=true;
-        if(keys[current]==='mo')planReady=true;
-        if(planReady && assigned.includes(keys[current]))reviewed.add(keys[current]);
-        input.hidden=true;
+      if(elapsed>=resultAt && result.hidden){
+
+        if(assigned.includes(keys[current]))reviewed.add(keys[current]);
+        input.hidden=!current;
         result.hidden=false;
         if(!fast){
           animate(result,16,400);
@@ -2477,7 +2415,25 @@ window.moSamples = [
           });
         }
         live.textContent=$('#demo-answer').textContent+' '+result.innerText;
-        scrollEnd(!fast);
+        // Keep the first week visible when the calendar is taller than the chat.
+        if(follow && keys[current]==='mo'){
+          const offset=result.getBoundingClientRect().top-log.getBoundingClientRect().top;
+          log.scrollTo({top:Math.min(log.scrollHeight-log.clientHeight,log.scrollTop+offset-14),behavior:fast||reduced.matches?'instant':'smooth'});
+        }else if(fast){
+          const offset=result.getBoundingClientRect().top-log.getBoundingClientRect().top;
+          log.scrollTop+=offset-18;
+        }else scrollEnd(true);
+      }
+      if(elapsed>=duration && !complete){
+        complete=true;
+        input.hidden=true;
+        if(current){
+          card.hidden=false;
+          if(!fast)animate(card,12,300);
+          follow=true;
+          scrollEnd(!fast);
+          live.textContent=nodes[5].textContent+' '+card.innerText;
+        }
       }
       const ratio=complete?1:elapsed/duration;
       meter.style.transform='scaleX('+ratio+')';
@@ -2488,27 +2444,44 @@ window.moSamples = [
       if(last)elapsed+=Math.min(now-last,125);
       last=now;
       render();
-      if(complete) sync();
+      if(complete){sync();save()}
       else frame=requestAnimationFrame(play);
     }
     function start(index, instant=false) {
+      const business=brand.key;
+      const id=business+'/'+keys[index];
+      if(active===id&&!instant)return;
+      save();
+      active=id;
+      const saved=progress[id];
+      reviewed.clear();
+      for(const role of assigned)if(progress[business+'/'+role]?.viewed)reviewed.add(role);
       cancel();
       current=index;
       complete=paused=false;
       follow=true;
-      const key=keys[index], brand=window.moSamples[picker.selectedIndex];
-      const briefed=planReady && assigned.includes(key);
-      const sample=example(key,brand,briefed);
-      if(briefed)sample.lines=handoff(key,brand,plans[brand.key]);
-      back.hidden=!briefed;
-      picker.disabled=briefed;
+      const key=keys[index];
+      const sample=example(key,brand);
+      back.hidden=key==='mo';
       dialog.dataset.agentKey=key;
       list('[data-chat-agent]',dialog).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-      $('#demo-label').textContent='Sample chat · '+brand.name;
       $('#demo-scope').textContent=key==='competitors'?'$17 add-on':key==='google'?'Management separate':'Included in $27';
-      list('.demo-job',dialog).forEach(el=>el.textContent=jobs[key]);
+      list('.demo-job',dialog).forEach(el=>el.textContent=index?'Week '+weeks[index-1]+' · '+jobs[key]:'Monthly plan');
       live.textContent=jobs[key]+' sample chat';
-      result.hidden=true;
+      result.hidden=card.hidden=true;
+      card.replaceChildren();
+      nodes[4].parentElement.hidden=nodes[5].parentElement.hidden=true;
+      if(index){
+        const next=keys.includes(saved?.suggestion)?saved.suggestion:
+          assigned.slice(index).find(role=>!reviewed.has(role)) || 'mo';
+        suggestion=next;
+        sample.lines.push('What’s next?',suggestions[next]);
+        const item=next==='mo'
+          ? '<button type="button" data-plan-agent="mo"><span class="guide-icon"></span><span class="task-copy"><b>View my monthly plan</b></span>→</button>'
+          : taskCard(plans[brand.key],next);
+        card.innerHTML='<div class="plan-title"><small>'+(next==='mo'?'Your four-week plan':'Mo’s next step')+'</small></div><div class="plan-tasks">'+item+'</div>';
+        $('.guide-icon',card).append(portraitFor(memberByKey.get(next)));
+      }
       draft.textContent='';
       draft.classList.remove('streaming');
       input.hidden=false;
@@ -2527,24 +2500,30 @@ window.moSamples = [
       // One clock for both speakers and the output, including pause and interruption.
       let at=0;
       beats=sample.lines.map((line,i)=>{
-        const node=nodes[i], words=line.split(' '), agent=i%2===1;
+        const node=nodes[i], agent=i%2===1;
         node.parentElement.hidden=true;
         node.textContent='';
-        const time=agent?Math.max(850,words.length*134):i===2?Math.min(3050,Math.max(1350,line.length*39)):800;
+        const time=agent||i===2?typingTime(line):800;
+        if(i===4)at+=3000;
         const start=at;
-        at+=time+(agent?460:0)+(i===3?300:i===2?930:i===1?860:230);
-        return {node,words,line,time,start,agent,draft:i===2,seen:-1};
+        at+=time+(i===3?300:i===2?930:i===1?860:230);
+        if(i===3)resultAt=at;
+        return {node,line,time,start,agent,draft:i===2||i===4,seen:-1};
       });
       duration=at;
-      elapsed=(instant || reduced.matches)?duration:0;
+      const skip=instant || reduced.matches || saved?.complete;
+      elapsed=skip?duration:Math.min(duration,Number(saved?.elapsed)||0);
+      paused=!skip && !!saved?.paused;
       log.scrollTop=0;
-      render(instant || reduced.matches);
-      animate(messages,8,300);
+      render(!!saved || !!skip);
+      if(saved && (!instant || saved.complete) && !(current && complete)){
+        follow=saved.follow!==false;
+        log.scrollTo({top:saved.scrollPosition||0,behavior:'instant'});
+      }else if(!saved)animate(messages,8,300);
+      save();
       sync();
     }
     function open(index) {
-      planReady=false;
-      reviewed.clear();
       if(!dialog.open)dialog.showModal();
       start(index);
     }
@@ -2553,6 +2532,7 @@ window.moSamples = [
       elapsed=duration;
       render(true);
       sync();
+      save();
     }
     keys.forEach((key,index)=>{
       const member=memberByKey.get(key);
@@ -2566,11 +2546,12 @@ window.moSamples = [
       tab.addEventListener('click',()=>start(index));
       $('.demo-tabs',dialog).append(tab);
     });
-    result.addEventListener('click',event=>{
+    messages.addEventListener('click',event=>{
       const task=event.target.closest('[data-plan-agent]');
       if(!task)return;
-      start(keys.indexOf(task.dataset.planAgent));
-      back.focus({preventScroll:true});
+      const index=keys.indexOf(task.dataset.planAgent);
+      start(index,index===0);
+      log.focus({preventScroll:true});
     });
     back.addEventListener('click',()=>{
       const previous=keys[current];
@@ -2584,13 +2565,29 @@ window.moSamples = [
       animate(messages,5,200);
       scrollEnd(false);
     }));
-    actions.pause.addEventListener('click',()=>{paused=!paused;sync()});
-    actions.replay.addEventListener('click',()=>start(current));
+    actions.pause.addEventListener('click',()=>{paused=!paused;sync();save()});
     actions.finish.addEventListener('click',finish);
-    actions.next.addEventListener('click',()=>start((current+1)%keys.length));
+    actions.next.addEventListener('click',()=>{
+      follow=true;
+      scrollEnd(true);
+      $('button',card).focus({preventScroll:true});
+    });
+    log.addEventListener('scroll',()=>{
+      if(complete&&current)actions.next.hidden=card.getBoundingClientRect().bottom<=log.getBoundingClientRect().bottom+1;
+    });
     $('[data-buy]',dialog).addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('close',()=>{if(!dialog.open)cancel()});
-    document.addEventListener('visibilitychange',()=>{if(dialog.open)sync()});
+    function resetChat(){
+      cancel();
+      active=suggestion='';
+      scrollPosition=0;
+      reviewed.clear();
+      progress={};
+      try {sessionStorage.removeItem(storageKey)} catch {}
+    }
+    dialog.addEventListener('beforetoggle',e=>{if(e.newState==='closed')resetChat()});
+    dialog.addEventListener('close',()=>{if(!dialog.open)resetChat()});
+    window.addEventListener('pagehide',save);
+    document.addEventListener('visibilitychange',()=>{if(dialog.open){save();sync()}});
     reduced.addEventListener('change',()=>{if(dialog.open && reduced.matches)finish()});
   };
 })();
@@ -2652,26 +2649,24 @@ document.addEventListener('DOMContentLoaded',()=>{
     const ms=lead+970+workMs+1000+receipt.duration+1480;
     return {worker,sample,request,receipt,workMs,palette,lead,ms};
   }
-  // A campaign, an inquiry and an offer each tell a short story. Change
-  // the order of the stories without separating a question from its payoff.
-  const plan=job('ads','image-ad','Let’s plan next|month’s ads.','First ad’s ready.',850,'blue');
+  // Follow the same campaign order as the sample chat.
+  const plan=job('ads','image-ad','Eight openings.|Let’s run ads.','First ad’s ready.',850,'blue');
   const results=[
     job('data','results','Which ad booked|the most jobs?','Ad 2 got 3 jobs.',970),
     job('ads','image-ad','Let’s try a twist|on the winner.','Ready to test.',795,'violet')
   ];
   const leads=[
-    job('followup','reply','Yesterday’s leads|need a reply.','Replies drafted.',820),
-    job('pages','page','Can they book|after hours?','Page drafted.',870),
+    job('followup','reply','A Thursday lead|needs a reply.','Reply drafted.',820),
+    job('pages','page','Can they book|after hours?','Page built.',870),
     job('google','search','How will locals|find that page?','“AC tune-ups”',955)
   ];
   const research=[
     job('competitors','prices','What do others|charge nearby?','$69 to $89.',1040),
     job('ads','image-ad','Let’s show what|you include.','Ad copy ready.',830,'teal')
   ];
-  const social=job('social','post','Friday’s post?|Meet the intern.','Paid in treats.',750);
+  const social=job('social','post','An AC joke|for Friday?','Meme ready.',750);
   function schedule(){
-    const [first,second]=Math.random()<.5?[leads,research]:[research,leads];
-    const queue=[plan,...results,...first,...second,social];
+    const queue=[plan,leads[1],leads[2],leads[0],social,...research,...results];
     let end=0;
     for(const item of queue){item.start=end;end+=item.ms}
     return queue;

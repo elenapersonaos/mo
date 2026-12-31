@@ -5,15 +5,12 @@
 .proposal-hero .team-stage{width:min(94cqi,51svh,548px);min-width:320px;margin-top:clamp(12px,1.8svh,28px)}
 .team-start{position:absolute;top:30%;left:36%;width:28%;height:49%;border-radius:46% 46% 24% 24%;z-index:1}
 .team-stage:has(.team-start:hover) .mo-character{filter:brightness(1.025)}
-.agent-hint{margin:clamp(13px,2.2svh,25px) auto 0;display:flex;align-items:center;justify-content:center;gap:7px;color:#485467;font-size:clamp(15px,1.9svh,18px);letter-spacing:-.02em}
-.agent-hint svg{width:1.22em;flex:none;color:var(--blue)}
 .hero-content .actions{display:flex;margin:clamp(15px,2.4svh,28px) auto 0;gap:14px}
 #watch-agents{min-height:54px;font-weight:700;font-size:18px;letter-spacing:-.025em;line-height:1.2}
 @media(max-width:610px){
   .proposal-hero{padding-top:clamp(16px,3svh,30px);padding-bottom:clamp(23px,4svh,40px)}
   .proposal-hero #hero-title{font-size:min(10.85cqi,51px);line-height:1.02;letter-spacing:-.063em;margin:clamp(13px,2.2svh,22px) -3% 0}
   .proposal-hero .team-stage{width:min(96cqi,46svh,470px);min-width:0;margin-top:clamp(14px,2svh,21px)}
-  .agent-hint{margin-top:clamp(14px,2.35svh,24px);font-size:clamp(14px,4.05vw,17px)}
   .hero-content .actions{width:min(100%,370px);display:grid;grid-template-columns:1fr;gap:14px;margin-top:clamp(14px,2.2svh,20px)}
   #watch-agents{min-height:clamp(48px,6.45svh,56px);padding:9px}
 }
@@ -21,7 +18,6 @@
   .proposal-hero{padding:13px 0 18px}
   .proposal-hero #hero-title{font-size:min(10.6cqi,5.8svh);margin-top:11px}
   .proposal-hero .team-stage{width:min(93cqi,44svh);margin-top:10px}
-  .agent-hint{margin-top:12px}
   .hero-content .actions{gap:10px;margin-top:11px}
   #watch-agents{min-height:44px}
 }
@@ -141,9 +137,6 @@
 [data-back-plan]{display:flex;align-items:center;gap:4px;min-height:40px;margin:-10px 0;color:var(--blue);font-size:14px;font-weight:700}
 [data-back-plan] svg{width:18px;height:18px}
 .demo-meta h2{position:relative;font-size:inherit;line-height:inherit;letter-spacing:-.017em;font-weight:400}
-.demo-meta h2::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 3px 7px}
-.demo-meta h2:focus-within{outline:2px solid var(--blue);outline-offset:3px}
-#demo-business{position:absolute;inset:-8px 0;width:100%;height:calc(100% + 16px);cursor:pointer;opacity:0;font-size:16px}
 #demo-scope{font-weight:700;flex:none}
 #agent-preview:is([data-agent-key=competitors],[data-agent-key=google]) #demo-scope{color:#945006}
 .demo-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdc4d052 transparent;outline-offset:-3px}
@@ -178,7 +171,7 @@
 #agent-preview[data-app=claude] .demo-entry:empty+i{opacity:.48}
 .demo-log.has-history{mask-image:linear-gradient(to bottom,transparent,#000 18px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18px)}
 @media(max-height:560px){.demo-input{margin-block:3px 8px;min-height:40px;font-size:14px;padding-block:4px}}
-/* Mo's plan doubles as navigation to the three assigned agents. */
+/* Mo's plan doubles as navigation to the conversation. */
 .plan-title{padding:13px 16px;background:linear-gradient(105deg,#ecf4ff,#f6f2ff);border-bottom:1px solid #e4e9f1}
 .plan-title small{display:block;color:#2359c5;font-size:13px;font-weight:700}
 .plan-title strong{display:block;font-size:clamp(18px,5.2vw,22px);line-height:1.16;letter-spacing:-.04em;margin-top:3px}
@@ -224,8 +217,12 @@
 .chat-stat>span:last-child{display:block;padding:6px}
 .chat-stat strong{font-size:20px;display:block}
 .chat-stat.best{background:#e1f7ee;box-shadow:0 0 0 2px #219e77;color:#07624b}
-.chat-compare ul{list-style:none;margin:0 0 13px;padding:0}
-.chat-compare li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.chat-compare table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:clamp(13px,3.7vw,15px);line-height:1.3;text-align:left}
+.chat-compare :is(th,td){text-align:left;padding:9px 3px;border-bottom:1px solid var(--edge)}
+.chat-compare thead th{color:#505967;font-size:13px;font-weight:600;vertical-align:bottom}
+.chat-compare tr>:last-child{text-align:right;width:37%}
+.chat-compare td span{display:inline-block;padding:3px 8px;border-radius:20px;background:#fff2d7;color:#804400;font-size:13px;font-weight:600}
+@media(max-width:380px){.chat-compare{padding:11px}.chat-compare thead th{font-size:12px}.chat-compare tr>:last-child{width:42%}}
 .chat-compare small{color:var(--blue)}
 .chat-compare strong{display:block;font-size:21px;letter-spacing:-.035em;line-height:1.14;margin-top:6px}
 .demo-footer{flex:none;padding:0 var(--pad) max(14px,env(safe-area-inset-bottom))}
@@ -274,3 +271,48 @@
   #agent-preview[open],#agent-preview::backdrop,.demo-words.waiting:before{animation:none}
   .demo-tabs .guide-icon{transition:none}
 }
+
+/* Let the first example open the same plan as the central Mo character. */
+.meet-mo{margin:14px auto 0;font-size:clamp(16px,2.15svh,21px);line-height:1.32;color:#414856;letter-spacing:-.024em;text-wrap:balance}
+#open-mo-chat{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px auto 0;width:min(100%,635px);padding:14px 15px 14px 22px;text-align:left;border:1px solid #d7e4ff;border-radius:23px 23px 6px 23px;background:#eff4ff;color:#151922;font-size:17px;font-weight:450;letter-spacing:-.02em;line-height:1.32;cursor:pointer}
+.mo-question{display:grid;gap:3px;text-wrap:balance}
+.mo-question b{font-weight:650;color:#465265;font-size:14px}
+.mo-invite{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;background:#095ce4;color:white;font-size:16px;font-weight:650;letter-spacing:-.02em;padding:0 18px;min-height:46px;border-radius:28px;box-shadow:0 3px 7px #114db425}
+.mo-invite svg{width:19px;height:19px}
+#open-mo-chat:hover,#open-mo-chat:focus-visible{border-color:#619afa}
+#open-mo-chat:hover .mo-invite{background:#064dc4}
+.proposal-hero .team-stage{width:min(94cqi,43svh,500px)}
+@media(max-width:650px){
+  #open-mo-chat{display:grid;width:min(100%,390px);gap:11px;padding:12px 16px 14px;margin-top:14px;font-size:16px}
+  .meet-mo{max-width:36ch;margin-top:12px}
+  .mo-invite{min-height:44px}
+  .proposal-hero .team-stage{width:min(96cqi,40svh,410px)}
+}
+
+.month-test{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--edge);font-size:15px;line-height:1.4}
+.month-test b{display:block;margin-bottom:5px}
+.task-copy b{flex-wrap:wrap;gap:3px 8px}
+.plan-tasks button{min-height:48px}
+@media(max-width:380px){
+  .demo-meta:has([data-back-plan]:not([hidden])){flex-wrap:wrap}
+  [data-back-plan]{font-size:12px}
+  .demo-job{font-size:11px}
+}
+
+
+#demo-next-card{border:1px solid var(--edge);border-radius:17px;overflow:hidden;background:white;color:#15191f;margin-top:5px}
+#demo-next-card .plan-title{padding-block:9px}
+#demo-next-card button:focus-visible{outline-offset:-4px}
+
+.chat-compare caption{text-align:left;font-weight:700;font-size:16px;letter-spacing:-.025em;padding-bottom:5px}
+.chat-compare tbody th{font-weight:700;color:#161b24}
+
+.head-actions,.rep-cta{display:flex;align-items:center;gap:10px}
+.rep-cta{gap:7px;white-space:nowrap;min-height:38px;border-radius:99px;border:1px solid #ced8e9;background:white;color:#354964;font-size:14px;font-weight:650;letter-spacing:-.02em;padding:8px 15px}
+.rep-cta:disabled{opacity:1;cursor:default}
+@media(max-width:550px){
+  .topbar .head .branding>span{display:none}
+  .topbar .head,.head-actions{gap:6px}
+  .rep-cta{font-size:13px;padding:7px 10px;gap:5px;min-height:36px}
+}
+@media(max-width:360px){.rep-cta svg{display:none}.rep-cta,.head-actions .head-cta{font-size:12px;padding-inline:8px}}
