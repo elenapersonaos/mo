@@ -12,15 +12,19 @@ const syncAll=()=>states.forEach(s=>s.sync());
 document.addEventListener('visibilitychange',syncAll);
 const dialogs=new MutationObserver(syncAll);
 document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
-window.moScene=({target,mount,label,duration,render,change=()=>{},threshold=.42,slim=false})=>{
- const button=document.createElement('button');
- button.type='button';button.className='mo-play'+(slim?' mo-compact':'');
- button.innerHTML='<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle opacity=".22" cx="15" cy="15" r="13" stroke-width="1.5"/><circle class="mo-progress" cx="15" cy="15" r="13" pathLength="1" stroke-width="1.8" stroke-dasharray="1" transform="rotate(-90 15 15)"/><g transform="translate(3 3)"></g></svg><span></span>';
- mount.append(button);
- const progress=button.querySelector('.mo-progress');
- let visible=false,paused=reduce.matches,manual=false,completed=false,started=false,t=0,frame=0,last=0,playing=false,word='';
- const draw=()=>{render(t,reduce.matches&&!manual);progress.style.strokeDashoffset=String(1-t/duration)};
+window.moScene=({target,mount,label,duration,render,change=()=>{},threshold=.42,slim=false,loop=false})=>{
+ let button,progress;
+ if(mount){
+  button=document.createElement('button');
+  button.type='button';button.className='mo-play'+(slim?' mo-compact':'');
+  button.innerHTML='<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle opacity=".22" cx="15" cy="15" r="13" stroke-width="1.5"/><circle class="mo-progress" cx="15" cy="15" r="13" pathLength="1" stroke-width="1.8" stroke-dasharray="1" transform="rotate(-90 15 15)"/><g transform="translate(3 3)"></g></svg><span></span>';
+  mount.append(button);
+  progress=button.querySelector('.mo-progress');
+ }
+ let reduced=reduce.matches,visible=false,paused=reduced,manual=false,completed=false,started=false,t=0,frame=0,last=0,playing=false,word='';
+ const draw=()=>{render(t,reduced&&!manual);if(progress)progress.style.strokeDashoffset=String(1-t/duration)};
  const update=()=>{
+  if(!button)return;
   const name=completed?'Replay':paused||!started?'Play':'Pause';
   if(name===word)return;
   word=name;button.querySelector('g').innerHTML=icons[name];button.querySelector('span').textContent=name;
@@ -29,7 +33,10 @@ window.moScene=({target,mount,label,duration,render,change=()=>{},threshold=.42,
  };
  const run=now=>{
   frame=0;if(!playing)return;
-  if(last)t=Math.min(duration,t+Math.min(85,now-last));
+  if(last){
+    const next=t+Math.min(85,now-last);
+    t=loop ? next%duration : Math.min(duration,next);
+  }
   last=now;draw();
   if(t>=duration){completed=true;sync()}else frame=requestAnimationFrame(run);
  };
@@ -45,20 +52,27 @@ window.moScene=({target,mount,label,duration,render,change=()=>{},threshold=.42,
  }
  const api={
   sync,button,
+  reset(){paused=reduced;started=manual=completed=false;t=last=0;draw();sync()},
+  seek(ms){
+    manual=started=paused=true;
+    t=Math.max(0,Math.min(duration,ms));last=0;completed=t===duration;
+    draw();sync();
+  },
   finish(){if(completed)return;manual=true;completed=true;t=duration;draw();sync()},
-  cancel(){manual=true;completed=true;t=duration;progress.style.strokeDashoffset='0';sync()},
+  cancel(){manual=true;completed=true;t=duration;if(progress)progress.style.strokeDashoffset='0';sync()},
   replay(){manual=true;paused=false;completed=false;t=last=0;draw();sync()},
   get time(){return t},
   get playing(){return playing}
  };
  states.add(api);
- button.addEventListener('click',()=>{
+ button?.addEventListener('click',()=>{
   if(completed||!started){api.replay()}
   else{manual=true;paused=!paused;sync()}
   if(!visible&&!paused)target.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
  });
- reduce.addEventListener('change',()=>{
-  paused=reduce.matches;started=completed=manual=false;t=0;draw();sync();
+ reduce.addEventListener('change',event=>{
+  reduced=event.matches;
+  api.reset();
  });
  draw();update();
  if('IntersectionObserver'in window){

@@ -8,16 +8,9 @@ import re
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 PUBLIC = ROOT / "public"
-# CSS order is intentional. The phone artwork needs its config before main.js.
-STYLES = (
-    "page", "creative", "product", "feeds", "memes", "learn", "mobile",
-    "team", "campaign", "extras", "transitions", "demo",
-)
-SCRIPTS = (
-    "landing-title-data", "landing-title", "clock", "brands", "weeks",
-    "captions", "ads", "main", "feeds", "memes", "learn", "mobile",
-    "team", "campaign", "extras",
-)
+# The compact landing page uses the hero, the chat demos, the cart and a video.
+STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "video", "checkout", "research")
+SCRIPTS = ("clock", "samples", "art", "conversation", "team", "player", "research", "checkout")
 TOKEN = re.compile(r"{{([a-z-]+)}}")
 ASSET = re.compile(r"assets/[\w./-]+\.[a-zA-Z0-9]+")
 TYPE = {
@@ -33,16 +26,10 @@ def read(path):
 
 def render():
     parts = {f.stem: read(f) for f in (SRC / "icons").glob("*.svg")}
-    for frag in (SRC / "sections").glob("*.html"):
-        html = read(frag)
-        if frag.stem in ("faq", "benefits"):
-            html = html.replace("</details>\n<details>", "</details><details>")
-            html = html.replace("</article>\n<article", "</article><article")
-        parts[frag.stem] = TOKEN.sub(lambda m: parts[m[1]], html)
-    parts["style"] = (
-        read("styles/fonts.css") + read("styles/landing-title.css")
-        + "\n".join(read(f"styles/{s}.css") for s in STYLES)
-    )
+    for name in ("team", "conversation", "checkout", "research"):
+        html = read(f"sections/{name}.html")
+        parts[name] = TOKEN.sub(lambda m: parts[m[1]], html)
+    parts["style"] = "\n".join(read(f"styles/{s}.css") for s in STYLES)
     parts["script"] = "\n".join(read(f"scripts/{s}.js") for s in SCRIPTS)
     page = TOKEN.sub(lambda m: parts[m[1]], read("landing.html"))
     if TOKEN.search(page):
@@ -53,7 +40,7 @@ def render():
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare the existing build to src without writing")
-    parser.add_argument("--standalone", action="store_true", help="Also produce a single offline preview.html")
+    parser.add_argument("--standalone", action="store_true", help="Also produce the offline preview and the GitHub Pages copy")
     args = parser.parse_args()
     page = render()
     assets = {}
@@ -71,6 +58,7 @@ def main():
             mime = TYPE[Path(name).suffix.lower()]
             return f"data:{mime};base64," + b64encode(assets[name]).decode("ascii")
         outputs[ROOT / "preview.html"] = ASSET.sub(inline, page).encode("utf-8")
+        outputs[ROOT / "Mo-Full-Preview.html"] = outputs[ROOT / "preview.html"]
     for path, content in outputs.items():
         if args.check:
             if not path.is_file() or path.read_bytes() != content:
@@ -80,7 +68,7 @@ def main():
             path.write_bytes(content)
     print(("Verified" if args.check else "Built"), "public/index.html and", len(assets), "assets.")
     if args.standalone:
-        print("Standalone copy: preview.html")
+        print("Standalone copies: preview.html and Mo-Full-Preview.html")
 
 
 if __name__ == "__main__":

@@ -1,180 +1,61 @@
-<style>
-  #moCart {
-    --ink: #162b34;
-    --green: #103c33;
-    --blue: #1767ad;
-    --rule: #dce4e2;
-    --gutter: clamp(18px, 5vw, 30px);
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(536px, calc(100% - 24px));
-    max-width: none;
-    max-height: min(94vh, 850px);
-    max-height: min(94dvh, 850px);
-    padding: 0;
-    border: 0;
-    border-radius: 21px;
-    background: white;
-    color: var(--ink);
-    font: 400 16px/1.4 'DM', system-ui, sans-serif;
-    text-align: left;
-    overflow: hidden;
-    box-shadow: 0 28px 100px #061f2d42;
-    overscroll-behavior: contain;
-    color-scheme: light;
-  }
-  #moCart[open] { display: flex; flex-direction: column; }
-  #moCart::backdrop { background: rgba(12, 30, 39, .58); }
-  #moCart, #moCart * { box-sizing: border-box; }
-  #moCart [hidden] { display: none !important; }
-  #moCart :is(p,h2,h3) { color: inherit; font: inherit; margin: 0; max-width: none; }
-  #moCart button { font: inherit; color: inherit; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
-  #moCart :is(button,input):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-  #moCart .mc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  #moCart .mc-bar { flex: none; align-items: center; padding: 8px calc(var(--gutter) - 9px) 8px var(--gutter); background: #fbf9f2; border-bottom: 1px solid #ebeae2; }
-  #moCart .mc-logo { display: flex; align-items: center; gap: 13px; }
-  #moCart .mc-logo b { font-size: 29px; line-height: 1; letter-spacing: -.09em; }
-  #moCart .mc-logo b span { color: #ab711d; }
-  #moCart .mc-logo small { border-left: 1px solid #bcc8c3; padding-left: 12px; font-size: 14px; }
-  #moCart .mc-close { width: 42px; height: 42px; border-radius: 50%; }
-  #moCart .mc-close:hover { background: #ebece6; }
-  #moCart .mc-scroll { padding: 21px var(--gutter) 6px; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
-  #moCart h2 { color: var(--green); font-size: clamp(26px, 6vw, 32px); line-height: 1.11; font-weight: 700; letter-spacing: -.045em; outline: 0; }
-  #moCart .mc-note, #moCart .mc-desc { display: block; color: #50615f; font-size: 14px; line-height: 1.4; margin-top: 4px; }
-  #moCart .mc-note { margin-top: 8px; }
-  #moCart .mc-base { margin: 18px 0; background: #e8f6f0; color: var(--green); padding: 14px 16px; border-radius: 12px; }
-  #moCart .mc-base strong, #moCart .mc-option strong { font-size: 16px; line-height: 1.24; letter-spacing: -.022em; }
-  #moCart .mc-base .mc-desc { color: #365950; }
-  #moCart .mc-cost { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
-  #moCart h3 { font-weight: 700; font-size: 18px; letter-spacing: -.03em; padding-bottom: 2px; }
-  #moCart .mc-option { display: flex; align-items: flex-start; gap: 12px; padding: 13px 1px; cursor: pointer; }
-  #moCart .mc-option + .mc-option { border-top: 1px solid var(--rule); }
-  #moCart .mc-option > span { flex: 1; }
-  #moCart .mc-option:hover strong, #moCart .mc-option:has(:checked) strong { color: var(--blue); }
-  #moCart input[type=checkbox] { appearance: auto; flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); cursor: pointer; }
-  #moCart .mc-review-line { border-bottom: 1px solid var(--rule); padding: 12px 0; font-size: 15px; }
-  #moCart .mc-edit { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; font-weight: 700; min-height: 44px; margin-top: 6px; }
-  #moCart .mc-bottom { flex: none; padding: 14px var(--gutter) 19px; border-top: 1px solid var(--rule); }
-  #moCart .mc-total { align-items: center; font-weight: 700; }
-  #moCart .mc-amount { font-size: 26px; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-  #moCart .mc-amount small { color: #526364; font-size: 12px; letter-spacing: .01em; margin-right: 5px; }
-  #moCart .mc-primary { margin-top: 12px; width: 100%; min-height: 48px; padding: 11px 16px; background: var(--blue); color: white; border-radius: 11px; font-size: 17px; font-weight: 700; }
-  #moCart .mc-primary:hover { background: #115893; }
-  #moCart .mc-bottom p { text-align: center; font-size: 13px; color: #50615f; margin-top: 8px; }
-  @media (max-width: 450px), (max-height: 700px) {
-    #moCart .mc-bar { padding-block: 3px; }
-    #moCart .mc-scroll { padding-top: 16px; }
-    #moCart .mc-base { margin-block: 14px; padding: 12px; }
-    #moCart .mc-option { gap: 9px; padding-block: 11px; }
-    #moCart .mc-bottom { padding-block: 11px 13px; }
-    #moCart .mc-base strong, #moCart .mc-option strong { font-size: 15px; }
-  }
-  @media (max-height: 460px) {
-    #moCart { overflow: auto; }
-    #moCart .mc-scroll { flex: none; overflow: visible; }
-  }
-</style>
-<dialog id="moCart" aria-labelledby="mcTitle" aria-describedby="mcNote">
-  <div class="mc-bar mc-row">
-    <div class="mc-logo"><b>Mo<span>.</span></b><small>by PersonaOS</small></div>
+<dialog id="moCart" data-step="checkout" aria-labelledby="mcCheckoutTitle" aria-describedby="mcPreview">
+  <div class="mc-bar">
+    <b class="mc-logo">Mo<span>.</span></b>
+    <span id="mcPreview">Preview only · No charges</span>
     <button class="mc-close" type="button" aria-label="Close checkout preview">
-      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
   <div class="mc-scroll">
-    <h2 id="mcTitle" tabindex="-1" autofocus>Checkout preview</h2>
-    <p id="mcNote" class="mc-note">Try the options below. No payment or sign-up required.</p>
-    <div class="mc-base">
-      <div class="mc-row"><strong>AI Marketing Department</strong><span class="mc-cost">$27</span></div>
-      <span class="mc-desc">One business · 30 days · 14 image credits</span>
+    <div id="mcCheckout">
+      <div class="mc-team" aria-hidden="true">
+        <span class="guide-icon" data-portrait="ads"></span>
+        <span class="guide-icon" data-portrait="social"></span>
+        <span class="guide-icon" data-portrait="mo"></span>
+        <span class="guide-icon" data-portrait="pages"></span>
+        <span class="guide-icon" data-portrait="followup"></span>
+      </div>
+      <h2 id="mcCheckoutTitle" tabindex="-1" autofocus>Your 30-day Mo pass</h2>
+      <p class="mc-subtitle">One business. No automatic renewal.</p>
+      <ul class="mc-benefits">
+        <li>Plan your campaign with Mo</li>
+        <li>Get 14 image credits for ads and posts</li>
+        <li>Draft page copy and customer replies</li>
+      </ul>
+      <p class="mc-terms">Requires a ChatGPT or Claude account. Chat subscriptions and ad spend are separate.</p>
+      <div class="mc-total"><span>One-time total</span><strong><small>USD</small> $27</strong></div>
     </div>
-    <div class="mc-options" role="group" aria-labelledby="mcOptionsTitle">
-      <h3 id="mcOptionsTitle">Optional extras</h3>
-      <label class="mc-option">
-        <input type="checkbox" value="17" name="competitor">
-        <span>
-          <span class="mc-row"><strong>Competitor Intelligence</strong><span class="mc-cost">+$17</span></span>
-          <span class="mc-desc">See why someone might choose you. Get a one-time comparison of three sites you provide and a headline for your business.</span>
-        </span>
-      </label>
-      <label class="mc-option">
-        <input type="checkbox" value="27" name="credits">
-        <span>
-          <span class="mc-row"><strong>Extra Creative Credits</strong><span class="mc-cost">+$27</span></span>
-          <span class="mc-desc">Need more images? Add 28 credits for 42 total in the same 30 days.</span>
-        </span>
-      </label>
-      <label class="mc-option">
-        <input type="checkbox" value="37" name="workflows">
-        <span>
-          <span class="mc-row"><strong>Premium Marketing Workflows</strong><span class="mc-cost">+$37</span></span>
-          <span class="mc-desc">Unsure what to ask? Get 12 requests you can paste into Mo.</span>
-        </span>
-      </label>
+    <div id="mcUpsell" hidden>
+      <p id="mcPassConfirmed" class="mc-confirmed">Your $27 pass is confirmed</p>
+      <h2 id="mcUpsellTitle" tabindex="-1">Need anything else?</h2>
+      <p class="mc-subtitle">All extras are optional and billed once.</p>
+      <div class="mc-options" role="group" aria-label="Optional one-time purchases">
+        <label class="mc-option">
+          <input type="checkbox" value="27" name="credits" autocomplete="off">
+          <span class="mc-row"><strong>28 more image credits</strong><b>+$27</b></span>
+          <span class="mc-desc">Test more ad ideas with 42 credits total for your 30-day pass.</span>
+        </label>
+        <label class="mc-option">
+          <input type="checkbox" value="37" name="workflows" autocomplete="off">
+          <span class="mc-row"><strong>12 marketing workflows</strong><b>+$37</b></span>
+          <span class="mc-desc">Start each task with a ready-made prompt you can paste into Mo.</span>
+        </label>
+      </div>
     </div>
-    <div class="mc-review" hidden>
-      <div class="mc-lines"></div>
-      <p class="mc-note">A compatible ChatGPT or Claude account is required. Your chat subscription and ad spend are separate.</p>
-      <button class="mc-edit" type="button">Edit my choices</button>
+    <div id="mcReceipt" hidden>
+      <p class="mc-confirmed">Order complete</p>
+      <h2 id="mcReceiptTitle" tabindex="-1">Your order summary</h2>
+      <div class="mc-summary">
+        <div class="mc-row"><strong>30-day Mo pass</strong><b>$27</b></div>
+        <div id="mcResearchLine" class="mc-row" hidden><strong>Competitor research</strong><b>+$17</b></div>
+        <div class="mc-lines"></div>
+      </div>
+      <div class="mc-total"><span>Order total</span><strong><small>USD</small> <span class="mc-price">$27</span></strong></div>
+      <p class="mc-terms">This is a preview. No payment was taken and no account was activated.</p>
     </div>
   </div>
   <div class="mc-bottom">
-    <div class="mc-total mc-row" aria-live="polite" aria-atomic="true">
-      <span>One-time total</span>
-      <span class="mc-amount"><small>USD</small><span class="mc-price">$27</span></span>
-    </div>
-    <button class="mc-primary" type="button">Review my order</button>
-    <p>No automatic renewal. This preview won’t charge you.</p>
+    <button type="button" class="mc-primary"><span aria-live="polite" aria-atomic="true">Complete purchase · $27</span>{{arrow}}</button>
+    <button type="button" class="mc-skip" hidden>No thanks, finish my order</button>
   </div>
 </dialog>
-<script>
-(() => {
-  const cart = document.getElementById('moCart');
-  const find = selector => cart.querySelector(selector);
-  const options = find('.mc-options');
-  const review = find('.mc-review');
-  const primary = find('.mc-primary');
-  const title = find('#mcTitle');
-  const note = find('#mcNote');
-  const firstTitle = title.textContent, firstNote = note.textContent;
-  const choices = [...options.querySelectorAll('input')];
-  function update() {
-    const extras = choices.filter(input => input.checked);
-    find('.mc-price').textContent = '$' + extras.reduce((sum, input) => sum + Number(input.value), 27);
-    const lines = extras.map(input => {
-      const line = input.nextElementSibling.querySelector('.mc-row').cloneNode(true);
-      line.classList.add('mc-review-line');
-      return line;
-    });
-    find('.mc-lines').replaceChildren(...(lines.length ? lines : ['Pass only. No extras selected.']));
-  }
-  function setReview(ready) {
-    options.hidden = ready;
-    review.hidden = !ready;
-    title.textContent = ready ? 'Your order preview' : firstTitle;
-    note.textContent = ready ? 'No order was placed and no payment was taken.' : firstNote;
-    primary.textContent = ready ? 'Done · Back to the page' : 'Review my order';
-    update();
-    cart.scrollTop = find('.mc-scroll').scrollTop = 0;
-    title.focus({ preventScroll: true });
-  }
-  options.addEventListener('change', update);
-  find('.mc-close').addEventListener('click', () => cart.close());
-  find('.mc-edit').addEventListener('click', () => setReview(false));
-  primary.addEventListener('click', () => review.hidden ? setReview(true) : cart.close());
-  cart.addEventListener('click', event => {
-    if (event.target !== cart) return;
-    const r = cart.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) cart.close();
-  });
-  document.addEventListener('click', event => {
-    const trigger = event.target.closest('a[data-buy],button[data-buy]');
-    if (!trigger || cart.contains(trigger)) return;
-    event.preventDefault();
-    if (cart.open) return;
-    cart.showModal();
-    setReview(false);
-  });
-})();
-</script>

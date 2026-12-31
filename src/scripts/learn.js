@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const q=s=>document.querySelector(s);
  function render(b){
+  b.adResults=cases[b.key];
   const {leads,interest="Inquiries",sales="Bookings",ids,spend,counts,unit='job',plural='bookings'}=cases[b.key];
   q('#ml-interest').textContent=interest;
   q('#ml-sales').textContent=sales;
