@@ -1,0 +1,50 @@
+<dialog id="agent-preview" aria-labelledby="demo-title" data-app="chatgpt">
+  <div class="demo-top">
+    <b class="demo-wordmark" aria-hidden="true">Mo<span>.</span></b>
+    <div class="demo-platforms" role="group" aria-label="Chat app preview">
+      <button type="button" data-platform="chatgpt" aria-pressed="true"><img alt="" src="assets/openai.svg">ChatGPT</button>
+      <button type="button" data-platform="claude" aria-pressed="false"><img alt="" src="assets/claude.svg">Claude</button>
+    </div>
+    <button type="button" data-close aria-label="Close chat and return to the team" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="demo-tabs" role="group" aria-label="Watch another agent"></div>
+  <div class="demo-meta">
+    <h2 id="demo-title"><span id="demo-label"></span><select id="demo-business" aria-label="Change sample business"></select></h2>
+    <button type="button" data-back-plan hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5-5 5 5 5M5 10h11"/></svg>Mo’s plan</button>
+    <span id="demo-scope"></span>
+  </div>
+  <div class="demo-log" tabindex="0" role="region" aria-label="Sample chat transcript">
+    <div class="demo-messages">
+      <div class="owner-says" hidden><span id="demo-question"></span></div>
+      <div class="mo-says" hidden>
+        <div class="speaker"><span class="mo-face" aria-hidden="true"></span><b>Mo</b><span class="demo-job"></span></div>
+        <div class="demo-words" id="demo-clarify"></div>
+      </div>
+      <div class="owner-says" hidden><span id="demo-details"></span></div>
+      <div class="mo-says" hidden>
+        <div class="speaker"><span class="mo-face" aria-hidden="true"></span><b>Mo</b><span class="demo-job"></span></div>
+        <div class="demo-words" id="demo-answer"></div>
+        <div id="demo-result" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="demo-input" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    <span class="demo-entry"></span>
+    <i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>
+  </div>
+  <div class="demo-footer">
+    <div class="demo-timeline" aria-hidden="true"><i></i></div>
+    <div class="demo-controls">
+      <button type="button" data-demo-action="pause" aria-label="Pause conversation">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="demo-stop" d="M8.5 6v12m7-12v12"/><path class="demo-resume" d="M7 5l11 7L7 19Z"/></svg><span>Pause</span>
+      </button>
+      <button type="button" data-demo-action="replay" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>Replay</button>
+      <button type="button" data-demo-action="finish">Show result</button>
+      <span id="demo-count" hidden></span>
+      <button type="button" data-demo-action="next">Next agent {{arrow}}</button>
+    </div>
+    <button class="primary" data-buy type="button">Get Mo for $27 {{arrow}}</button>
+  </div>
+  <div class="demo-sr" role="status" aria-live="polite" aria-atomic="true"></div>
+</dialog>

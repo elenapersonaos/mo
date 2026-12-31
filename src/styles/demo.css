@@ -257,10 +257,3 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .guide-icon .mo-character .role-eyes{--eye-w:29%;--eye-h:15%;--eye-x:52%;--eye-y:45.7%}
 .guide-icon .mo-character .role-eyes::before,.guide-icon .mo-character .role-eyes::after{width:25%}
 .guide-icon .mo-character img{display:block;height:auto;width:125%;max-width:none}
-
-.proposal-hero #hero-title{max-width:24ch;margin-inline:auto;text-wrap:balance;font-size:clamp(34px,5.2cqi,74px);line-height:1.04;letter-spacing:-.055em}
-.proposal-hero .hero-content .lead{max-width:34em;line-height:1.4}
-.hero-terms{margin:12px auto 18px;color:#4c5160;font-size:clamp(14px,1.2vw,16px);line-height:1.42;text-wrap:balance}
-.hero-terms p{margin:0}
-.hero-terms .jump{margin:auto;min-height:44px;font-size:inherit;justify-content:center}
-.hero-terms .pass-terms{font-weight:600;color:#272b34}

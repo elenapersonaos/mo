@@ -1,49 +1,11 @@
 (()=>{
 'use strict';
-const descriptions={
-  ads: {
-    heading:'Image ads',
-    text:'People who need you may never have heard of you. Mo makes an ad you can run on Facebook or Instagram. Each finished image uses one of your 14 credits.',
-    target:'#ads', link:'See Mo make ads'
-  },
-  social: {
-    heading:'Social posts',
-    text:'A helpful tip gives people a reason to remember you. Mo turns a common customer question into a post you can share.',
-    target:'#social', link:'Browse sample memes'
-  },
-  pages: {
-    heading:'Your website',
-    text:'People who tap your ad want to find the same deal. Mo writes the offer and the next step for your website. You publish it.',
-    target:'#destination', link:'See the sample page'
-  },
-  google: {
-    heading:'Google Business Profile',
-    scope:'Separate service',
-    text:'Customers looking you up need current hours and contact details. This separate service updates your Google Business Profile and tracks where you appear in search.',
-    target:'#google', link:'See the Google demo'
-  },
-  followup: {
-    heading:'Customer replies',
-    text:'One unanswered question can hold up a sale. Paste it into Mo for a reply you can check and send.',
-    target:'#follow-up-chapter', link:'Try a sample conversation'
-  },
-  data: {
-    heading:'Ad results',
-    text:'The ad with the most calls may bring in fewer jobs. Give Mo your costs and bookings to see what you paid per job.',
-    target:'#next', link:'Compare sample results'
-  },
-  competitors: {
-    heading:'Competitor research',
-    scope:'Optional $17 add-on',
-    text:'When offers look alike, it’s hard to choose. Give Mo three competitors’ websites for a one-time comparison and a headline that shows why to pick you.',
-    target:'#rivals', link:'Explore the comparison'
-  }
-};
 document.addEventListener('DOMContentLoaded',()=>{
   const $=selector=>document.querySelector(selector);
-  const stage=$('.team-stage'), dialog=$('#agent-preview'), link=$('#agent-link');
+  const stage=$('.team-stage');
   const members=[...stage.querySelectorAll('[data-agent]')];
   function portraitFor(button){
+    if(button.dataset.agent==='mo')return stage.querySelector('.mo-character').cloneNode(true);
     const portrait=document.createElement('span');
     portrait.className='portrait role-'+button.dataset.agent;
     portrait.append(button.querySelector('.role-art').cloneNode(true));
@@ -53,82 +15,216 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
     return portrait;
   }
-  document.querySelectorAll('[data-guide]').forEach(label=>{
-    const icon=document.createElement('span');
-    icon.className='guide-icon';
-    icon.setAttribute('aria-hidden','true');
-    const role=label.dataset.guide;
-    if(role==='mo')icon.append(stage.querySelector('.mo-character').cloneNode(true));
-    else icon.append(portraitFor(members.find(button=>button.dataset.agent===role)));
-    label.prepend(icon);
-  });
-  members.forEach(button=>button.addEventListener('click',()=>{
-    const key=button.dataset.agent, info=descriptions[key];
-    const portrait=portraitFor(button);
-    $('.agent-portrait').replaceChildren(portrait);
-    $('#agent-heading').textContent=info.heading;
-    $('#agent-availability').textContent=info.scope||'Included in your $27 pass';
-    $('#agent-detail').textContent=info.text;
-    link.href=info.target;
-    link.querySelector('span').textContent=info.link;
-    dialog.showModal();
-    dialog.scrollTop=0;
-  }));
-  link.addEventListener('click',()=>dialog.close());
+  for (const icon of document.querySelectorAll('[data-portrait]')) {
+    const member = members.find(button => button.dataset.agent === icon.dataset.portrait);
+    icon.append(portraitFor(member));
+  }
+  window.moConversation(members,portraitFor);
 
-  // Mo looks toward the next specialist just before the light reaches them.
-  const core=$('.mo-character'), eyes=core.querySelector('.role-eyes');
-  const links=[...stage.querySelectorAll('.team-wires path')];
-  const svg=(tag,attributes)=>{
-    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
-    for(const k in attributes) el.setAttribute(k,attributes[k]);
-    return el;
-  };
-  const specialists=members.map((button,i)=>{
-    const path=links[i],len=path.getTotalLength();
-    const point=path.getPointAtLength(len);
-    const tilt=Math.atan2(point.y-440,point.x-500);
-    const spark=svg('g',{'aria-hidden':true});
-    const halo=svg('circle',{r:28,fill:'#497bff',opacity:0});
-    spark.append(halo,svg('circle',{r:11,fill:'url(#pearl)',stroke:'white','stroke-width':2}));
-    const beam=path.cloneNode();
-    beam.setAttribute('stroke','#5c8bff');
-    beam.setAttribute('stroke-width','5');
-    beam.setAttribute('stroke-dasharray',len+' '+len);
-    path.parentElement.append(beam);
-    $('.team-network').append(spark);
-    return {button,path,len,tilt,spark,halo,beam,x:Math.cos(tilt),y:Math.sin(tilt)};
+  const core=$('.mo-core'), route=$('.job-route'), task=$('.team-task');
+  const brief=$('.work-brief'), busy=$('.work-busy'), result=$('.work-result');
+  const samples=$('.work-samples');
+  const workers=members.filter(b=>b.classList.contains('specialist')).map(button=>{
+    const key=button.dataset.agent;
+    const path=stage.querySelector('[data-link="'+key+'"]');
+    const spoke=stage.querySelector('[data-spoke="'+key+'"]').getAttribute('d');
+    const length=path.getTotalLength(), end=path.getPointAtLength(length);
+    const angle=Math.atan2(end.y-431,end.x-500);
+    return {button,key,path,spoke,length,x:Math.cos(angle),y:Math.sin(angle)};
   });
+
+  // A short pause between clauses makes Mo's two-line messages conversational.
+  // Use the same clock as the flight, so a chat or a hidden tab pauses both.
+  function message(text){
+    const lines=text.split('|');
+    const keys=[];
+    let at=80;
+    for(const line of lines){
+      for(const char of line){
+        keys.push(at);
+        at+=char===' '?55:/[.?!]/.test(char)?115:40;
+      }
+      at+=85;
+    }
+    return {lines,keys,duration:keys[keys.length-1]+100};
+  }
+  function job(key,sample,question,answer,workMs,palette=''){
+    const worker=workers.find(w=>w.key===key);
+    const request=message(question), receipt=message(answer);
+    const lead=request.duration;
+    const ms=lead+970+workMs+1000+receipt.duration+1480;
+    return {worker,sample,request,receipt,workMs,palette,lead,ms};
+  }
+  // A campaign, an inquiry and an offer each tell a short story. Change
+  // the order of the stories without separating a question from its payoff.
+  const plan=job('ads','image-ad','Let’s plan next|month’s ads.','First ad’s ready.',850,'blue');
+  const results=[
+    job('data','results','Which ad booked|the most jobs?','Ad 2 got 3 jobs.',970),
+    job('ads','image-ad','Let’s try a twist|on the winner.','Ready to test.',795,'violet')
+  ];
+  const leads=[
+    job('followup','reply','Yesterday’s leads|need a reply.','Replies drafted.',820),
+    job('pages','page','Can they book|after hours?','Page drafted.',870),
+    job('google','search','How will locals|find that page?','“AC tune-ups”',955)
+  ];
+  const research=[
+    job('competitors','prices','What do others|charge nearby?','$69 to $89.',1040),
+    job('ads','image-ad','Let’s show what|you include.','Ad copy ready.',830,'teal')
+  ];
+  const social=job('social','post','Friday’s post?|Meet the intern.','Paid in treats.',750);
+  function schedule(){
+    const [first,second]=Math.random()<.5?[leads,research]:[research,leads];
+    const queue=[plan,...results,...first,...second,social];
+    let end=0;
+    for(const item of queue){item.start=end;end+=item.ms}
+    return queue;
+  }
+  let queue=schedule(), current, previous=0;
+  const duration=queue.reduce((total,item)=>total+item.ms,0);
   const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
-  const blink=(t,at)=>1-.93*(ease((t-at)/78)-ease((t-at-104)/94));
-  const flight=760;
-  window.moScene({
-    target:stage,mount:$('.team-player'),slim:true,label:'marketing team',
-    threshold:.3,duration:flight*7+780,
-    render(time,reduced){
-      const t=reduced?8000:time;
-      let x=0,y=0;
-      const envelope=ease(t/280)*(1-ease((t-5480)/560));
-      core.style.setProperty('--bob',(-.68*Math.sin(t/474)*envelope)+'cqi');
-      core.style.setProperty('--pulse',String((.3-.15*Math.cos(t/260))*envelope));
-      eyes.style.setProperty('--blink',String(blink(t,175)*blink(t,2580)*blink(t,5490)));
-      specialists.forEach((s,i)=>{
-        const local=t-i*flight-245;
-        const look=ease((local+140)/240)-ease((local-465)/300);
-        x+=look*s.x;y+=look*s.y;
-        const glow=ease(local/200)-ease((local-460)/380);
-        const u=ease(local/570);
-        const arrival=ease((local-310)/260)-ease((local-570)/480);
-        const p=s.path.getPointAtLength(s.len*(.46+glow*(u-.46)));
-        s.spark.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+(1+.45*glow)+')');
-        s.halo.setAttribute('opacity',.18*glow);
-        s.beam.setAttribute('stroke-dashoffset',s.len*(1-u));
-        s.beam.setAttribute('opacity',glow);
-        s.button.style.setProperty('--lift',(-1.32*arrival)+'cqi');
-        s.button.style.setProperty('--blink',blink(local,510));
+  const blink=(t,at)=>1-.94*(ease((t-at)/72)-ease((t-at-101)/106));
+  const set=(el,key,n,unit='')=>el.style.setProperty(key,n.toFixed(3)+unit);
+  const mix=(a,b,f)=>a+(b-a)*f;
+  function position(el,x,y,scale,angle,opacity){
+    el.style.opacity=opacity;
+    if(opacity)el.style.transform='translate3d('+x/10+'cqi,'+y/10+'cqi,0) translate(-50%,-50%) rotate('+angle+'deg) scale('+scale+')';
+  }
+  // The progress bubble sits beside the working agent, away from its badge.
+  const bubble={ads:[678,58],social:[902,136],pages:[911,454],google:[832,714],
+    followup:[156,723],data:[82,451],competitors:[115,132]};
+
+  // Reserve every line's final width before the first keystroke. This keeps
+  // the bubble still and prevents a half-typed word from jumping to a new line.
+  const copy=task.querySelector('.mo-speech');
+  let shown, rows, lastCount;
+  function typeMessage(msg,elapsed,remaining,reduced){
+    if(shown!==msg){
+      shown=msg;
+      lastCount=undefined;
+      copy.replaceChildren();
+      rows=msg.lines.map((line,i)=>{
+        if(i)copy.append(' ');
+        const row=document.createElement('span');
+        row.className='task-line';
+        row.dataset.line=line;
+        const ink=document.createElement('b');
+        row.append(ink);
+        copy.append(row);
+        return ink;
       });
-      eyes.style.setProperty('--look-x',(19*x)+'%');
-      eyes.style.setProperty('--look-y',(26*y)+'%');
+    }
+    const count=elapsed>=msg.keys[msg.keys.length-1]?msg.keys.length:msg.keys.findIndex(at=>at>elapsed);
+    if(count!==lastCount){
+      lastCount=count;
+      let left=count;
+      rows.forEach((ink,i)=>{
+        const line=msg.lines[i];
+        const text=line.slice(0,Math.max(0,left));
+        if(ink.textContent!==text)ink.textContent=text;
+        ink.classList.toggle('writing',left>=0&&left<line.length);
+        left-=line.length;
+      });
+    }
+    const show=reduced?1:ease(elapsed/135)*ease(remaining/115);
+    set(task,'--show',show);
+    set(task,'--ack',reduced?1:ease((elapsed-msg.duration+85)/155));
+  }
+
+  function begin(item){
+    const {worker,sample}=item;
+    stage.dataset.job=worker.key;
+    result.dataset.palette=item.palette;
+    route.setAttribute('d',worker.spoke);
+    if(result.firstElementChild)samples.append(result.firstElementChild);
+    result.append(samples.querySelector('[data-sample="'+sample+'"]'));
+    current=item;
+  }
+
+  // One clock controls the characters, the assignment and the result. Pausing
+  // for a chat, video or checkout freezes the entire exchange on that frame.
+  window.moScene({
+    target:stage,threshold:.3,duration,loop:true,
+    render(time,reduced){
+      const t=reduced?plan.ms-940:time;
+      if(t<previous)queue=schedule();
+      previous=t;
+      const item=queue.find(j=>t<j.start+j.ms) || queue[queue.length-1];
+      const {worker,request,receipt,workMs,lead,ms}=item;
+      const elapsed=t-item.start, local=elapsed-lead;
+      const sent=970, returning=sent+workMs, delivered=returning+1000;
+      const phase=local<sent?'send':local<returning?'work':local<delivered?'return':'done';
+      if(item!==current || stage.dataset.phase!==phase){
+        if(item!==current)begin(item);
+        stage.dataset.phase=phase;
+        route.setAttribute('stroke',phase==='return'||phase==='done'?'#11b790':'#1168ff');
+      }
+
+      if(phase==='done')typeMessage(receipt,local-delivered,ms-elapsed,reduced);
+      else typeMessage(request,elapsed,delivered-local,reduced);
+
+      const send=ease((local-115)/855);
+      const back=ease((local-returning)/1000);
+      const dock=ease((local-returning-400)/600);
+      const clear=ease((elapsed-ms+365)/365);
+      const side=worker.x>0?1:-1;
+      const arc=f=>worker.path.getPointAtLength(worker.length*f);
+      const light=ease((local-110)/280)-ease((local-delivered+230)/430);
+      route.setAttribute('stroke-dashoffset',phase==='send'?1-send:phase==='return'?back-1:0);
+      route.setAttribute('opacity',light*(phase==='work' ? .52 : .76));
+
+      if(phase==='send'){
+        const p=arc(send), q=arc(Math.min(1,send+.04));
+        const rotation=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+        const show=ease((local-75)/165)-ease((local-805)/165);
+        position(brief,p.x,p.y,.52+.56*show,rotation,show);
+      }else brief.style.opacity=0;
+
+      const thinking=ease((local-sent+60)/175)-ease((local-returning+120)/165);
+      position(busy,...bubble[worker.key],.65+.35*thinking,0,thinking);
+      if(thinking)Array.from(busy.children).forEach((dot,i)=>{
+        const bounce=Math.sin((local-sent-i*105)/93);
+        dot.style.transform='translateY('+(-.84*bounce)+'cqi)';
+        dot.style.opacity=.68+.32*bounce;
+      });
+
+      if(phase==='return'||phase==='done'){
+        const p=arc(1-back);
+        const show=ease((local-returning)/220);
+        const x=mix(p.x,500+side*145,dock);
+        const y=mix(p.y,478,dock);
+        // Hold the full result beside Mo, then tuck it into his plan.
+        position(result,mix(x,500,clear),mix(y,420,clear),
+          (.22+.20*show+.15*back+.43*dock)*(1-.8*clear),side*(10*(1-back)-7*clear),show*(1-clear));
+      }else result.style.opacity=0;
+
+      // Faces turn to follow the work. Buttons and their labels stay fixed.
+      const wave=2*Math.PI*t/duration;
+      const watching=ease(local/290)*(1-clear);
+      const ready=ease((local-665)/140)-ease((local-805)/190);
+      const hop=ease((local-805)/235)-ease((local-1040)/385);
+      const reply=ease((local-returning+175)/175)-ease((local-returning)/330);
+      workers.forEach((s,i)=>{
+        const active=s===worker, b=s.button, dir=i%2?-1:1;
+        const tilt=wave*(i%3+12)+i*1.84;
+        const gaze=active?light:0;
+        const lift=active?hop+.58*reply:0;
+        const crouch=active?ready:0;
+        set(b,'--lift',.5*Math.sin(tilt)-.17+.5*crouch-1.85*lift,'cqi');
+        set(b,'--lean',1.7*Math.sin(tilt+.8)+dir*(-2*crouch+5.6*lift),'deg');
+        set(b,'--grow',1-.024*crouch+.062*lift);
+        set(b,'--answer',gaze);
+        set(b,'--blink',blink((t+i*1130)%(duration/6),760)*(active?blink(local,812):1));
+        set(b,'--look-x',-22*s.x*gaze,'%');
+        set(b,'--look-y',-24*s.y*gaze,'%');
+      });
+      const nod=ease((local-delivered+90)/200)-ease((local-delivered-110)/265);
+      set(core,'--receive',-side*4.45*dock*(1-clear),'cqi');
+      set(core,'--bob',-.52-.62*Math.sin(wave*14)+.84*nod,'cqi');
+      set(core,'--pulse',.34-.17*Math.cos(wave*14)+.36*nod);
+      set(core,'--blink',blink(local,70)*blink(local,delivered+140));
+      set(core,'--look-x',26*mix(worker.x,side,dock)*watching,'%');
+      const reading=ease(elapsed/220)*(1-ease((local+220)/220));
+      set(core,'--look-y',21*reading+31*mix(worker.y,.33,dock)*watching,'%');
     }
   });
 });

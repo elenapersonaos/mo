@@ -1,0 +1,156 @@
+/* The player occupies the whole viewport, even in an embedded phone preview. */
+#demo-video {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border:0;
+  border-radius:0;
+  padding:0;
+  background:#090a0c;
+  color:white;
+  overflow:hidden;
+}
+#demo-video::backdrop{background:#090a0c;backdrop-filter:none}
+#demo-video video {
+  display:block;
+  width:100%;
+  height:100%;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  object-fit:contain;
+}
+#demo-video button {
+  position:absolute;
+  top:calc(10px + env(safe-area-inset-top));
+  right:calc(12px + env(safe-area-inset-right));
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#13161bcf;
+  border:1px solid #ffffff52;
+}
+#demo-video button:hover{background:#262930}
+#demo-video button:focus-visible{outline:3px solid #72aaff;outline-offset:2px}
+#demo-video p {
+  position:absolute;
+  top:40%;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:340px;
+  width:80%;
+  text-align:center;
+  font-size:17px;
+}
+@media(prefers-reduced-motion:no-preference){
+  #demo-video[open]{animation:show-film .22s ease-out}
+  @keyframes show-film{from{opacity:0}}
+}
+
+/* A small, branded poster for the walkthrough, using the live team portraits. */
+#watch-agents{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:flex-start;
+  color:#fff;
+  background:
+    radial-gradient(ellipse 40% 180% at 100% 125%,#9b59e8 0%,transparent 78%),
+    radial-gradient(ellipse 37% 175% at 89% -22%,#3769dd,transparent 85%),
+    radial-gradient(ellipse 18% 160% at 6% 80%,#27428c,transparent 96%),
+    linear-gradient(110deg,#0c142f 8%,#131732 53%,#21215a 92%);
+  box-shadow:inset 0 0 0 1px #1b275529,0 5px 13px -6px #15266855;
+  border-radius:60px;
+  font-size:17px;font-weight:700;letter-spacing:-.023em;
+  text-align:left;white-space:nowrap;
+  width:336px;padding:7px 0 7px 12px;gap:10px;
+  transition:scale .18s ease-out,box-shadow .22s;
+}
+.watch-play{
+  flex:none;display:grid;place-items:center;position:relative;
+  height:2em;width:2em;border-radius:50%;
+  background:white;color:#102159;
+  box-shadow:0 0 0 4px #c2e3ff33,0 0 16px #4da6ffa1;
+  transition:transform .23s var(--curve);
+}
+.watch-play::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;
+  border:1px solid #b9e9ff;opacity:0;
+}
+.watch-play svg{width:53%;height:53%;margin-left:4%}
+#watch-agents time{
+  font-size:.72em;line-height:1.25;letter-spacing:.01em;
+  font-weight:650;font-variant-numeric:tabular-nums;
+  border-radius:6px;background:#f1f3ff24;padding:3px 6px;
+  box-shadow:inset 0 0 0 1px #fff2;
+}
+.watch-cast{
+  flex:1;align-self:stretch;position:relative;
+  pointer-events:none;display:block;
+  transition:transform .32s var(--curve);
+}
+.watch-cast .guide-icon{position:absolute;bottom:-.8em;width:2.6em;overflow:visible}
+.watch-cast .guide-icon[data-portrait=data]{left:-.4em;bottom:-.34em;transform:rotate(-10deg)}
+.watch-cast .guide-icon[data-portrait=social]{right:-.19em;bottom:-.31em;width:3.05em;transform:rotate(10deg)}
+.watch-cast .guide-icon[data-portrait=mo]{left:46%;width:3.16em;bottom:-.96em;transform:translateX(-50%) rotate(-7deg)}
+.watch-cast .role-badge{display:none}
+.watch-cast .role-eyes{--look-x:-12%;--look-y:-16%}
+#watch-agents:active{scale:.981}
+@media(hover:hover){
+  #watch-agents:hover{box-shadow:0 5px 20px -5px #353fb978}
+  #watch-agents:hover .watch-play{transform:scale(1.08)}
+  #watch-agents:hover .watch-cast{transform:translateY(-1.5px)}
+}
+@media(min-width:611px) and (max-width:690px){
+  #watch-agents{width:316px;font-size:15.5px;gap:9px}
+}
+@media(max-width:610px){
+  #watch-agents{font-size:clamp(15px,4.5vw,18px);width:100%;padding-left:15px;gap:clamp(9px,2.8vw,13px)}
+}
+@media(max-width:359px),(max-height:739px) and (max-width:610px){
+  #watch-agents{padding-block:5px;padding-left:12px;gap:9px;font-size:clamp(14px,4.5vw,16px)}
+}
+@media(max-width:310px){
+  #watch-agents{justify-content:center;padding-inline:5px}
+  .watch-cast{display:none}
+}
+/* Independent motion within the poster keeps its label and tap area steady. */
+@media(prefers-reduced-motion:no-preference){
+  #watch-agents{animation:watch-glow 3.8s ease-in-out infinite}
+  .watch-play::before{animation:watch-ripple 3.8s ease-out infinite}
+  .watch-cast [data-portrait=data]{--sway:-.12em;--rise:-.28em;--tip:-7deg;--beat:3.4s;--lag:-.7s}
+  .watch-cast [data-portrait=social]{--sway:.11em;--rise:-.17em;--tip:6deg;--beat:3s;--lag:-2.1s}
+  .watch-cast [data-portrait=mo]{--sway:.1em;--rise:-.26em;--tip:3deg;--beat:3.8s;--lag:-.1s}
+  .watch-cast .guide-icon{animation:watch-peek var(--beat) ease-in-out var(--lag) infinite}
+  .watch-cast .role-eyes{animation:watch-blink 5.8s ease-in-out var(--lag) infinite}
+  body:has(dialog[open]) #watch-agents,
+  body:has(dialog[open]) #watch-agents :is(.guide-icon,.role-eyes),
+  body:has(dialog[open]) .watch-play::before{animation-play-state:paused}
+}
+@keyframes watch-glow{
+  0%,100%{box-shadow:inset 0 0 0 1px #8eb4ff32,0 3px 10px -3px #294ed344,0 0 7px #775bff21}
+  50%{box-shadow:inset 0 0 0 1px #a7cbff9c,0 3px 17px -1px #346aff69,0 0 13px #8e64ff52}
+}
+@keyframes watch-ripple{
+  0%,48%,100%{opacity:0}
+  0%{transform:scale(1)}
+  9%{opacity:.85}
+  48%,100%{transform:scale(1.52)}
+}
+@keyframes watch-peek{
+  0%,100%{translate:0 .07em;rotate:0deg}
+  46%{translate:var(--sway) var(--rise);rotate:var(--tip)}
+  73%{translate:0 -.04em;rotate:calc(var(--tip) * -.28)}
+}
+@keyframes watch-blink{
+  0%,39%,43%,100%{scale:1 1}
+  41%{scale:1 .08}
+}
+@media(prefers-reduced-motion:reduce){
+  #watch-agents,.watch-play,.watch-cast{transition:none}
+  #watch-agents:hover .watch-play,#watch-agents:hover .watch-cast{transform:none}
+}
