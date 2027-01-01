@@ -10,7 +10,8 @@ const sections = [...markup.matchAll(/<section class="([^"]+)"[^>]*>[\s\S]*?<\/s
 assert.doesNotMatch(markup, /<(nav|footer)\b/);
 assert.doesNotMatch(page, /watch-agents|demo-video|<video\b|agent-demo\.mp4/i);
 const hero = markup.split('<section class="proposal-hero"')[1].split('</section>')[0];
-assert.match(hero, /Your marketing,<br>fully managed\./);
+assert.match(hero.replace(/<\/?span\b[^>]*>/g, ''), /Your marketing,<br>fully managed\./);
+assert.match(hero, /Built by people from[\s\S]*YouTube[\s\S]*The White House[\s\S]*Google/);
 assert.doesNotMatch(hero, /class="compat"|ChatGPT|Claude/);
 const details = hero.split('class="call-details"')[1];
 assert.ok(details && hero.indexOf('class="call-details"') > hero.indexOf('id="setup-mo"'));

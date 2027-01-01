@@ -1,0 +1,6 @@
+<svg class="house-mark" aria-hidden="true" viewBox="0 0 48 32" fill="#19355a">
+  <path d="M23.3 1H25v.8c2.1-1.6 4.3 1.2 7-.3v4c-2.7 1.5-4.9-1.2-7 .2V9h-1.7Z"/>
+  <path d="m24 7 14 7H10Zm-20 5h3v-2h3v2h1l-5 3H3Zm33 0h1v-2h3v2h3l1 3h-3ZM4 16h5v12H4Zm35 0h5v12h-5ZM10 15h28v2H10Zm1 3h2.5v10H11Zm5.8 0h2.5v10h-2.5Zm11.9 0h2.5v10h-2.5Zm5.8 0H37v10h-2.5ZM22 28v-6a2 2 0 0 1 4 0v6ZM2 29h44v2H2Z"/>
+  <path stroke="white" stroke-width="1.5" d="M6.5 18v3m0 2v3m35-8v3m0 2v3"/>
+  <circle cx="24" cy="11" r="1.25" fill="white"/>
+</svg>
