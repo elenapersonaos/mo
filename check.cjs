@@ -13,7 +13,15 @@ for (const [, id] of markup.matchAll(/(?:href="#|aria-controls=")([^"]+)"/g)) {
   assert.ok(markup.includes('id="' + id + '"'), 'Missing link target ' + id);
 }
 assert.doesNotMatch(markup, /class="team-player"/);
-assert.match(markup, /id="buy-mo"[^>]*data-buy[^>]*aria-controls="moCart"[^>]*>[\s\S]*?class="buy-label">Get Mo for \$27<\/span>/);
+// Read the destinations only. Opening the actual link could ring a rep.
+const setupURL = 'https://talk.personaos.com/start/team?team=personaos&talk=now';
+const callLinks = [...markup.matchAll(/<a\b[^>]*href="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+  .filter(([, href]) => href.replaceAll('&amp;', '&') === setupURL);
+assert.ok(callLinks.some(([a]) => a.includes('class="head-cta"') && a.includes('Start a setup call')));
+assert.ok(callLinks.some(([a]) => a.includes('id="setup-mo"') && a.includes('Set up my AI now') && a.includes('live call')));
+assert.ok(callLinks.some(([a]) => markup.split('id="agent-preview"')[1].split('</dialog>')[0].includes(a)));
+for (const [link] of callLinks) assert.doesNotMatch(link, /data-buy|moCart|disabled/);
+assert.doesNotMatch(markup, /coming soon|id="buy-mo"/i);
 assert.match(markup, /<time datetime="PT\d+M\d+S"[^>]*>\d+:[0-5]\d<\/time>/);
 const agents = [...markup.matchAll(/data-agent="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(agents.sort(), ['ads','competitors','data','followup','google','mo','pages','social']);
@@ -56,102 +64,11 @@ for (const b of moSamples) {
   }
 }
 
-// Exercise the checkout controller without a browser or a payment service.
-const checkout = fs.readFileSync('src/scripts/checkout.js', 'utf8');
-assert.ok(scripts.some(script => script.includes(checkout)), 'Rebuild the checkout script');
-const firstScreen = markup.split('id="mcCheckout"')[1].split('id="mcUpsell"')[0];
-assert.match(firstScreen, /One-time total[\s\S]*\$27/);
-assert.doesNotMatch(firstScreen, /checkbox|mc-option|\$17|\$37/);
-assert.match(markup, /id="mcUpsell" hidden/);
-assert.match(markup, /id="mcReceipt" hidden/);
-
-class Element {
-  dataset = {};
-  addEventListener(type, callback) { this[type] = callback; }
-  setAttribute(name, value) { this[name] = value; }
-  querySelector(selector) { return find(selector); }
-  querySelectorAll(selector) { return selector === '.mc-option input' ? choices : []; }
-  replaceChildren(...children) { this.children = children; }
-  focus() {}
-  contains() { return false; }
-  showModal() { this.open = true; }
-  close() { this.open = false; }
-}
-const elements = new Map();
-function find(selector) {
-  if (!elements.has(selector)) elements.set(selector, new Element());
-  return elements.get(selector);
-}
-
-const choices = [...markup.matchAll(/type="checkbox" value="(\d+)" name="(\w+)"/g)]
-  .map(([, value, name]) => ({value, nextElementSibling: {cloneNode: () => name}}));
-assert.deepEqual(choices.map(c => Number(c.value)), [27, 37]);
-const offer = markup.split('<main id="research-page"')[1].split('</main>')[0];
-assert.match(offer, /id="research-yes".*\$17/);
-assert.match(offer, /id="research-no">No thanks/);
-assert.doesNotMatch(offer, /type="checkbox"/);
-assert.equal((offer.match(/class="cr-site"/g) || []).length, 3);
-const moResearch = {
-  visible: false,
-  open() { this.visible = true; },
-  close() { this.visible = false; }
-};
-const document = Object.assign(new Element(), {getElementById: find});
-vm.runInNewContext(checkout, {document, window: {moResearch}});
-const cart = find('moCart');
-const primary = find('.mc-primary');
-const skip = find('.mc-skip');
-const buttonText = () => find('.mc-primary span').textContent;
-function expectStep(step) {
-  assert.ok(cart.open);
-  assert.equal(cart.dataset.step, step);
-  assert.equal(skip.hidden, step !== 'upsell');
-  for (const id of ['Checkout','Upsell','Receipt']) {
-    assert.equal(find('#mc' + id).hidden, step !== id.toLowerCase());
-  }
-}
-
-function confirmPass(research) {
-  document.click({target: {closest: () => true}, preventDefault() {}});
-  expectStep('checkout');
-  assert.match(buttonText(), /\$27$/);
-  assert.ok(!primary.disabled);
-  primary.click();
-  assert.ok(!cart.open && moResearch.visible);
-  find(research ? 'research-yes' : 'research-no').click();
-  assert.ok(!moResearch.visible);
-  expectStep('upsell');
-  assert.ok(find('#mcPassConfirmed').textContent.includes(research ? '$44' : '$27'));
-  assert.ok(primary.disabled);
-  assert.ok(choices.every(choice => !choice.checked));
-}
-
-for (let mask = 0; mask < 8; mask++) {
-  const research = Boolean(mask & 1);
-  confirmPass(research);
-  choices.forEach((choice, i) => { choice.checked = Boolean(mask & (2 << i)); });
-  find('.mc-options').change();
-  const extra = [0,27,37,64][mask >> 1];
-  if (extra) {
-    assert.ok(!primary.disabled);
-    assert.ok(buttonText().endsWith('$' + extra), 'Only the additional amount is due');
-    primary.click();
-  } else skip.click();
-  expectStep('receipt');
-  assert.equal(find('.mc-price').textContent, '$' + [27,44,54,71,64,81,91,108][mask]);
-  assert.equal(find('#mcResearchLine').hidden, !research);
-  assert.equal(find('.mc-lines').children.length, choices.filter(c => c.checked).length);
-  primary.click();
-  assert.ok(!cart.open);
-}
-confirmPass(true);
-choices[0].checked = true;
-find('.mc-options').change();
-skip.click();
-expectStep('receipt');
-assert.equal(find('.mc-price').textContent, '$44');
-assert.equal(find('.mc-lines').children.length, 0);
-console.log('Passed hero, video, eight agents, Canyon Air HVAC, $27 pass, post-purchase offers and skip.');
+// Keep the managed-service branch separate from the self-service checkout.
+assert.equal(callLinks.length, 4);
+assert.doesNotMatch(page, /data-buy|moCart|research-page|self-service|image credits|\$(?:17|27|37|499)\b/i);
+assert.match(markup, /monthly price/);
+console.log('Passed managed-service links, hero, video, eight agents and Canyon Air HVAC.');
 
 const storyContext={window:{moMeme,moArt}};
 vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks};window.moConversation ='),storyContext);

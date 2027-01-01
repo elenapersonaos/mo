@@ -28,13 +28,19 @@
   .hero-content .actions{gap:9px;margin-top:9px}
   #watch-agents{min-height:44px}
 }
+@media(max-width:610px) and (max-height:635px) and (orientation:portrait){
+  .proposal-hero{padding-top:7px}
+  .proposal-hero #hero-title{margin-top:6px}
+  .proposal-hero .meet-mo{font-size:15px;line-height:1.24;margin-top:6px}
+  .proposal-hero .team-stage{width:min(100cqi,calc(72svh - 152px));margin-top:7px}
+}
 @media(max-height:515px) and (orientation:landscape){
   .proposal-hero .team-stage{width:min(84cqi,340px)}
   .proposal-hero #hero-title{font-size:min(10cqi,40px)}
 }
 
-/* Keep the main price optically centered between Mo and the arrow. */
-#buy-mo{
+/* Keep the setup invitation centered between Mo and the call icon. */
+#setup-mo{
   --size:clamp(56px,7.65svh,66px);
   display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
   position:relative;isolation:isolate;overflow:hidden;
@@ -48,61 +54,68 @@
   white-space:nowrap;letter-spacing:-.04em;text-shadow:0 1px 2px #052c9342;
   transition:scale .2s ease-out,box-shadow .22s ease-out;
 }
-#buy-mo::after{
+#setup-mo::after{
   position:absolute;content:"";inset:1.5px;pointer-events:none;
   border:1px solid #d9f4ff38;border-top-color:#effdff80;border-bottom-color:#8cddff26;
   border-radius:inherit;
 }
-.buy-gem{
+.setup-gem{
   position:relative;display:grid;place-items:center;
   width:100%;aspect-ratio:1;translate:4px 0;
 }
-.buy-gem .guide-icon{width:116%;position:absolute;transform:rotate(-9deg)}
-.buy-gem .role-eyes{--look-x:14%}
-.buy-gem svg{position:absolute;width:122%;height:122%;pointer-events:none}
-.buy-forward{
+.setup-gem .guide-icon{width:110%;position:absolute;transform:rotate(-9deg)}
+.setup-gem .role-eyes{--look-x:14%}
+.setup-gem svg{position:absolute;width:122%;height:122%;pointer-events:none}
+.setup-icon{
   display:grid;place-items:center;justify-self:end;margin-right:1px;
   width:calc(var(--size) - 16px);aspect-ratio:1;border-radius:50%;color:#164bf2;
   background:linear-gradient(140deg,#fff 38%,#e7eeff);
   box-shadow:0 2px 6px #00189a5c,inset 0 0 0 1px white;
 }
-#buy-mo .ico{width:56%;height:56%;stroke-width:2.35}
-#buy-mo:focus-visible{outline:3px solid #1439aa;outline-offset:3px}
+.setup-label{display:grid;justify-items:center;gap:2px;line-height:1.07}
+.setup-label small{font-size:clamp(12px,.6em,14px);font-weight:400;letter-spacing:-.008em;line-height:1.12}
+.setup-icon .call-icon{width:54%;height:54%}
+#setup-mo:focus-visible{outline:3px solid #1439aa;outline-offset:3px}
+@media(min-width:611px) and (max-width:730px){
+  #setup-mo{--size:54px;display:flex;gap:10px;justify-content:center;font-size:18px}
+  .setup-icon{order:-1}
+  .setup-gem{display:none}
+}
 @media(min-width:611px) and (max-width:690px){
-  #buy-mo{--size:54px;width:calc(100% - 330px);font-size:18px}
+  #setup-mo{width:calc(100% - 330px)}
 }
 @media(max-width:610px){
-  #buy-mo{width:100%;font-size:clamp(19px,5.9vw,24px)}
+  #setup-mo{width:100%;font-size:clamp(19px,5.9vw,24px)}
 }
 @media(max-width:610px) and (max-height:739px){
-  #buy-mo{--size:52px;font-size:clamp(18px,5.8vw,21px)}
+  #setup-mo{--size:52px;font-size:clamp(18px,5.8vw,21px)}
 }
 @media(max-width:320px){
-  #buy-mo{--size:51px}
+  #setup-mo{--size:51px}
 }
 @media(prefers-reduced-motion:no-preference){
-  #buy-mo::before{
+  #setup-mo::before{
     content:"";position:absolute;inset:-35% auto -35% 0;width:34%;z-index:-1;
     background:linear-gradient(90deg,transparent,#ddfbff1c 50%,#fff3 58%,transparent 85%);
-    animation:buy-light 6.8s cubic-bezier(.34,.05,.22,1) infinite;
+    animation:setup-light 6.8s cubic-bezier(.34,.05,.22,1) infinite;
   }
-  .buy-gem .role-eyes{animation:buy-blink 6.8s ease-in-out infinite}
-  body:has(dialog[open]) #buy-mo::before,body:has(dialog[open]) .buy-gem .role-eyes{animation-play-state:paused}
-  @keyframes buy-light{
+  .setup-gem .role-eyes{animation:setup-blink 6.8s ease-in-out infinite}
+  body:has(dialog[open]) #setup-mo::before,body:has(dialog[open]) .setup-gem .role-eyes{animation-play-state:paused}
+  @keyframes setup-light{
     0%,9%{transform:translateX(-145%) skewX(-26deg)}
     33%,100%{transform:translateX(350%) skewX(-26deg)}
   }
-  @keyframes buy-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
+  @keyframes setup-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
   @media(hover:hover){
-    #buy-mo:hover{box-shadow:0 8px 24px -4px #165bf997,inset 0 2px 4px #b4edffad}
-    #buy-mo:hover .buy-gem svg{transform:none}
-    #buy-mo:hover .ico{transform:translateX(2px)}
+    #setup-mo:hover{box-shadow:0 8px 24px -4px #165bf997,inset 0 2px 4px #b4edffad}
+    #setup-mo:hover .setup-gem svg{transform:none}
+    #setup-mo:hover .call-icon{transform:rotate(-9deg)}
   }
-  #buy-mo:active{scale:.974;transition-duration:.1s}
+  #setup-mo:active{scale:.974;transition-duration:.1s}
 }
 @media(prefers-reduced-motion:reduce){
-  #buy-mo:active{scale:1}
-  #buy-mo:hover svg{transform:none}
+  #setup-mo:active{scale:1}
+  #setup-mo:hover svg{transform:none}
 }
 
 /* One continuous chat screen. Platform, agent picker and playback stay put. */
@@ -145,7 +158,6 @@
 [data-back-plan] svg{width:18px;height:18px}
 .demo-meta h2{position:relative;font-size:inherit;line-height:inherit;letter-spacing:-.017em;font-weight:400}
 #demo-scope{font-weight:700;flex:none}
-#agent-preview:is([data-agent-key=competitors],[data-agent-key=google]) #demo-scope{color:#945006}
 .demo-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdc4d052 transparent;outline-offset:-3px}
 .demo-messages{display:flex;flex-direction:column;gap:19px;overflow-anchor:none;padding:9px var(--pad) 18px;font-size:16px;line-height:1.4}
 .owner-says{align-self:flex-end;max-width:86%;padding:11px 16px;background:var(--tint);border-radius:21px;overflow-wrap:anywhere}
@@ -270,7 +282,7 @@
   .demo-tabs .guide-icon{display:none}
   .demo-tabs button{min-height:35px;padding-block:3px;font-size:13px}
   .demo-meta{padding-block:4px}
-  .demo-footer{display:grid;grid-template-columns:1fr minmax(136px,30%);gap:6px 14px}
+  .demo-footer{display:grid;grid-template-columns:1fr minmax(max-content,30%);gap:6px 14px}
   .demo-timeline{grid-column:1/-1}
   .demo-controls{font-size:13px}
 }
@@ -302,12 +314,10 @@
 .chat-compare caption{text-align:left;font-weight:700;font-size:16px;letter-spacing:-.025em;padding-bottom:5px}
 .chat-compare tbody th{font-weight:700;color:#161b24}
 
-.head-actions,.rep-cta{display:flex;align-items:center;gap:10px}
-.rep-cta{gap:7px;white-space:nowrap;min-height:38px;border-radius:99px;border:1px solid #ced8e9;background:white;color:#354964;font-size:14px;font-weight:650;letter-spacing:-.02em;padding:8px 15px}
-.rep-cta:disabled{opacity:1;cursor:default}
-@media(max-width:550px){
+.topbar .head-cta{gap:7px;min-height:44px}
+.topbar .head-cta::after{content:none}
+.head-cta .call-icon{width:1.2em;height:1.2em}
+@media(max-width:380px){
   .topbar .head .branding>span{display:none}
-  .topbar .head,.head-actions{gap:6px}
-  .rep-cta{font-size:13px;padding:7px 10px;gap:5px;min-height:36px}
 }
-@media(max-width:360px){.rep-cta svg{display:none}.rep-cta,.head-actions .head-cta{font-size:12px;padding-inline:8px}}
+.faq-call{margin:28px auto 0;min-height:50px;font-size:17px;padding-inline:26px}

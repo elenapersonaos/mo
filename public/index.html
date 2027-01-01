@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Tell Mo what you sell. Plan your campaign, make up to 14 static ads, build a complete landing page, and draft posts and replies in ChatGPT or Claude. $27 for 30 days.">
-<title>Mo by PersonaOS | Your AI marketing department for $27</title>
+<meta name="description" content="Meet Mo, your AI marketing department. Start a live setup call with PersonaOS or pick a time if the team is busy.">
+<title>Mo by PersonaOS | Set up your AI marketing department</title>
 <link rel="icon" href="assets/mo.svg"><style>@font-face{font-family:DM;src:url(assets/sans-400.ttf);font-weight:400;font-display:swap}@font-face{font-family:DM;src:url(assets/sans-700.ttf);font-weight:600 900;font-display:swap}@font-face{font-family:Serif;src:url(assets/serif-italic.ttf);font-style:italic;font-display:swap}
 
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:67px}body{margin:0;background:white;color:#17181a;font:400 16px/1.46 DM,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;--ink:#17181a;--body:#53575e;--blue:#075feb;--bg:#f5f6f8;--line:#dce0e7;--curve:cubic-bezier(.22,1,.36,1);--room:clamp(80px,8vw,130px)}
@@ -762,13 +762,19 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .hero-content .actions{gap:9px;margin-top:9px}
   #watch-agents{min-height:44px}
 }
+@media(max-width:610px) and (max-height:635px) and (orientation:portrait){
+  .proposal-hero{padding-top:7px}
+  .proposal-hero #hero-title{margin-top:6px}
+  .proposal-hero .meet-mo{font-size:15px;line-height:1.24;margin-top:6px}
+  .proposal-hero .team-stage{width:min(100cqi,calc(72svh - 152px));margin-top:7px}
+}
 @media(max-height:515px) and (orientation:landscape){
   .proposal-hero .team-stage{width:min(84cqi,340px)}
   .proposal-hero #hero-title{font-size:min(10cqi,40px)}
 }
 
-/* Keep the main price optically centered between Mo and the arrow. */
-#buy-mo{
+/* Keep the setup invitation centered between Mo and the call icon. */
+#setup-mo{
   --size:clamp(56px,7.65svh,66px);
   display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
   position:relative;isolation:isolate;overflow:hidden;
@@ -782,61 +788,68 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   white-space:nowrap;letter-spacing:-.04em;text-shadow:0 1px 2px #052c9342;
   transition:scale .2s ease-out,box-shadow .22s ease-out;
 }
-#buy-mo::after{
+#setup-mo::after{
   position:absolute;content:"";inset:1.5px;pointer-events:none;
   border:1px solid #d9f4ff38;border-top-color:#effdff80;border-bottom-color:#8cddff26;
   border-radius:inherit;
 }
-.buy-gem{
+.setup-gem{
   position:relative;display:grid;place-items:center;
   width:100%;aspect-ratio:1;translate:4px 0;
 }
-.buy-gem .guide-icon{width:116%;position:absolute;transform:rotate(-9deg)}
-.buy-gem .role-eyes{--look-x:14%}
-.buy-gem svg{position:absolute;width:122%;height:122%;pointer-events:none}
-.buy-forward{
+.setup-gem .guide-icon{width:110%;position:absolute;transform:rotate(-9deg)}
+.setup-gem .role-eyes{--look-x:14%}
+.setup-gem svg{position:absolute;width:122%;height:122%;pointer-events:none}
+.setup-icon{
   display:grid;place-items:center;justify-self:end;margin-right:1px;
   width:calc(var(--size) - 16px);aspect-ratio:1;border-radius:50%;color:#164bf2;
   background:linear-gradient(140deg,#fff 38%,#e7eeff);
   box-shadow:0 2px 6px #00189a5c,inset 0 0 0 1px white;
 }
-#buy-mo .ico{width:56%;height:56%;stroke-width:2.35}
-#buy-mo:focus-visible{outline:3px solid #1439aa;outline-offset:3px}
+.setup-label{display:grid;justify-items:center;gap:2px;line-height:1.07}
+.setup-label small{font-size:clamp(12px,.6em,14px);font-weight:400;letter-spacing:-.008em;line-height:1.12}
+.setup-icon .call-icon{width:54%;height:54%}
+#setup-mo:focus-visible{outline:3px solid #1439aa;outline-offset:3px}
+@media(min-width:611px) and (max-width:730px){
+  #setup-mo{--size:54px;display:flex;gap:10px;justify-content:center;font-size:18px}
+  .setup-icon{order:-1}
+  .setup-gem{display:none}
+}
 @media(min-width:611px) and (max-width:690px){
-  #buy-mo{--size:54px;width:calc(100% - 330px);font-size:18px}
+  #setup-mo{width:calc(100% - 330px)}
 }
 @media(max-width:610px){
-  #buy-mo{width:100%;font-size:clamp(19px,5.9vw,24px)}
+  #setup-mo{width:100%;font-size:clamp(19px,5.9vw,24px)}
 }
 @media(max-width:610px) and (max-height:739px){
-  #buy-mo{--size:52px;font-size:clamp(18px,5.8vw,21px)}
+  #setup-mo{--size:52px;font-size:clamp(18px,5.8vw,21px)}
 }
 @media(max-width:320px){
-  #buy-mo{--size:51px}
+  #setup-mo{--size:51px}
 }
 @media(prefers-reduced-motion:no-preference){
-  #buy-mo::before{
+  #setup-mo::before{
     content:"";position:absolute;inset:-35% auto -35% 0;width:34%;z-index:-1;
     background:linear-gradient(90deg,transparent,#ddfbff1c 50%,#fff3 58%,transparent 85%);
-    animation:buy-light 6.8s cubic-bezier(.34,.05,.22,1) infinite;
+    animation:setup-light 6.8s cubic-bezier(.34,.05,.22,1) infinite;
   }
-  .buy-gem .role-eyes{animation:buy-blink 6.8s ease-in-out infinite}
-  body:has(dialog[open]) #buy-mo::before,body:has(dialog[open]) .buy-gem .role-eyes{animation-play-state:paused}
-  @keyframes buy-light{
+  .setup-gem .role-eyes{animation:setup-blink 6.8s ease-in-out infinite}
+  body:has(dialog[open]) #setup-mo::before,body:has(dialog[open]) .setup-gem .role-eyes{animation-play-state:paused}
+  @keyframes setup-light{
     0%,9%{transform:translateX(-145%) skewX(-26deg)}
     33%,100%{transform:translateX(350%) skewX(-26deg)}
   }
-  @keyframes buy-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
+  @keyframes setup-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
   @media(hover:hover){
-    #buy-mo:hover{box-shadow:0 8px 24px -4px #165bf997,inset 0 2px 4px #b4edffad}
-    #buy-mo:hover .buy-gem svg{transform:none}
-    #buy-mo:hover .ico{transform:translateX(2px)}
+    #setup-mo:hover{box-shadow:0 8px 24px -4px #165bf997,inset 0 2px 4px #b4edffad}
+    #setup-mo:hover .setup-gem svg{transform:none}
+    #setup-mo:hover .call-icon{transform:rotate(-9deg)}
   }
-  #buy-mo:active{scale:.974;transition-duration:.1s}
+  #setup-mo:active{scale:.974;transition-duration:.1s}
 }
 @media(prefers-reduced-motion:reduce){
-  #buy-mo:active{scale:1}
-  #buy-mo:hover svg{transform:none}
+  #setup-mo:active{scale:1}
+  #setup-mo:hover svg{transform:none}
 }
 
 /* One continuous chat screen. Platform, agent picker and playback stay put. */
@@ -879,7 +892,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 [data-back-plan] svg{width:18px;height:18px}
 .demo-meta h2{position:relative;font-size:inherit;line-height:inherit;letter-spacing:-.017em;font-weight:400}
 #demo-scope{font-weight:700;flex:none}
-#agent-preview:is([data-agent-key=competitors],[data-agent-key=google]) #demo-scope{color:#945006}
 .demo-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdc4d052 transparent;outline-offset:-3px}
 .demo-messages{display:flex;flex-direction:column;gap:19px;overflow-anchor:none;padding:9px var(--pad) 18px;font-size:16px;line-height:1.4}
 .owner-says{align-self:flex-end;max-width:86%;padding:11px 16px;background:var(--tint);border-radius:21px;overflow-wrap:anywhere}
@@ -1004,7 +1016,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .demo-tabs .guide-icon{display:none}
   .demo-tabs button{min-height:35px;padding-block:3px;font-size:13px}
   .demo-meta{padding-block:4px}
-  .demo-footer{display:grid;grid-template-columns:1fr minmax(136px,30%);gap:6px 14px}
+  .demo-footer{display:grid;grid-template-columns:1fr minmax(max-content,30%);gap:6px 14px}
   .demo-timeline{grid-column:1/-1}
   .demo-controls{font-size:13px}
 }
@@ -1036,15 +1048,13 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .chat-compare caption{text-align:left;font-weight:700;font-size:16px;letter-spacing:-.025em;padding-bottom:5px}
 .chat-compare tbody th{font-weight:700;color:#161b24}
 
-.head-actions,.rep-cta{display:flex;align-items:center;gap:10px}
-.rep-cta{gap:7px;white-space:nowrap;min-height:38px;border-radius:99px;border:1px solid #ced8e9;background:white;color:#354964;font-size:14px;font-weight:650;letter-spacing:-.02em;padding:8px 15px}
-.rep-cta:disabled{opacity:1;cursor:default}
-@media(max-width:550px){
+.topbar .head-cta{gap:7px;min-height:44px}
+.topbar .head-cta::after{content:none}
+.head-cta .call-icon{width:1.2em;height:1.2em}
+@media(max-width:380px){
   .topbar .head .branding>span{display:none}
-  .topbar .head,.head-actions{gap:6px}
-  .rep-cta{font-size:13px;padding:7px 10px;gap:5px;min-height:36px}
 }
-@media(max-width:360px){.rep-cta svg{display:none}.rep-cta,.head-actions .head-cta{font-size:12px;padding-inline:8px}}
+.faq-call{margin:28px auto 0;min-height:50px;font-size:17px;padding-inline:26px}
 
 /* The player occupies the whole viewport, even in an embedded phone preview. */
 #demo-video {
@@ -1202,332 +1212,20 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   #watch-agents,.watch-play,.watch-cast{transition:none}
   #watch-agents:hover .watch-play,#watch-agents:hover .watch-cast{transform:none}
 }
-
-/* The same sheet holds the pass, optional follow-up purchase and receipt. */
-#moCart {
-  --pad:clamp(18px,5.5vw,30px);
-  --muted:#545c6b;
-  --blue:#075af7;
-  position:fixed;
-  inset:0;
-  margin:auto;
-  width:min(480px,calc(100% - 24px));
-  max-width:none;
-  max-height:94vh;
-  max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  padding:0;
-  overflow:hidden;
-  overscroll-behavior:contain;
-  color:#121419;
-  background:white;
-  border:0;
-  border-radius:26px;
-  box-shadow:0 25px 85px #0813303b;
-  text-align:left;
-  letter-spacing:-.02em;
-  color-scheme:light;
-}
-#moCart[open]{display:flex;flex-direction:column}
-#moCart::backdrop{background:#0a142e66;backdrop-filter:blur(7px)}
-#moCart [hidden]{display:none!important}
-#moCart h2{margin:0;font-size:clamp(25px,7.8vw,34px);font-weight:700;line-height:1.09;letter-spacing:-.055em;outline:none}
-#moCart p{margin:0;max-width:none}
-#moCart :is(.mc-bar,.mc-row,.mc-total,.mc-primary,.mc-benefits li,.mc-confirmed,.mc-team){display:flex;align-items:center}
-.mc-bar {
-  flex:none;
-  gap:13px;
-  padding:6px calc(var(--pad) - 10px) 6px var(--pad);
-  border-bottom:1px solid #ebedf2;
-}
-.mc-logo{font-size:30px;line-height:1;letter-spacing:-.1em}
-.mc-logo span{color:var(--blue)}
-#mcPreview{border-left:1px solid #d9dde6;padding-left:12px;font-size:13px;line-height:1.3;color:var(--muted)}
-.mc-close{margin-left:auto;display:grid;place-items:center;border-radius:50%;width:44px;height:44px;flex:none}
-.mc-close:hover{background:#f3f5fa}
-.mc-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:24px var(--pad) 0}
-#mcCheckout{text-align:center}
-.mc-team{
-  position:relative;
-  justify-content:center;
-  margin:-10px 0 10px;
-  background:radial-gradient(ellipse 32% 48% at 37% 52%,#caf2ff99,transparent),radial-gradient(ellipse 34% 49% at 62% 50%,#efd9ffbc,transparent);
-}
-.mc-team .guide-icon{width:min(18%,68px)}
-.mc-team .guide-icon[data-portrait=mo]{width:min(26%,96px)}
-.mc-team .guide-icon:nth-child(2n){transform:translateY(-7%)}
-.mc-team .guide-icon:first-child,.mc-team .guide-icon:last-child{transform:translateY(8%)}
-#moCart .mc-subtitle{margin-top:7px;color:var(--muted);font-size:16px;line-height:1.35}
-.mc-benefits{list-style:none;margin:24px 0 16px;padding:0;display:grid;gap:11px;text-align:left;font-size:16px;line-height:1.35;font-weight:550}
-.mc-benefits li,.mc-confirmed{gap:9px}
-.mc-benefits li::before,.mc-confirmed::before{
-  content:"";
-  flex:none;
-  width:19px;height:19px;
-  border-radius:50%;
-  background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.3 3.3L15 6.7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
-}
-#moCart .mc-terms{color:var(--muted);font-size:14px;line-height:1.43;text-align:left}
-.mc-total,.mc-row{justify-content:space-between;gap:7px}
-.mc-total{border-top:1px solid #e5e8ef;margin-top:20px;padding-top:16px;font-size:17px;font-weight:650}
-.mc-total strong{font-size:26px;letter-spacing:-.05em;line-height:1.15}
-.mc-total small{font-size:13px;letter-spacing:0;color:var(--muted)}
-#moCart .mc-confirmed{margin:0 0 12px;color:#08764e;font-size:15px;font-weight:700;gap:7px}
-.mc-confirmed::before{background-color:#089966}
-.mc-options{margin-top:20px;display:grid;gap:10px}
-.mc-option{
-  display:grid;
-  grid-template-columns:21px 1fr;
-  gap:5px 11px;
-  align-items:start;
-  padding:16px;
-  border-radius:16px;
-  border:1px solid #d9dfe9;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
-  text-align:left;
-  line-height:1.28;
-}
-.mc-option:hover{border-color:#9cbae8}
-.mc-option:has(:checked){background:#f2f6ff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
-.mc-option input{cursor:pointer;appearance:none;width:20px;height:20px;margin:0;border:1.5px solid #abb6c8;border-radius:6px;background:white}
-.mc-option input:checked{background-color:var(--blue);border-color:var(--blue)}
-.mc-option input:checked::after{content:"";display:block;width:30%;height:59%;margin:10% auto 0;transform:rotate(42deg);border:solid white;border-width:0 2px 2px 0}
-@media (forced-colors:active){.mc-option input{appearance:auto}.mc-option input:checked::after{display:none}}
-.mc-option:has(:focus-visible){outline:3px solid #649aff;outline-offset:2px}
-.mc-row{font-size:16px;letter-spacing:-.026em;line-height:1.27}
-.mc-row b{white-space:nowrap}
-.mc-option:has(:checked) b{color:#064ac8}
-.mc-desc{grid-column:2;color:var(--muted);font-size:14px;line-height:1.36}
-.mc-bottom{flex:none;padding:18px var(--pad) 22px}
-.mc-primary,.mc-skip{width:100%;min-height:46px;border-radius:40px;font-size:16px;font-weight:700;letter-spacing:-.025em}
-.mc-primary{min-height:52px;justify-content:center;gap:9px;padding:10px;background:var(--blue);color:white;font-size:17px}
-.mc-primary:hover{background:#004cdb}
-.mc-primary:disabled{opacity:1;color:#586172;background:#ecf0f7}
-.mc-primary:disabled .ico,#moCart[data-step=receipt] .ico{display:none}
-.mc-skip{margin:5px 0 -8px;color:#154dbc;font-size:15px}
-.mc-skip:hover{background:#f4f7ff}
-.mc-summary{margin:22px 0 0}
-.mc-summary .mc-row{padding:7px 0}
-.mc-lines .mc-row strong{font-weight:500}
-#mcReceipt .mc-total{margin:12px 0 14px}
-@media (max-width:420px),(max-height:710px) {
-  #moCart{--pad:clamp(15px,4.8vw,20px);border-radius:22px}
-  .mc-scroll{padding-top:19px}
-  .mc-options{gap:9px;margin-top:16px}
-  .mc-option{padding:13px 12px;column-gap:9px}
-  .mc-benefits{font-size:15px}
-  .mc-bottom{padding-block:16px 18px}
-  .mc-row{font-size:15px}
-  #moCart .mc-subtitle{font-size:15px}
-}
-@media (max-width:365px),(max-height:630px) {
-  .mc-bar{padding-block:1px;gap:9px}
-  .mc-scroll{padding-top:13px}
-  .mc-logo{font-size:26px}
-  #mcPreview{font-size:12px;padding-left:8px}
-  #moCart .mc-confirmed{font-size:14px;margin-bottom:7px}
-  #moCart .mc-subtitle{font-size:14px;margin-top:4px}
-  .mc-benefits{font-size:14px;gap:8px;margin:16px 0 12px}
-  .mc-options{gap:7px;margin-top:12px}
-  .mc-option{padding:10px;gap:4px 7px;grid-template-columns:18px 1fr}
-  .mc-option input{width:18px;height:18px}
-  .mc-row{font-size:14px}
-  .mc-desc{font-size:13px;line-height:1.25}
-  .mc-bottom{padding-block:10px 12px}
-  .mc-primary{font-size:16px;min-height:46px}
-  .mc-skip{font-size:14px;margin:2px 0 -7px}
-  .mc-total{margin-top:14px;padding-top:12px}
-  #moCart .mc-terms{font-size:13px}
-}
-@media (max-width:700px) {
-  #moCart{width:100%;max-height:96vh;max-height:calc(100dvh - max(10px,env(safe-area-inset-top)));margin:auto 0 0;border-radius:24px 24px 0 0}
-  .mc-bottom{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-  .mc-primary{min-height:50px}
-}
-@media (max-height:460px) {
-  #moCart{overflow:auto}
-  .mc-scroll{flex:none;overflow:visible}
-}
-@media (prefers-reduced-motion:no-preference){
-  #moCart[open] .mc-scroll>div{animation:mc-enter .2s ease-out}
-  @keyframes mc-enter{from{opacity:0;transform:translateY(5px)}}
-}
-
-/* A standalone, linkable offer between the pass and the remaining extras. */
-#research-page {
-  --blue:#075af7;
-  --text:#101116;
-  --ease:cubic-bezier(.22,.73,.23,1);
-  color:var(--text);
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  background:#fff;
-  letter-spacing:-.025em;
-}
-#research-page[hidden],#front-page[hidden]{display:none}
-.cr-wrap,.cr-content{width:min(92%,1110px);margin:auto}
-.cr-header{border-bottom:1px solid #e9ecf3;padding-top:env(safe-area-inset-top)}
-.cr-wrap{min-height:65px;display:flex;align-items:center;justify-content:space-between}
-.cr-header .mc-confirmed{display:flex;align-items:center;color:#08764e;font-size:15px;letter-spacing:-.02em;font-weight:650;gap:7px}
-.cr-content{
-  display:grid;
-  grid-template-areas:"pitch demo" "actions demo";
-  grid-template-columns: .97fr 1fr;
-  align-items:center;
-  gap:30px 7%;
-  padding:46px 0;
-}
-.cr-pitch{grid-area:pitch;align-self:end}
-.cr-eyebrow{display:flex;align-items:center;gap:6px;color:#0356ed;font-size:20px;font-weight:700;letter-spacing:-.035em}
-.cr-eyebrow .guide-icon{width:64px;margin-left:-6px}
-#research-title{font-size:clamp(40px,4.9vw,64px);line-height:1.01;letter-spacing:-.068em;margin:10px 0 0;outline:none}
-.cr-pitch p{margin:22px 0 0;max-width:24em;font-size:clamp(18px,1.8vw,22px);line-height:1.4;color:#454c5a;letter-spacing:-.027em}
-.cr-actions{grid-area:actions;align-self:start;display:grid;justify-items:center;width:min(100%,385px)}
-#research-yes{width:100%;min-height:56px;padding:12px;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.03em;transition:transform .16s var(--ease)}
-#research-yes:active{transform:scale(.98)}
-#research-no{min-height:48px;margin-top:3px;width:100%;font-size:16px;font-weight:650;letter-spacing:-.022em;color:#414b60}
-#research-no:hover{text-decoration:underline;text-underline-offset:3px}
-.cr-demo{grid-area:demo;container-type:inline-size;width:100%;text-align:center;margin:0}
-.cr-stage{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  padding:0 0 5cqi;
-  border-radius:6cqi;
-  background:#f3f7ff;
-  box-shadow:inset 0 0 0 1px #e1e8f6;
-}
-.cr-stage::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(ellipse 43% 50% at 18% 44%,#b3e7ff9c,transparent),
-    radial-gradient(ellipse 54% 55% at 81% 56%,#ccc7ffac,transparent);
-  transform:translateX(var(--drift,0));
-}
-.cr-toolbar{display:flex;align-items:center;justify-content:space-between;padding:0 2cqi 0 5cqi;height:max(44px,12.5cqi);font-size:clamp(13px,3.75cqi,17px);font-weight:650;color:#485875}
-.cr-clock .mo-play{min-width:44px;min-height:44px;justify-content:center;color:#34415b;gap:5px}
-.cr-clock .mo-play svg{width:23px;height:23px}
-.cr-clock .mo-play span{font-size:inherit}
-.cr-clock .mo-play:not([data-state=pause]){padding-right:3cqi}
-.cr-clock .mo-play:not([data-state=pause]) span{display:inline}
-.cr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.cr-art{isolation:isolate;position:relative;height:53cqi;pointer-events:none;user-select:none}
-.cr-beat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
-.cr-captions{display:grid;align-items:center;color:#293750;font-size:clamp(13px,4.25cqi,20px);font-weight:500;line-height:1.34;letter-spacing:-.022em;margin:2.6cqi auto 0}
-.cr-captions p{grid-area:1/1;margin:0}
-.cr-captions b{color:#101d36}
-.cr-steps{display:flex;justify-content:center;gap:2.5cqi;margin-top:3.6cqi}
-.cr-steps button{flex:1;position:relative;min-height:44px;color:#5a657b;font-size:clamp(13px,3.85cqi,17px);font-weight:650;letter-spacing:-.02em}
-.cr-steps button[aria-pressed=true],.cr-steps button:hover{color:var(--blue)}
-.cr-steps button span{position:absolute;top:0;left:0;right:0;background:#e3e8f3;border-radius:9px;height:4px;overflow:hidden}
-.cr-steps button span::after{content:"";position:absolute;inset:0;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--played,0));border-radius:inherit}
-.cr-sites{gap:2cqi}
-.cr-site,.cr-sheet,.cr-ad{box-shadow:0 2.8cqi 6cqi -2.2cqi #2033683b,0 .5cqi 1cqi #2230520b;background:white}
-.cr-site{
-  position:relative;
-  width:28.5cqi;height:47cqi;
-  border-radius:3.5cqi;
-  display:flex;flex-direction:column;align-items:center;
-  padding:1cqi;
-  transform-origin:50% 80%;
-}
-.cr-site strong,.cr-sheet strong{display:flex;gap:1cqi;align-items:center;font-size:4cqi;line-height:1.1;letter-spacing:-.04em}
-.cr-site strong{order:-1;height:9cqi}
-.cr-logo{display:inline-block;width:4.5cqi;aspect-ratio:1;background:center/contain no-repeat}
-.cr-logo.breeze{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23168ae8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M2 7h10Q18 7 16 3Q14 1 12 3M2 11h12Q20 11 18 15Q16 18 14 15M5 15h4'/%3E%3C/svg%3E")}
-.cr-logo.summit{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%237754e7' d='m0 17 8-15 4 7 2-2 6 10h-5L8 9l-4 8z'/%3E%3C/svg%3E")}
-.cr-logo.peak{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23e57124' d='m1 9 9-7 9 7v5l-9-7-9 7zM4 15l6-5 6 5v4l-6-4-6 4z'/%3E%3C/svg%3E")}
-.cr-site-photo{width:100%;height:21cqi;border-radius:2.2cqi;background:center/cover no-repeat}
-.cr-site:nth-child(1) .cr-site-photo{background-image:url(assets/optimized/home.webp)}
-.cr-site:nth-child(2) .cr-site-photo{background-image:url(assets/optimized/technician.webp)}
-.cr-site:nth-child(3) .cr-site-photo{background-image:url(assets/optimized/interior.webp)}
-.cr-site b{display:block;line-height:1;font-size:6.4cqi;letter-spacing:-.06em;margin-top:2.2cqi}
-.cr-site b span{display:block;color:#50596b;font-size:3.7cqi;letter-spacing:-.02em;margin-top:.6cqi;font-weight:550}
-.cr-checked{position:absolute;right:-1.2cqi;bottom:-1.2cqi;width:6.6cqi;aspect-ratio:1;border-radius:50%;background:#039b78;border:.55cqi solid white}
-.cr-checked::before{content:"";position:absolute;left:35%;top:14%;width:24%;height:51%;border:solid white;border-width:0 .55cqi .55cqi 0;transform:rotate(42deg)}
-.cr-scanner{position:absolute;left:1%;top:0;height:100%;width:5.4cqi;border-right:.48cqi solid #168cf8;border-radius:3px;background:linear-gradient(90deg,transparent,#5cd8ff65)}
-.cr-sheet{width:91%;padding:1cqi 3.6cqi;border-radius:4cqi;letter-spacing:-.022em;font-size:4cqi}
-.cr-sheet>div{display:grid;grid-template-columns:39% 21% 40%;align-items:center;height:12cqi;border-top:1px solid #e5ebf4}
-.cr-sheet>div:first-child{height:10cqi;border:0;font-size:3.55cqi;font-weight:650;color:#505b6c}
-.cr-sheet>div>span:first-child{text-align:left}
-.cr-sheet strong{gap:1.5cqi}
-.cr-sheet mark{position:relative;background:none;color:#68390a;padding:.4cqi 1.5cqi;font-weight:600;isolation:isolate}
-.cr-sheet mark:before{content:"";position:absolute;inset:0;border-radius:1.5cqi;background:#ffecac;z-index:-1;transform:scaleX(var(--highlight,0));transform-origin:left}
-.cr-ad{
-  position:relative;isolation:isolate;overflow:hidden;border-radius:4cqi;
-  width:91%;height:50cqi;text-align:left;color:white;padding:4.5cqi;
-  background:#063e32;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.cr-ad::before,.cr-ad::after{content:"";position:absolute;inset:0;z-index:-1}
-.cr-ad::before{left:30%;background:url(assets/optimized/technician.webp) 15% center/cover no-repeat;transform:scaleX(-1) scale(var(--zoom,1))}
-.cr-ad::after{background:linear-gradient(90deg,#053c31 8%,#053c31f5 32%,#053c31b3 53%,#053c3100 77%)}
-.cr-ad strong{display:flex;align-items:center;gap:1cqi;font-size:4.25cqi;line-height:1.1;letter-spacing:-.05em}
-.cr-ad svg{width:6cqi;stroke:#ffd37b;stroke-width:2;fill:none}
-.cr-ad div{font-size:6.45cqi;font-weight:700;line-height:1.08;letter-spacing:-.055em}
-.cr-ad em{display:inline-block;font-style:normal;color:#ffda84}
-@media(max-width:840px){
-  .cr-wrap{max-width:560px;min-height:57px}
-  .cr-wrap .branding b{font-size:30px}
-  .cr-wrap .branding>span{font-size:13px}
-  .cr-header .mc-confirmed{font-size:14px;gap:5px}
-  .cr-content{max-width:450px;grid-template-columns:100%;grid-template-areas:"pitch" "demo" "actions";gap:clamp(10px,2svh,21px);padding:clamp(10px,2svh,23px) 0 calc(6px + env(safe-area-inset-bottom))}
-  .cr-pitch{text-align:center}
-  .cr-eyebrow{justify-content:center;font-size:17px}
-  .cr-eyebrow .guide-icon{width:48px}
-  #research-title{font-size:clamp(32px,min(10.7vw,5.5svh),51px);margin-top:4px}
-  .cr-pitch p{font-size:clamp(16px,min(4.6vw,2.2svh),20px);margin:13px auto 0;line-height:1.36}
-  .cr-demo{justify-self:center;max-width:max(338px,46svh)}
-  .cr-actions{justify-self:center;width:100%}
-  #research-yes{font-size:18px;min-height:53px}
-}
-@media(max-width:365px),(max-height:790px) and (max-width:840px) {
-  .cr-content{gap:10px;padding-top:6px}
-  .cr-wrap{min-height:48px}
-  .cr-header .mc-confirmed{font-size:12px}
-  .cr-wrap .branding{gap:7px}
-  .cr-wrap .branding>span{padding-left:7px;font-size:12px}
-  .cr-eyebrow{font-size:15px}
-  .cr-eyebrow .guide-icon{width:38px}
-  .cr-pitch p{font-size:15px;line-height:1.29;margin-top:8px}
-  #research-title{font-size:min(10vw,37px);margin-top:1px}
-  #research-yes{min-height:48px;font-size:16px}
-  #research-no{min-height:44px;margin:0;font-size:15px}
-  .cr-stage{padding-bottom:3cqi}
-  .cr-steps{margin-top:9px}
-  .cr-captions{margin-top:1cqi}
-}
-@media(max-width:840px) and (max-height:700px) {
-  .cr-actions{grid-template-columns:minmax(0,1fr) auto;gap:10px}
-  #research-yes{gap:6px}
-  #research-no{padding:0 8px}
-  .cr-long{display:none}
-}
-@media(max-width:840px) and (max-height:625px){
-  .cr-art{height:46cqi}
-  .cr-beat{scale:.87}
-  .cr-content{gap:6px}
-  .cr-pitch p{font-size:14px}
-  #research-title{font-size:29px}
-  .cr-header .mc-confirmed:before{width:15px;height:15px}
-}
-@media(prefers-reduced-motion:reduce){#research-yes{transition:none}}
 </style>
 </head><body id="top">
 <div id="front-page">
 <a class="skip" href="#main">Skip to the offer</a>
 <header class="topbar"><div class="head wrap">
 <a class="branding" href="#top" aria-label="Mo by PersonaOS"><b>Mo<span>.</span></b><span>by <strong>PersonaOS</strong></span></a>
-<div class="head-actions">
-<button type="button" class="rep-cta" disabled title="Coming soon" aria-label="Talk to a rep — coming soon"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9c-1.6 0-3.1-.4-4.4-1.1L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M7 12h2m2 0h2m2 0h2"/></svg>Talk to a rep</button>
-<button type="button" data-buy class="head-cta" aria-haspopup="dialog" aria-controls="moCart">Get Mo for $27</button></div></div></header>
+<a class="head-cta" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+Start a setup call</a></div></header>
 <main id="main">
 <section class="proposal-hero" aria-labelledby="hero-title">
 <div class="hero-content">
 <div class="compat"><span>Works in</span><strong><img src="assets/openai.svg" alt="">ChatGPT</strong><span>and</span><strong><img src="assets/claude.svg" alt="">Claude</strong></div>
 <h1 id="hero-title">Your AI marketing<br>department.</h1>
-<p class="meet-mo">Meet Mo. See how he turns one conversation into a month of marketing.</p>
+<p class="meet-mo">Meet Mo. Our team sets up and runs your ads, website and lead follow-up for you.</p>
 <div class="team-stage" role="group" aria-label="Mo assigns work to the team and collects the results. Choose Mo or one of his seven specialists to watch a sample chat.">
   <svg class="team-network" aria-hidden="true" viewBox="0 0 1000 950" fill="none">
     <defs>
@@ -1693,7 +1391,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     </span>
     <span class="role-label">Pages</span>
   </button>
-  <button class="specialist role-google" data-agent="google" type="button" aria-label="Google — Search copy. Google management is separate." aria-haspopup="dialog" aria-controls="agent-preview">
+  <button class="specialist role-google" data-agent="google" type="button" aria-label="Google — Help local customers find your business" aria-haspopup="dialog" aria-controls="agent-preview">
     <span class="role-art" aria-hidden="true">
       <span class="body-shape"><img src="assets/optimized/agent-google.webp" alt="" width="800" height="800" draggable="false"><i class="role-eyes"></i></span>
       <span class="role-badge"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.55h6.45c-.29 1.47-1.1 2.7-2.37 3.57v3h3.85c2.24-2.07 3.56-5.12 3.56-8.85z"/><path fill="#34a853" d="M12 24c3.24 0 5.96-1.08 7.93-2.88l-3.85-3c-1.06.71-2.44 1.11-4.08 1.11-3.13 0-5.81-2.1-6.76-4.97h-4v3.09A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.24 14.26a7 7 0 0 1 0-4.52V6.65h-4a12 12 0 0 0 0 10.7Z"/><path fill="#ea4335" d="M12 4.77c1.77 0 3.35.61 4.61 1.82l3.44-3.45A11.46 11.46 0 0 0 12 0 12 12 0 0 0 1.24 6.65l4 3.09C6.19 6.87 8.87 4.77 12 4.77Z"/></svg></span>
@@ -1714,7 +1412,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
     </span>
     <span class="role-label">Data</span>
   </button>
-  <button class="specialist role-competitors" data-agent="competitors" type="button" aria-label="Competitors — Competitor research, $17 add-on" aria-haspopup="dialog" aria-controls="agent-preview">
+  <button class="specialist role-competitors" data-agent="competitors" type="button" aria-label="Competitors — Compare local offers" aria-haspopup="dialog" aria-controls="agent-preview">
     <span class="role-art" aria-hidden="true">
       <span class="body-shape"><img src="assets/optimized/agent-competitors.webp" alt="" width="800" height="800" draggable="false"><i class="role-eyes"></i></span>
       <span class="role-badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="8"><circle cx="26" cy="26" r="19"/><path d="M40 40L56 56" stroke-linecap="round"/></svg></span>
@@ -1724,11 +1422,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 </div>
 
 <div class="actions">
-  <button type="button" id="buy-mo" data-buy class="primary" aria-haspopup="dialog" aria-controls="moCart">
-    <span class="buy-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
-    <span class="buy-label">Get Mo for $27</span>
-    <span class="buy-forward" aria-hidden="true"><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
-  </button>
+  <a id="setup-mo" class="primary" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now">
+    <span class="setup-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
+    <span class="setup-label">Set up my AI now<small>Start a live call with our team</small></span>
+    <span class="setup-icon" aria-hidden="true"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+</span>
+  </a>
   <button type="button" id="watch-agents" aria-haspopup="dialog" aria-controls="demo-video">
     <span class="watch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.5c0-1.4 1.4-2.1 2.6-1.4l11 6.5c1.1.7 1.1 2.1 0 2.8l-11 6.5C7.4 20.6 6 19.9 6 18.5Z"/></svg></span>
     <span class="watch-label">Watch all 8 agents</span>
@@ -1746,109 +1445,35 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   <div>
     <h2 id="faq-title">Frequently asked questions</h2>
     <details open>
-      <summary>What do I get for $27?</summary>
-      <p>You get 30 days with Mo for one business, including 14 image credits for ads and social posts. Mo helps you plan your month, create ads, build a landing page and draft replies to customers.</p>
+      <summary>What happens on the setup call?</summary>
+      <p>Tell us what you sell, who you serve and what you want to book next. A PersonaOS specialist will walk you through what Mo can handle for your business, what it costs and how to get started.</p>
     </details>
     <details>
-      <summary>Do I need ChatGPT or Claude?</summary>
-      <p>Yes. You’ll need an account that lets you connect Mo in either ChatGPT or Claude. If you use a work account, check that your team allows custom connectors and actions. Any chat subscription is separate.</p>
+      <summary>What will your team manage for me?</summary>
+      <p>We set up Mo for your business and manage your website, local search, social posts and ad campaigns. We also set up follow-up texts so leads can book time on your calendar.</p>
     </details>
     <details>
-      <summary>Will Mo work for my business?</summary>
-      <p>Canyon Air is an example. Tell Mo what you sell, who you want to reach and what you want to achieve. A cleaner might want more weekly clients, while a coffee shop might want to sell more of a new blend. Mo uses those details to tailor your plan.</p>
+      <summary>How much does it cost?</summary>
+      <p>We’ll go over the monthly price, what’s included and your ad budget on the call. You can ask questions before you decide. Starting a call doesn’t sign you up.</p>
     </details>
     <details>
-      <summary>Does Mo publish my ads or send replies?</summary>
-      <p>You review the work, choose what to publish and send customer replies yourself. You also set your ad budget and pay the ad platform directly.</p>
+      <summary>What should I have ready?</summary>
+      <p>Bring one goal, like filling two openings on Thursday. If you have a website or a current offer, we can start there.</p>
     </details>
     <details>
-      <summary>What costs extra?</summary>
-      <p>Comparing three competitors’ websites is an optional $17 add-on. Extra image credits and ready-made marketing workflows are also optional. Google campaign management is separate.</p>
+      <summary>Can I join without turning on my camera?</summary>
+      <p>Yes. Join from your browser and allow microphone access so we can hear you. Your camera is optional.</p>
     </details>
     <details>
-      <summary>Will I be charged again after 30 days?</summary>
-      <p>No. The $27 pass ends after 30 days. It doesn’t renew automatically, so there’s nothing to cancel.</p>
+      <summary>What if the team is busy?</summary>
+      <p>You’ll see our calendar so you can pick a time that works for you.</p>
     </details>
+    <a class="primary faq-call" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+Start a setup call</a>
   </div>
 </section>
 </main>
 </div>
-<main id="research-page" aria-labelledby="research-title" hidden>
-  <div class="cr-header">
-    <div class="cr-wrap">
-      <div class="branding"><b>Mo<span>.</span></b><span>Preview only</span></div>
-      <p class="mc-confirmed">$27 pass confirmed</p>
-    </div>
-  </div>
-  <div class="cr-content">
-    <div class="cr-pitch">
-      <div class="cr-eyebrow"><span class="guide-icon" data-portrait="competitors" aria-hidden="true"></span>Competitor research</div>
-      <h1 id="research-title" tabindex="-1">Stand out without<br>cutting your price.</h1>
-      <p>Send Mo three competitors’ websites. He’ll compare their offers, spot what they missed and write your next ad headline.</p>
-    </div>
-    <figure class="cr-demo" aria-label="Sample competitor research for Canyon Air">
-      <div class="cr-stage">
-        <div class="cr-toolbar">
-          <span>Example · AC tune-ups</span>
-          <div class="cr-clock"></div>
-        </div>
-        <div class="cr-art" aria-hidden="true">
-          <div class="cr-beat cr-sites">
-            <div class="cr-site">
-              <div class="cr-site-photo"></div>
-              <strong><i class="cr-logo breeze"></i>Breeze</strong>
-              <b>$69 <span>visit</span></b>
-              <i class="cr-checked"></i>
-            </div>
-            <div class="cr-site">
-              <div class="cr-site-photo"></div>
-              <strong><i class="cr-logo summit"></i>Summit</strong>
-              <b>$89 <span>service</span></b>
-              <i class="cr-checked"></i>
-            </div>
-            <div class="cr-site">
-              <div class="cr-site-photo"></div>
-              <strong><i class="cr-logo peak"></i>Peak</strong>
-              <b>$75 <span>check</span></b>
-              <i class="cr-checked"></i>
-            </div>
-            <div class="cr-scanner"></div>
-          </div>
-          <div class="cr-beat cr-findings">
-            <div class="cr-sheet">
-              <div><span>Company</span><span>Price</span><span>Plan required?</span></div>
-              <div><strong><i class="cr-logo breeze"></i>Breeze</strong><b>$69</b><span><mark>Not stated</mark></span></div>
-              <div><strong><i class="cr-logo summit"></i>Summit</strong><b>$89</b><span><mark>Not stated</mark></span></div>
-              <div><strong><i class="cr-logo peak"></i>Peak</strong><b>$75</b><span><mark>Not stated</mark></span></div>
-            </div>
-          </div>
-          <div class="cr-beat cr-headline">
-            <div class="cr-ad">
-              <strong><svg aria-hidden="true" viewBox="0 0 32 22"><path d="M1 20 13 4l6 8 5-6 7 12M8 20l6-7 6 7M18 20l6-6 5 6"/></svg>Canyon Air</strong>
-              <div>$79 AC tune-up.<br><em>No membership<br>required.</em></div>
-            </div>
-          </div>
-        </div>
-        <div class="cr-captions" aria-hidden="true">
-          <p>Your tune-up is $79. Breeze lists $69.<br><b>Why would someone choose you?</b></p>
-          <p>All three leave one question open.<br><b>“Do I need a membership?”</b></p>
-          <p>Your headline makes the terms clear.<br><b>You keep your $79 price.</b></p>
-        </div>
-        <figcaption class="cr-sr">Breeze advertises a $69 visit, Summit an $89 service and Peak a $75 check. None says if you need a membership. Mo suggests this headline for Canyon Air. “$79 AC tune-up. No membership required.”</figcaption>
-      </div>
-      <div class="cr-steps" role="group" aria-label="Choose a part of the example">
-        <button type="button" aria-pressed="true"><span></span>Compare</button>
-        <button type="button" aria-pressed="false"><span></span>Find the gap</button>
-        <button type="button" aria-pressed="false"><span></span>Headline</button>
-      </div>
-    </figure>
-    <div class="cr-actions">
-      <button type="button" class="primary" id="research-yes"><span>Yes, add <span class="cr-long">research </span>for $17</span> <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
-      <button type="button" id="research-no">No thanks</button>
-    </div>
-  </div>
-</main>
-
 <dialog id="agent-preview" aria-labelledby="demo-title" data-app="chatgpt">
   <div class="demo-top">
     <b class="demo-wordmark" aria-hidden="true">Mo<span>.</span></b>
@@ -1900,71 +1525,10 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
       <span id="demo-count" hidden></span>
       <button type="button" data-demo-action="next">What’s next? ↓</button>
     </div>
-    <button class="primary" data-buy type="button">Get Mo for $27 <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    <a class="primary" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+Start a setup call</a>
   </div>
   <div class="demo-sr" role="status" aria-live="polite" aria-atomic="true"></div>
-</dialog>
-
-<dialog id="moCart" data-step="checkout" aria-labelledby="mcCheckoutTitle" aria-describedby="mcPreview">
-  <div class="mc-bar">
-    <b class="mc-logo">Mo<span>.</span></b>
-    <span id="mcPreview">Preview only · No charges</span>
-    <button class="mc-close" type="button" aria-label="Close checkout preview">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <div class="mc-scroll">
-    <div id="mcCheckout">
-      <div class="mc-team" aria-hidden="true">
-        <span class="guide-icon" data-portrait="ads"></span>
-        <span class="guide-icon" data-portrait="social"></span>
-        <span class="guide-icon" data-portrait="mo"></span>
-        <span class="guide-icon" data-portrait="pages"></span>
-        <span class="guide-icon" data-portrait="followup"></span>
-      </div>
-      <h2 id="mcCheckoutTitle" tabindex="-1" autofocus>Your 30-day Mo pass</h2>
-      <p class="mc-subtitle">One business. No automatic renewal.</p>
-      <ul class="mc-benefits">
-        <li>Plan your campaign with Mo</li>
-        <li>Get 14 image credits for ads and posts</li>
-        <li>Get a complete landing page and draft customer replies</li>
-      </ul>
-      <p class="mc-terms">Requires a ChatGPT or Claude account. Chat subscriptions and ad spend are separate.</p>
-      <div class="mc-total"><span>One-time total</span><strong><small>USD</small> $27</strong></div>
-    </div>
-    <div id="mcUpsell" hidden>
-      <p id="mcPassConfirmed" class="mc-confirmed">Your $27 pass is confirmed</p>
-      <h2 id="mcUpsellTitle" tabindex="-1">Need anything else?</h2>
-      <p class="mc-subtitle">All extras are optional and billed once.</p>
-      <div class="mc-options" role="group" aria-label="Optional one-time purchases">
-        <label class="mc-option">
-          <input type="checkbox" value="27" name="credits" autocomplete="off">
-          <span class="mc-row"><strong>28 more image credits</strong><b>+$27</b></span>
-          <span class="mc-desc">Test more ad ideas with 42 credits total for your 30-day pass.</span>
-        </label>
-        <label class="mc-option">
-          <input type="checkbox" value="37" name="workflows" autocomplete="off">
-          <span class="mc-row"><strong>12 marketing workflows</strong><b>+$37</b></span>
-          <span class="mc-desc">Start each task with a ready-made prompt you can paste into Mo.</span>
-        </label>
-      </div>
-    </div>
-    <div id="mcReceipt" hidden>
-      <p class="mc-confirmed">Order complete</p>
-      <h2 id="mcReceiptTitle" tabindex="-1">Your order summary</h2>
-      <div class="mc-summary">
-        <div class="mc-row"><strong>30-day Mo pass</strong><b>$27</b></div>
-        <div id="mcResearchLine" class="mc-row" hidden><strong>Competitor research</strong><b>+$17</b></div>
-        <div class="mc-lines"></div>
-      </div>
-      <div class="mc-total"><span>Order total</span><strong><small>USD</small> <span class="mc-price">$27</span></strong></div>
-      <p class="mc-terms">This is a preview. No payment was taken and no account was activated.</p>
-    </div>
-  </div>
-  <div class="mc-bottom">
-    <button type="button" class="mc-primary"><span aria-live="polite" aria-atomic="true">Complete purchase · $27</span><svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
-    <button type="button" class="mc-skip" hidden>No thanks, finish my order</button>
-  </div>
 </dialog>
 
 <dialog id="demo-video" aria-label="Watch all 8 agents">
@@ -2160,21 +1724,21 @@ window.moSamples = [
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
-      request:'Hey Mo, I run an HVAC business. I need a monthly marketing plan to fill eight openings. Can you help?',
-      ask:'Let’s do it. Where do you work, which days are slow, and what can a homeowner book?',
-      details:'Canyon Air serves Temecula. We have two spots every Thursday. It’s $79 for one AC or heater tune-up, no membership.',
-      advice:'Here’s your four-week plan. Let’s give people a reason to book this Thursday. Pick where you’d like to start.',
+      request:'Mo, I have eight openings this month for HVAC tune-ups. Can you help me fill them?',
+      ask:'Where do you work, which days are open and what’s the offer?',
+      details:'Canyon Air in Temecula. Two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
+      advice:'Here’s how we’ll promote those tune-ups over the next four weeks.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
-      ad:['What should I run for those Thursday spots?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'Start with $79. For the other two ads, try a warm home and what the visit includes. Send all three to the same page.'],
+      ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
       caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
       page:'Let them pick a Thursday without signing up for a service plan.',
       action:'Request a Thursday tune-up',
       google:'Can people find that page if they search for AC service instead of seeing my ad?',
-      reply:'A homeowner just texted about one of those Thursday spots. What should I say?',
+      reply:'A homeowner texted us about Thursday. How will you follow up?',
       social:'We still have next Thursday to fill. What could neighbors share besides another $79 ad?',
       joke:'Dad can hear a window open from two floors away when the AC is on.',
-      post:'The joke gets the family talking. I’d put Canyon Air on it and link to Thursday’s openings in the caption.',
+      post:'Here’s a post for Canyon Air. We’ll add a link to Thursday’s openings in the caption.',
       compare:'Even after seeing the price, people ask if they have to join a service plan.',
       test:'Come home to a warm house. $79 tune-ups this Thursday.',
       goal:8, target:'tune-ups'
@@ -2182,7 +1746,7 @@ window.moSamples = [
   };
 
   const assigned = ['ads','pages','google','followup','social','competitors','data'];
-  const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors · optional $17','Ad results'];
+  const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors','Ad results'];
   const weeks = [1,1,2,2,3,3,4];
   function taskCard(plan,key) {
     const i=assigned.indexOf(key);
@@ -2218,21 +1782,21 @@ window.moSamples = [
           '<div class="chat-meme">'+window.moMeme(brand)+'</div>');
       case 'pages':
         return chat('Where should all three ads send people?',
-          'I’ll build one landing page for all three ads. What should homeowners be able to do there?', plan.page,
-          'Here’s your complete landing page. I designed the layout, added a photo and put the $79 offer above the button to request a Thursday visit. Once you publish it, link all three ads to it.',
+          'I’ll build one page for all three. What should homeowners be able to do there?', plan.page,
+          'Here’s the page we’ll link to from each ad. The price and booking button are right up top.',
           `<div class="chat-page" style="--color:${brand.color};--paper:${brand.bg}">
             ${brand.photos[0]?'<img src="'+brand.photos[0]+'" alt="">':''}
             <div><small>${brand.name}</small><strong>${brand.title}</strong><p>${brand.detail}</p><b>${plan.action} ↗</b></div></div>`);
       case 'google':
         return chat(plan.google,
           'What would they search for before they know your name?', '“'+brand.search.query+'”',
-          'Add this title and description to the landing page we built last week. Here’s how it could look in search.',
+          'I’ll update the page title and description. Here’s how Canyon Air could appear in local search results.',
           `<div class="chat-search"><span><i style="background:${brand.color}">${brand.name[0]}</i>${brand.name}</span><strong>${brand.search.title}</strong><p>${brand.search.offer}</p></div>`);
       case 'followup': {
         const [question,reply] = brand.reply;
         return chat(plan.reply,
           'Sure. What did they ask?', '“'+question+'”',
-          'I’d answer their question first, then give them an easy next step.',
+          'I’ll check their service area and ask what time works before we book the visit.',
           `<div class="chat-sms"><small>Draft reply</small><p>${reply}</p></div>`);
       }
       case 'data': {
@@ -2244,16 +1808,16 @@ window.moSamples = [
           `<div class="chat-stat${i===best?' best':''}">${window.moArt(brand,results.ids[i])}<span>Ad ${i+1}<strong>$${results.spend/n}</strong></span></div>`).join('');
         const total=amounts.reduce((sum,n)=>sum+n,0);
         const gap=plan.goal-total;
-        return chat('It’s week four. Which of the three ads should I run again?',
+        return chat('It’s week four. Which ad should we run again?',
           'How much did you spend on each ad, and how many '+units+' came from each?',
           `$${results.spend} each. Ad 1 brought in ${amounts[0]} ${units}, Ad 2 brought in ${amounts[1]} and Ad 3 brought in ${amounts[2]}.`,
-          `You’re at ${total} of ${plan.goal} ${plan.target}. For the last ${gap}, I’d run Ad ${best+1} again. It brought in the most ${units} for the same spend.`,
+          `You’re at ${total} of ${plan.goal} ${plan.target}. For the last ${gap}, let’s run Ad ${best+1} again. It brought in the most ${units} for the same spend.`,
           `<div class="chat-stats"><small>Cost per ${results.unit||'booking'} · Sample results</small><div>${comparison}</div>
           <p class="month-test"><b>Keep Ad ${best+1}. Test one new headline.</b>“${plan.test}”</p></div>`);
       }
       case 'competitors': {
         const sites=brand.comparison.sites.map(([name,offer])=>'<tr><th scope="row">'+name+'</th><td>'+offer+'</td><td><span>Unclear</span></td></tr>').join('');
-        return chat('Before we change the ad, can you compare our page with the websites of my three competitors, Breeze, Summit and Peak?',
+        return chat('Can you compare our offer with Breeze, Summit and Peak?',
           'What do customers ask about before they buy?', plan.compare,
           brand.comparison.note,
           `<div class="chat-compare"><table><caption>How three HVAC competitors describe their offers</caption><thead><tr><th scope="col">Competitor</th><th scope="col">Offer</th><th scope="col">Membership required?</th></tr></thead><tbody>${sites}</tbody></table><small>My headline for Canyon Air</small><strong>${brand.comparison.headline}</strong></div>`);
@@ -2304,7 +1868,7 @@ window.moSamples = [
       google:'Let’s help people find that page when they search on Google.',
       followup:'Let’s draft a reply for the first person who gets in touch.',
       social:'Let’s make a post your customers will want to share with a friend.',
-      competitors:'If you’d like a second opinion on your offer, I can compare three competitors’ sites. That’s an optional $17 extra.',
+      competitors:'Let’s compare three local competitors’ sites and see what we can make clearer in your offer.',
       data:'Let’s check which ad brought in the most customers for your money.',
       mo:'That covers your month. Let’s revisit the plan and decide what to repeat.'
     };
@@ -2408,19 +1972,22 @@ window.moSamples = [
         if(follow && keys[current]==='mo'){
           const offset=result.getBoundingClientRect().top-log.getBoundingClientRect().top;
           log.scrollTo({top:Math.min(log.scrollHeight-log.clientHeight,log.scrollTop+offset-14),behavior:fast||reduced.matches?'instant':'smooth'});
-        }else if(fast){
-          const offset=result.getBoundingClientRect().top-log.getBoundingClientRect().top;
-          log.scrollTop+=offset-18;
-        }else scrollEnd(true);
+        }else if(!fast)scrollEnd(true);
       }
       if(elapsed>=duration && !complete){
         complete=true;
         input.hidden=true;
         if(current){
           card.hidden=false;
-          if(!fast)animate(card,12,300);
-          follow=true;
-          scrollEnd(!fast);
+          if(fast){
+            // Show the requested example before the suggested next task.
+            follow=false;
+            log.scrollTop+=result.getBoundingClientRect().top-log.getBoundingClientRect().top-18;
+          }else{
+            animate(card,12,300);
+            follow=true;
+            scrollEnd(true);
+          }
           live.textContent=nodes[5].textContent+' '+card.innerText;
         }
       }
@@ -2454,8 +2021,8 @@ window.moSamples = [
       back.hidden=key==='mo';
       dialog.dataset.agentKey=key;
       list('[data-chat-agent]',dialog).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-      $('#demo-scope').textContent=key==='competitors'?'$17 add-on':key==='google'?'Management separate':'Included in $27';
-      list('.demo-job',dialog).forEach(el=>el.textContent=index?'Week '+weeks[index-1]+' · '+jobs[key]:'Monthly plan');
+      $('#demo-scope').textContent=index?'Week '+weeks[index-1]+' of 4':'Four-week plan';
+      list('.demo-job',dialog).forEach(el=>el.textContent=index?jobs[key]:'Monthly plan');
       live.textContent=jobs[key]+' sample chat';
       result.hidden=card.hidden=true;
       card.replaceChildren();
@@ -2545,7 +2112,9 @@ window.moSamples = [
     back.addEventListener('click',()=>{
       const previous=keys[current];
       start(0,true);
-      $('[data-plan-agent="'+previous+'"]',result).focus({preventScroll:true});
+      const task=$('[data-plan-agent="'+previous+'"]',result);
+      task.focus({preventScroll:true});
+      task.scrollIntoView({block:'nearest',behavior:'instant'});
     });
     list('[data-platform]',dialog).forEach(b=>b.addEventListener('click',()=>{
       if(dialog.dataset.app===b.dataset.platform)return;
@@ -2564,7 +2133,6 @@ window.moSamples = [
     log.addEventListener('scroll',()=>{
       if(complete&&current)actions.next.hidden=card.getBoundingClientRect().bottom<=log.getBoundingClientRect().bottom+1;
     });
-    $('[data-buy]',dialog).addEventListener('click',()=>dialog.close());
     function resetChat(){
       cancel();
       active=suggestion='';
@@ -2847,206 +2415,6 @@ document.addEventListener('DOMContentLoaded',()=>{
           event.clientY < r.top || event.clientY > r.bottom) dialog.close();
     });
   }
-})();
-
-// Three beats in a single timeline. Seeking or pausing also freezes the scan and highlights.
-(() => {
-  'use strict';
-  const page = document.getElementById('research-page');
-  const front = document.getElementById('front-page');
-  const landingTitle = document.title;
-  const one = selector => page.querySelector(selector);
-  const all = selector => [...page.querySelectorAll(selector)];
-  const stage = one('.cr-stage');
-  const scenes = all('.cr-beat');
-  const captions = all('.cr-captions p');
-  const buttons = all('.cr-steps button');
-  const sites = all('.cr-site');
-  const ticks = all('.cr-checked');
-  const scanner = one('.cr-scanner');
-  const marks = all('.cr-sheet mark');
-  const ad = one('.cr-ad');
-  const message = one('.cr-ad em');
-  const starts = [0,4250,8950,13600];
-  const duration = starts[3];
-  const clamp = n => Math.max(0,Math.min(1,n));
-  const out = t => 1 - (1 - clamp(t)) ** 3;
-  const ease = t => .5 - .5 * Math.cos(Math.PI * clamp(t));
-  const enter = (el,k,y,z=0) => {
-    el.style.opacity = k;
-    el.style.transform = 'translateY(' + (y*(1-k)) + '%) scale(' + (1-z*(1-k)) + ')';
-  };
-  let active = -1;
-  function render(elapsed, reduced) {
-    const t = reduced ? duration : elapsed;
-    const current = t < starts[1] ? 0 : t < starts[2] ? 1 : 2;
-    if (active !== current) {
-      active = current;
-      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === current)));
-    }
-    stage.style.setProperty('--drift', (Math.sin(t/duration * 2*Math.PI)*7) + '%');
-    scenes.forEach((scene,i) => {
-      const local = t-starts[i];
-      const left = starts[i+1]-t;
-      const k = (i===0 ? 1 : out((local+190)/640)) * (i===2 ? 1 : ease((left+190)/475));
-      scene.style.visibility = k ? 'visible' : 'hidden';
-      enter(scene,k,left<300 ? -8 : 9,.045);
-      enter(captions[i],k,left<300 ? -18 : 18);
-      const progress = reduced ? Number(i===2) : clamp(local/(starts[i+1]-starts[i]));
-      buttons[i].style.setProperty('--played',progress);
-    });
-    if (t < starts[1]+200) {
-      const scan = ease((t-680)/2350);
-      sites.forEach((site,i) => {
-        enter(site,out((t-i*130)/530),14,.06);
-        enter(ticks[i],out((scan-(.25+i*.31))/.11),16,.6);
-      });
-      scanner.style.opacity = ease((t-680)/210) * ease((3080-t)/220);
-      scanner.style.transform = 'translateX(' + (scan * 1700) + '%)';
-    }
-    if (t >= starts[1]-200 && t < starts[2]+200) {
-      marks.forEach((mark,i) => mark.style.setProperty('--highlight',ease((t-starts[1]-620-i*210)/580)));
-    }
-    if (t >= starts[2]-200) {
-      ad.style.setProperty('--zoom',1+.09*(1-ease((t-starts[2])/4200)));
-      enter(message,out((t-starts[2]-450)/820),12);
-    }
-  }
-  const scene = window.moScene({
-    target:stage, mount:one('.cr-clock'), label:'competitor research', slim:true,
-    duration, render, threshold:.25
-  });
-  buttons.forEach((button,i) => {
-    button.addEventListener('click', () => scene.seek(starts[i+1] - (i===2 ? 0 : 580)));
-  });
-
-  // The hash keeps the offer linkable in both the static build and the offline file.
-  const route = '#competitor-research';
-  function display(visible) {
-    front.hidden = visible;
-    page.hidden = !visible;
-    document.title = visible ? 'Competitor research for $17 | Mo by PersonaOS' : landingTitle;
-    if (visible) {
-      scene.reset();
-      one('h1').focus({preventScroll:true});
-    } else {
-      scene.cancel();
-    }
-    window.scrollTo({top:0,behavior:'instant'});
-  }
-  window.moResearch = {
-    open() {
-      if (location.hash !== route) history.pushState(null, '', route);
-      display(true);
-    },
-    close() {
-      // Replace the resolved offer so Back cannot accept the same offer twice.
-      if (location.hash === route) history.replaceState(null, '', '#top');
-      display(false);
-    }
-  };
-  window.addEventListener('hashchange', () => {
-    const visible = location.hash === route;
-    if (visible === !page.hidden) return;
-    if (visible) document.querySelector('dialog[open]')?.close();
-    display(visible);
-  });
-  if (location.hash === route) display(true);
-})();
-
-// Preview only. No payment or account activation happens in this dialog.
-(() => {
-  'use strict';
-  const cart = document.getElementById('moCart');
-  const find = selector => cart.querySelector(selector);
-  const panels = {
-    checkout: find('#mcCheckout'),
-    upsell: find('#mcUpsell'),
-    receipt: find('#mcReceipt')
-  };
-  const primary = find('.mc-primary');
-  const label = find('.mc-primary span');
-  const skip = find('.mc-skip');
-  const choices = [...cart.querySelectorAll('.mc-option input')];
-  const passPrice = 27;
-  const researchPrice = 17;
-  let researchAccepted = false;
-  const selected = () => choices.filter(choice => choice.checked);
-  const subtotal = extras => extras.reduce((sum, choice) => sum + Number(choice.value), 0);
-
-  function updateUpsell() {
-    const amount = subtotal(selected());
-    primary.disabled = amount === 0;
-    label.textContent = amount ? 'Add to my order · $' + amount : 'Add to my order';
-  }
-
-  function show(step) {
-    cart.dataset.step = step;
-    for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== step;
-    const heading = panels[step].querySelector('h2');
-    cart.setAttribute('aria-labelledby', heading.id);
-    cart.setAttribute('aria-describedby', step === 'upsell' ? 'mcPreview mcPassConfirmed' : 'mcPreview');
-    skip.hidden = step !== 'upsell';
-    primary.disabled = false;
-    if (step === 'upsell') updateUpsell();
-    else label.textContent = step === 'checkout' ? 'Complete purchase · $' + passPrice : 'Done';
-
-    if (!cart.open) cart.showModal();
-    cart.scrollTop = find('.mc-scroll').scrollTop = 0;
-    heading.focus({preventScroll: true});
-  }
-
-  function receipt(extras) {
-    const lines = extras.map(input => input.nextElementSibling.cloneNode(true));
-    find('.mc-lines').replaceChildren(...lines);
-    find('#mcResearchLine').hidden = !researchAccepted;
-    find('.mc-price').textContent = '$' + (passPrice + (researchAccepted ? researchPrice : 0) + subtotal(extras));
-    show('receipt');
-  }
-
-  function decideResearch(accepted) {
-    researchAccepted = accepted;
-    window.moResearch.close();
-    for (const input of choices) input.checked = false;
-    find('#mcPassConfirmed').textContent = accepted ? 'Pass and research confirmed · $' + (passPrice + researchPrice) : 'Your $27 pass is confirmed';
-    show('upsell');
-  }
-  document.getElementById('research-yes').addEventListener('click', () => decideResearch(true));
-  document.getElementById('research-no').addEventListener('click', () => decideResearch(false));
-
-  find('.mc-options').addEventListener('change', updateUpsell);
-  skip.addEventListener('click', () => receipt([]));
-  primary.addEventListener('click', () => {
-    switch (cart.dataset.step) {
-      case 'checkout':
-        // Simulate confirmation of the $27 pass before presenting any extras.
-        // In production this step must wait for a successful base payment.
-        cart.close();
-        window.moResearch.open();
-        break;
-      case 'upsell':
-        // Charge only the remaining extras, never the pass or research again.
-        if (!primary.disabled) receipt(selected());
-        break;
-      case 'receipt':
-        cart.close();
-    }
-  });
-
-  find('.mc-close').addEventListener('click', () => cart.close());
-  cart.addEventListener('click', event => {
-    if (event.target !== cart) return;
-    const r = cart.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) cart.close();
-  });
-  document.addEventListener('click', event => {
-    const trigger = event.target.closest('[data-buy]');
-    if (!trigger || cart.contains(trigger) || cart.open) return;
-    event.preventDefault();
-    for (const input of choices) input.checked = false;
-    researchAccepted = false;
-    show('checkout');
-  });
 })();
 </script>
 </body></html>

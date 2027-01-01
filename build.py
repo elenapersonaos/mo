@@ -2,15 +2,18 @@
 """Rebuild the static Mo preview using the Python 3.9+ standard library."""
 from argparse import ArgumentParser
 from base64 import b64encode
+from html import escape
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
+# PersonaOS's direct DoubleUp room. The team calendar handles offline hours.
+SETUP_URL = "https://talk.personaos.com/start/team?team=personaos&talk=now"
 SRC = ROOT / "src"
 PUBLIC = ROOT / "public"
-# The compact landing page uses the hero, the chat demos, the cart and a video.
-STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "video", "checkout", "research")
-SCRIPTS = ("clock", "samples", "art", "conversation", "team", "player", "research", "checkout")
+# The compact landing page uses the hero, the chat demos, the live setup links and a video.
+STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "video")
+SCRIPTS = ("clock", "samples", "art", "conversation", "team", "player")
 TOKEN = re.compile(r"{{([a-z-]+)}}")
 ASSET = re.compile(r"assets/[\w./-]+\.[a-zA-Z0-9]+")
 TYPE = {
@@ -26,7 +29,8 @@ def read(path):
 
 def render():
     parts = {f.stem: read(f) for f in (SRC / "icons").glob("*.svg")}
-    for name in ("team", "conversation", "checkout", "research"):
+    parts["setup-url"] = escape(SETUP_URL)
+    for name in ("team", "conversation"):
         html = read(f"sections/{name}.html")
         parts[name] = TOKEN.sub(lambda m: parts[m[1]], html)
     parts["style"] = "\n".join(read(f"styles/{s}.css") for s in STYLES)

@@ -8,21 +8,21 @@
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
-      request:'Hey Mo, I run an HVAC business. I need a monthly marketing plan to fill eight openings. Can you help?',
-      ask:'Let’s do it. Where do you work, which days are slow, and what can a homeowner book?',
-      details:'Canyon Air serves Temecula. We have two spots every Thursday. It’s $79 for one AC or heater tune-up, no membership.',
-      advice:'Here’s your four-week plan. Let’s give people a reason to book this Thursday. Pick where you’d like to start.',
+      request:'Mo, I have eight openings this month for HVAC tune-ups. Can you help me fill them?',
+      ask:'Where do you work, which days are open and what’s the offer?',
+      details:'Canyon Air in Temecula. Two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
+      advice:'Here’s how we’ll promote those tune-ups over the next four weeks.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
-      ad:['What should I run for those Thursday spots?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'Start with $79. For the other two ads, try a warm home and what the visit includes. Send all three to the same page.'],
+      ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
       caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
       page:'Let them pick a Thursday without signing up for a service plan.',
       action:'Request a Thursday tune-up',
       google:'Can people find that page if they search for AC service instead of seeing my ad?',
-      reply:'A homeowner just texted about one of those Thursday spots. What should I say?',
+      reply:'A homeowner texted us about Thursday. How will you follow up?',
       social:'We still have next Thursday to fill. What could neighbors share besides another $79 ad?',
       joke:'Dad can hear a window open from two floors away when the AC is on.',
-      post:'The joke gets the family talking. I’d put Canyon Air on it and link to Thursday’s openings in the caption.',
+      post:'Here’s a post for Canyon Air. We’ll add a link to Thursday’s openings in the caption.',
       compare:'Even after seeing the price, people ask if they have to join a service plan.',
       test:'Come home to a warm house. $79 tune-ups this Thursday.',
       goal:8, target:'tune-ups'
@@ -30,7 +30,7 @@
   };
 
   const assigned = ['ads','pages','google','followup','social','competitors','data'];
-  const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors · optional $17','Ad results'];
+  const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors','Ad results'];
   const weeks = [1,1,2,2,3,3,4];
   function taskCard(plan,key) {
     const i=assigned.indexOf(key);
@@ -66,21 +66,21 @@
           '<div class="chat-meme">'+window.moMeme(brand)+'</div>');
       case 'pages':
         return chat('Where should all three ads send people?',
-          'I’ll build one landing page for all three ads. What should homeowners be able to do there?', plan.page,
-          'Here’s your complete landing page. I designed the layout, added a photo and put the $79 offer above the button to request a Thursday visit. Once you publish it, link all three ads to it.',
+          'I’ll build one page for all three. What should homeowners be able to do there?', plan.page,
+          'Here’s the page we’ll link to from each ad. The price and booking button are right up top.',
           `<div class="chat-page" style="--color:${brand.color};--paper:${brand.bg}">
             ${brand.photos[0]?'<img src="'+brand.photos[0]+'" alt="">':''}
             <div><small>${brand.name}</small><strong>${brand.title}</strong><p>${brand.detail}</p><b>${plan.action} ↗</b></div></div>`);
       case 'google':
         return chat(plan.google,
           'What would they search for before they know your name?', '“'+brand.search.query+'”',
-          'Add this title and description to the landing page we built last week. Here’s how it could look in search.',
+          'I’ll update the page title and description. Here’s how Canyon Air could appear in local search results.',
           `<div class="chat-search"><span><i style="background:${brand.color}">${brand.name[0]}</i>${brand.name}</span><strong>${brand.search.title}</strong><p>${brand.search.offer}</p></div>`);
       case 'followup': {
         const [question,reply] = brand.reply;
         return chat(plan.reply,
           'Sure. What did they ask?', '“'+question+'”',
-          'I’d answer their question first, then give them an easy next step.',
+          'I’ll check their service area and ask what time works before we book the visit.',
           `<div class="chat-sms"><small>Draft reply</small><p>${reply}</p></div>`);
       }
       case 'data': {
@@ -92,16 +92,16 @@
           `<div class="chat-stat${i===best?' best':''}">${window.moArt(brand,results.ids[i])}<span>Ad ${i+1}<strong>$${results.spend/n}</strong></span></div>`).join('');
         const total=amounts.reduce((sum,n)=>sum+n,0);
         const gap=plan.goal-total;
-        return chat('It’s week four. Which of the three ads should I run again?',
+        return chat('It’s week four. Which ad should we run again?',
           'How much did you spend on each ad, and how many '+units+' came from each?',
           `$${results.spend} each. Ad 1 brought in ${amounts[0]} ${units}, Ad 2 brought in ${amounts[1]} and Ad 3 brought in ${amounts[2]}.`,
-          `You’re at ${total} of ${plan.goal} ${plan.target}. For the last ${gap}, I’d run Ad ${best+1} again. It brought in the most ${units} for the same spend.`,
+          `You’re at ${total} of ${plan.goal} ${plan.target}. For the last ${gap}, let’s run Ad ${best+1} again. It brought in the most ${units} for the same spend.`,
           `<div class="chat-stats"><small>Cost per ${results.unit||'booking'} · Sample results</small><div>${comparison}</div>
           <p class="month-test"><b>Keep Ad ${best+1}. Test one new headline.</b>“${plan.test}”</p></div>`);
       }
       case 'competitors': {
         const sites=brand.comparison.sites.map(([name,offer])=>'<tr><th scope="row">'+name+'</th><td>'+offer+'</td><td><span>Unclear</span></td></tr>').join('');
-        return chat('Before we change the ad, can you compare our page with the websites of my three competitors, Breeze, Summit and Peak?',
+        return chat('Can you compare our offer with Breeze, Summit and Peak?',
           'What do customers ask about before they buy?', plan.compare,
           brand.comparison.note,
           `<div class="chat-compare"><table><caption>How three HVAC competitors describe their offers</caption><thead><tr><th scope="col">Competitor</th><th scope="col">Offer</th><th scope="col">Membership required?</th></tr></thead><tbody>${sites}</tbody></table><small>My headline for Canyon Air</small><strong>${brand.comparison.headline}</strong></div>`);
@@ -152,7 +152,7 @@
       google:'Let’s help people find that page when they search on Google.',
       followup:'Let’s draft a reply for the first person who gets in touch.',
       social:'Let’s make a post your customers will want to share with a friend.',
-      competitors:'If you’d like a second opinion on your offer, I can compare three competitors’ sites. That’s an optional $17 extra.',
+      competitors:'Let’s compare three local competitors’ sites and see what we can make clearer in your offer.',
       data:'Let’s check which ad brought in the most customers for your money.',
       mo:'That covers your month. Let’s revisit the plan and decide what to repeat.'
     };
@@ -256,19 +256,22 @@
         if(follow && keys[current]==='mo'){
           const offset=result.getBoundingClientRect().top-log.getBoundingClientRect().top;
           log.scrollTo({top:Math.min(log.scrollHeight-log.clientHeight,log.scrollTop+offset-14),behavior:fast||reduced.matches?'instant':'smooth'});
-        }else if(fast){
-          const offset=result.getBoundingClientRect().top-log.getBoundingClientRect().top;
-          log.scrollTop+=offset-18;
-        }else scrollEnd(true);
+        }else if(!fast)scrollEnd(true);
       }
       if(elapsed>=duration && !complete){
         complete=true;
         input.hidden=true;
         if(current){
           card.hidden=false;
-          if(!fast)animate(card,12,300);
-          follow=true;
-          scrollEnd(!fast);
+          if(fast){
+            // Show the requested example before the suggested next task.
+            follow=false;
+            log.scrollTop+=result.getBoundingClientRect().top-log.getBoundingClientRect().top-18;
+          }else{
+            animate(card,12,300);
+            follow=true;
+            scrollEnd(true);
+          }
           live.textContent=nodes[5].textContent+' '+card.innerText;
         }
       }
@@ -302,8 +305,8 @@
       back.hidden=key==='mo';
       dialog.dataset.agentKey=key;
       list('[data-chat-agent]',dialog).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-      $('#demo-scope').textContent=key==='competitors'?'$17 add-on':key==='google'?'Management separate':'Included in $27';
-      list('.demo-job',dialog).forEach(el=>el.textContent=index?'Week '+weeks[index-1]+' · '+jobs[key]:'Monthly plan');
+      $('#demo-scope').textContent=index?'Week '+weeks[index-1]+' of 4':'Four-week plan';
+      list('.demo-job',dialog).forEach(el=>el.textContent=index?jobs[key]:'Monthly plan');
       live.textContent=jobs[key]+' sample chat';
       result.hidden=card.hidden=true;
       card.replaceChildren();
@@ -393,7 +396,9 @@
     back.addEventListener('click',()=>{
       const previous=keys[current];
       start(0,true);
-      $('[data-plan-agent="'+previous+'"]',result).focus({preventScroll:true});
+      const task=$('[data-plan-agent="'+previous+'"]',result);
+      task.focus({preventScroll:true});
+      task.scrollIntoView({block:'nearest',behavior:'instant'});
     });
     list('[data-platform]',dialog).forEach(b=>b.addEventListener('click',()=>{
       if(dialog.dataset.app===b.dataset.platform)return;
@@ -412,7 +417,6 @@
     log.addEventListener('scroll',()=>{
       if(complete&&current)actions.next.hidden=card.getBoundingClientRect().bottom<=log.getBoundingClientRect().bottom+1;
     });
-    $('[data-buy]',dialog).addEventListener('click',()=>dialog.close());
     function resetChat(){
       cancel();
       active=suggestion='';
