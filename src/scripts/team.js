@@ -30,19 +30,20 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
 
   // Each group switches only its own local example.
-  function bindChoices(group, choiceKey, panelKey) {
+  function bindChoices(group, choiceKey, panelKey, onSelect) {
     const choices = group.querySelectorAll('button');
-    const panels = document.getElementById(choices[0].getAttribute('aria-controls')).children;
+    const target = document.getElementById(choices[0].getAttribute('aria-controls'));
+    const panels = [...target.querySelectorAll('[data-ad-panel],[data-plan]')].filter(panel=>panelKey in panel.dataset);
     for (const choice of choices) {
       choice.addEventListener('click', () => {
-        if (choice.getAttribute('aria-pressed') === 'true') return;
         for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
         for (const panel of panels) panel.hidden = panel.dataset[panelKey] !== choice.dataset[choiceKey];
+        onSelect?.(choice.dataset[choiceKey]);
       });
     }
   }
   bindChoices($('#agent-mo .story-choices'), 'goal', 'plan');
-  bindChoices($('#agent-ads .story-choices'), 'ad', 'adPanel');
+  bindChoices($('#agent-ads .story-choices'), 'ad', 'adPanel', window.moAdStudio($('#ad-preview')));
 
   // A soft highlight passes between Mo and each specialist in turn.
   // Only the artwork moves. The labels and demo buttons keep their positions.

@@ -52,7 +52,11 @@ window.moScene=({target,mount,label,duration,render,change=()=>{},threshold=.42,
  }
  const api={
   sync,button,
-  reset(){paused=reduced;started=manual=completed=false;t=last=0;draw();sync()},
+  reset(options={}){
+    duration=options.duration??duration;
+    loop=options.loop??loop;
+    paused=reduced;started=playing&&!paused;manual=completed=false;t=last=0;draw();sync();
+  },
   seek(ms){
     manual=started=paused=true;
     t=Math.max(0,Math.min(duration,ms));last=0;completed=t===duration;

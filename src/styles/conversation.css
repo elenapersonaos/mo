@@ -278,7 +278,7 @@
 #demo-result{margin:5px 0 0;max-width:100%;min-width:0}
 #demo-result>div:not(.chat-meme){border:1px solid var(--edge);background:white;color:#15191f;overflow:hidden;border-radius:17px}
 .chat-ad{width:min(100%,320px)}
-.chat-ad img{display:block;border-radius:14px;width:min(100%,26svh,254px);height:auto;aspect-ratio:4/5}
+.chat-ad .creative{border-radius:14px;width:min(100%,32svh,254px)}
 .chat-ad figcaption,.chat-meme figcaption{padding-top:9px;font-size:15px;line-height:1.36}
 .chat-meme{max-width:345px;color:#15191f}
 .chat-meme .meme-photo{width:100%}

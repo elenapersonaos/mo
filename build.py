@@ -12,8 +12,8 @@ SETUP_URL = "https://talk.personaos.com/start/team?team=personaos&talk=now"
 SRC = ROOT / "src"
 PUBLIC = ROOT / "public"
 # The hero and the agent sections share the same interactive demos.
-STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "agents")
-SCRIPTS = ("clock", "samples", "art", "conversation", "team")
+STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "agents", "ad-studio")
+SCRIPTS = ("clock", "samples", "art", "conversation", "ad-studio", "team")
 TOKEN = re.compile(r"{{([a-z-]+)}}")
 ASSET = re.compile(r"assets/[\w./-]+\.[a-zA-Z0-9]+")
 TYPE = {

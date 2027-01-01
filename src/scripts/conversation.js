@@ -16,11 +16,11 @@
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
       ad:[
         'Mo, what ads could we run for Thursday tune-ups?',
-        'We can show the price in a photo, make a video walkthrough, explain the steps in a slideshow or reach people searching for AC service. What do callers ask first?',
+        'We can run image ads, a short video, a slideshow or a Google search ad. What do callers ask first?',
         'They ask about the price and what’s included. I want to know which ad gets bookings.',
-        'I’ll start with three image ads on Facebook and Instagram. Each links to Thursday’s booking page. Every week I’ll compare the cost per booking, pause weak ads and test a new headline against the winner.'
+        'I’ll test three summer ads on Facebook and Instagram. They all show the $79 price and link to Thursday’s booking page. Each week I’ll compare the cost per booking and try a new headline against the winner.'
       ],
-      caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
+      caption:'Give the good boy a cool spot on the couch. Book a $79 AC tune-up in Temecula this Thursday. No membership required.',
       page:'Let them pick a Thursday without signing up for a service plan.',
       action:'Request a Thursday tune-up',
       google:'Can people find that page if they search for AC service instead of seeing my ad?',
@@ -29,7 +29,7 @@
       joke:'Dad can hear a window open from two floors away when the AC is on.',
       post:'Here’s a post for Canyon Air. We’ll add a link to Thursday’s openings in the caption.',
       compare:'Even after seeing the price, people ask if they have to join a service plan.',
-      test:'Come home to a warm house. $79 tune-ups this Thursday.',
+      test:'Keep the whole pack cool. $79 AC tune-ups this Thursday.',
       goal:8, target:'tune-ups'
     },
   };
@@ -44,8 +44,9 @@
     return counts.map((bookings,i)=>{
       const winner = i === best;
       return `<tr${winner?' class="ad-winner"':''}>
-        <th scope="row"><span aria-hidden="true">${window.moArt(brand,ids[i])}</span>Ad ${i+1}${winner?' <b>Best</b>':''}</th>
-        <td>${bookings}</td><td>$${spend/bookings}</td>
+        <th scope="row"><span aria-hidden="true">${window.moArt(brand,ids[i])}</span>Ad ${i+1}</th>
+        <td><span class="booking-meter" aria-hidden="true"><i style="width:${100*bookings/counts[best]}%"></i></span>${bookings}</td>
+        <td>$${spend/bookings}</td>
       </tr>`;
     }).join('');
   }
@@ -75,7 +76,7 @@
         return planner(plan);
       case 'ads':
         return chat(...plan.ad,
-          `<figure class="chat-ad"><img src="${brand.ad}" width="384" height="480" alt="${brand.name} · ${brand.title}"><figcaption>${plan.caption}</figcaption></figure>`);
+          `<figure class="chat-ad">${window.moArt(brand,1)}<figcaption>${plan.caption}</figcaption></figure>`);
       case 'social':
         return chat(plan.social,
           'What’s an inside joke your customers would get?', plan.joke,

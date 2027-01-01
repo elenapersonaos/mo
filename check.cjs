@@ -8,8 +8,11 @@ for (const script of scripts) new vm.Script(script);
 const markup = page.slice(page.indexOf('<body')).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '');
 const sections = [...markup.matchAll(/<section class="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)];
 assert.doesNotMatch(markup, /<(nav|footer)\b/);
-assert.doesNotMatch(page, /watch-agents|demo-video|<video\b|agent-demo\.mp4/i);
+assert.doesNotMatch(page, /watch-agents|demo-video|agent-demo\.mp4/i);
+assert.equal([...markup.matchAll(/<video\b/g)].length,1);
 const hero = markup.split('<section class="proposal-hero"')[1].split('</section>')[0];
+assert.doesNotMatch(hero, /<video\b/);
+assert.equal((hero.match(/class="role-badge"/g)||[]).length,7);
 assert.match(hero, /Your marketing,<br>fully <span class="hero-emphasis">AI managed<\/span><span class="mo-dot">\.<\/span>/);
 assert.match(hero, /Built by people from[\s\S]*YouTube[\s\S]*The White House[\s\S]*Google/);
 assert.doesNotMatch(hero, /class="compat"|ChatGPT|Claude/);
@@ -57,7 +60,12 @@ const {moSamples, moArt, moMeme} = context.window;
 assert.deepEqual(Array.from(moSamples, b => b.key).sort(), ['air']);
 assert.doesNotMatch(markup,/demo-business|Change sample business/);
 for (const b of moSamples) {
-  assert.ok(fs.existsSync('public/' + b.ad));
+  assert.equal(new Set(b.posters.map(p=>p.image)).size, 3);
+  for(const [i,poster] of b.posters.entries()){
+    const ad=moArt(b,i);
+    assert.ok(ad.includes(poster.image) && poster.lines.every(line=>ad.includes(line)));
+    for (const layer of ['photo','logo','title','seal','book']) assert.ok(ad.includes('summer-'+layer));
+  }
   assert.ok(b.reply[1] && b.search.query && b.comparison.headline);
   assert.equal(b.comparison.sites.length, 3);
   assert.equal(b.adResults.ids.length, 3);
@@ -116,7 +124,7 @@ console.log('Passed the three monthly goals, matching four-week plans and channe
 const ads = sections[2][0];
 assert.match(ads, /Your Advertising Specialist/);
 assert.match(ads, /href="#brand-facebook"[\s\S]*href="#brand-instagram"/);
-assert.match(ads, /id="ad-preview" aria-live="polite"/);
+assert.match(ads, /id="ad-preview"[\s\S]*class="studio-control"[\s\S]*class="studio-scenes"/);
 const adChoices = [...ads.matchAll(/<button [^>]*data-ad="([^"]+)"[^>]*>/g)];
 const adKeys = adChoices.map(m => m[1]);
 assert.deepEqual(adKeys, ['create','launch','optimize']);
@@ -128,8 +136,24 @@ for (const [i,[tag,key]] of adChoices.entries()) {
   assert.ok(panels[i].startsWith(key + '"' + (i===0?'':' hidden') + '>'));
   assert.ok(panels[i].includes('Sample '));
 }
-for (const format of ['Image ads','Video ads','Slideshows','Search ads']) assert.ok(panels[0].includes(format));
-for (const channel of ['facebook','instagram','youtube','google']) assert.ok(panels[0].includes('href="#brand-'+channel+'"'));
+const formats = ['image','video','slideshow','search'];
+const formatButtons = [...panels[0].matchAll(/<button [^>]*data-format="([^"]+)"[^>]*>/g)];
+assert.deepEqual(formatButtons.map(m=>m[1]),formats);
+assert.deepEqual([...panels[0].matchAll(/data-format-panel="([^"]+)"/g)].map(m=>m[1]),formats);
+for (const [tag,format] of formatButtons) {
+  const initial = format==='image';
+  assert.ok(tag.includes('aria-controls="format-stage"'));
+  assert.ok(tag.includes('aria-pressed="'+initial+'"'));
+  assert.ok(panels[0].includes('data-format-panel="'+format+'"'+(initial?'':' hidden')+'>'));
+}
+for(const [,id] of ads.matchAll(/data-ad-art="(\d+)"/g)){
+  assert.ok(moSamples[0].posters[moSamples[0].adResults.ids[id]]);
+}
+const channels=ads.split('class="ad-channels">')[1].split('</div>')[0];
+assert.deepEqual([...channels.matchAll(/href="#brand-([^"]+)"/g)].map(m=>m[1]),['facebook','instagram','youtube','google','tiktok']);
+assert.deepEqual([...ads.matchAll(/data-spot="([^"]+)"/g)].map(m=>m[1]),['ugc','clay','cartoon']);
+assert.match(panels[0], /<video id="summer-spots" muted playsinline preload="none"[^>]*src="assets\/campaign\/summer-spots\.mp4"/);
+assert.ok(fs.existsSync('public/assets/campaign/summer-spots.mp4'));
 assert.match(panels[1], /Audience[\s\S]*data-ad-spend[\s\S]*booking page/);
 assert.match(panels[2], /Per booking[\s\S]*pause Ad 3[\s\S]*budget to Ad 2[\s\S]*new headline/);
 const air = moSamples[0], {ids, counts, spend} = air.adResults;
@@ -137,10 +161,12 @@ const adRows = story.adResultsRows(air).split('</tr>').filter(Boolean);
 assert.equal(adRows.length, counts.length);
 for (const [i,row] of adRows.entries()) {
   assert.ok(row.includes(moArt(air,ids[i])));
-  assert.ok(row.includes('<td>'+counts[i]+'</td><td>$'+spend/counts[i]+'</td>'));
+  assert.ok(row.includes('class="booking-meter"'));
+  assert.ok(row.includes('</span>'+counts[i]+'</td>') && row.includes('<td>$'+spend/counts[i]+'</td>'));
   assert.equal(row.includes('ad-winner'), counts[i]===Math.max(...counts));
 }
-console.log('Passed the ad format gallery, launch example and sample booking costs.');
+assert.ok(story.example('ads',air).result.includes(moArt(air,1)));
+console.log('Passed the layered ads, four formats, sample launch and booking costs.');
 for(const brand of moSamples){
   for(const key of ['mo',...story.assigned]){
     const sample=story.example(key,brand);

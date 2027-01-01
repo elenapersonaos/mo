@@ -8,9 +8,10 @@
   border-radius:48% 48% 24% 24%;z-index:1;
 }
 .team-stage:has(.team-start:hover) .mo-character{filter:brightness(1.025)}
-/* The planner references SVGs inside these badges. Cloned portraits in
-   the agent sections still display them in color. */
-.team-stage .role-badge{opacity:0}
+/* Each tool badge sits on the lower corner, away from eyes and labels. */
+.team-stage .role-badge{top:calc(8.35cqi + var(--badge-y));width:var(--badge-size,8.5cqi)}
+.team-stage .role-social{--badge-size:10cqi}
+.team-stage .role-google{--badge-x:-7.4cqi}
 .team-stage .role-label{
   left:50%;top:calc(6cqi + var(--drop));letter-spacing:-.033em;
   font-size:clamp(11px,4cqi,17px);
