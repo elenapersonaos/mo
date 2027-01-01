@@ -748,15 +748,14 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 }
 .call-details li{gap:4px;white-space:nowrap}
 .call-details li svg{width:1.12em;height:1.12em;color:#008648}
-.call-policy{margin-top:4px;gap:18px;color:#586371;font-size:clamp(12px,3.2cqi,13px)}
+.call-policy{flex-wrap:wrap;gap:0 10px;margin-top:5px;color:#586371;font-size:clamp(12px,3.1cqi,13px);letter-spacing:-.012em}
+.policy-links{display:inline-flex;align-items:center;gap:6px}
 .call-policy a{
-  position:relative;padding:6px 2px;color:#445162;text-decoration:underline;
+  padding:5px 2px;color:#445162;text-decoration:underline;
   text-underline-offset:.2em;text-decoration-color:#a6b0bc;
 }
-.call-policy a::before{
-  content:"";position:absolute;top:50%;left:-9px;translate:-50% -50%;
-  width:3px;height:3px;background:#9da8b3;border-radius:50%;pointer-events:none;
-}
+.policy-links::after{content:"";width:3px;height:3px;background:#9da8b3;border-radius:50%}
+.policy-links a:last-child{order:1}
 .call-policy a:hover{text-decoration-color:currentColor;color:#15191e}
 @media(max-width:349px){
   .camera-verb{display:none}
@@ -1290,9 +1289,11 @@ Free 15-min call</li>
 No signup</li>
     </ul>
     <p class="call-policy">
-      <span id="call-notice">Audio is recorded</span>
-      <a href="https://personaos.com/terms" aria-label="Terms of Use">Terms</a>
-      <a href="https://personaos.com/privacy" aria-label="Privacy Policy">Privacy</a>
+      <span id="call-notice">We record the call and send you free notes.</span>
+      <span class="policy-links">
+        <a href="https://personaos.com/terms" aria-label="Terms of Use">Terms</a>
+        <a href="https://personaos.com/privacy" aria-label="Privacy Policy">Privacy</a>
+      </span>
     </p>
   </div>
 </div>

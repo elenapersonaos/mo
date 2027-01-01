@@ -15,7 +15,7 @@ assert.ok(details && hero.indexOf('class="call-details"') > hero.indexOf('id="se
 assert.match(hero, /aria-describedby="call-benefits call-notice"/);
 assert.match(details, /id="call-benefits"/);
 assert.match(details.replace(/<[^>]+>/g, ''), /Free 15-min call\s+Camera stays off\s+No signup/);
-assert.match(details, /id="call-notice">Audio is recorded/);
+assert.match(details, /id="call-notice">We record the call and send you free notes\./);
 for (const policy of ['terms', 'privacy']) {
   assert.ok(details.includes('href="https://personaos.com/' + policy + '"'));
 }
