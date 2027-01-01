@@ -15,6 +15,11 @@
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
       ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
+      adIdeas:[
+        {key:'price', note:'I’d try the $79 headline with the warm home photo next.'},
+        {key:'comfort', note:'I’d run this one again. It got the most bookings on the same budget.'},
+        {key:'details', note:'I’d save the checklist for the booking page and keep the ad simple.'}
+      ],
       caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
       page:'Let them pick a Thursday without signing up for a service plan.',
       action:'Request a Thursday tune-up',
@@ -32,6 +37,27 @@
   const assigned = ['ads','pages','google','followup','social','competitors','data'];
   const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors','Ad results'];
   const weeks = [1,1,2,2,3,3,4];
+  // Use the same ad order, artwork and results as the Data agent.
+  function adPanels(brand, selected) {
+    const {ids, counts, spend} = brand.adResults;
+    return plans[brand.key].adIdeas.map(({key,note},i)=>{
+      const bookings=counts[i];
+      return `<div data-ad-panel="${key}"${key===selected?'':' hidden'}>
+        <div class="ad-comparison">
+          ${window.moArt(brand,ids[i])}
+          <div class="ad-numbers">
+            <b>Ad ${i+1} · <span>${key}</span></b>
+            <strong>${bookings} booking${bookings===1?'':'s'}</strong>
+            <dl>
+              <div><dt>Ad spend</dt><dd>$${spend}</dd></div>
+              <div><dt>Per booking</dt><dd>$${spend/bookings}</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“${note}”</p>
+      </div>`;
+    }).join('');
+  }
   function taskCard(plan,key) {
     const i=assigned.indexOf(key);
     return `<button type="button" data-plan-agent="${key}">
@@ -130,7 +156,7 @@
     const actions = Object.fromEntries(list('[data-demo-action]',dialog).map(b=>[b.dataset.demoAction,b]));
     const brand=window.moSamples.find(sample=>sample.key==='air');
     // Show the campaign's actual artwork before visitors open a conversation.
-    $('.story-ads').innerHTML=brand.adResults.ids.map(i=>window.moArt(brand,i)).join('');
+    $('#ad-preview').innerHTML=adPanels(brand,$('[data-ad][aria-pressed="true"]').dataset.ad);
     $('.story-social').innerHTML=window.moMeme(brand);
     const storageKey='mo:monthly-chat:v2';
     let progress={};

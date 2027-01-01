@@ -3,14 +3,14 @@
     <div class="story-copy">
       <div class="story-who">
         <span class="guide-icon" aria-hidden="true" data-portrait="mo"></span>
-        <strong class="mo-profile">
+        <strong class="story-profile">
           <span>Mo<span class="mo-dot">.</span></span>
-          <span class="mo-role">Your Chief Marketing Officer</span>
+          <span class="story-role">Your Chief Marketing Officer</span>
         </strong>
       </div>
       <h2 id="mo-job">How do you want to get customers?</h2>
       <p>Choose a goal. Mo builds your monthly plan and manages all seven AI agents to help you reach it.</p>
-      <div class="goal-choices" role="group" aria-label="Choose a goal to see a sample marketing plan">
+      <div class="story-choices" role="group" aria-label="Choose a goal to see a sample marketing plan">
         <button type="button" data-goal="visits" aria-pressed="false" aria-controls="monthly-plan">
           {{visits}}<span>In-person<br>visits</span>{{check}}
         </button>
@@ -70,16 +70,37 @@
 
   <section class="agent-story" id="agent-ads" aria-labelledby="ads-job">
     <div class="story-copy">
-      <h2 id="ads-job">
-        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="ads"></span>Ads agent</span>
-        Creates and tests ads.
-      </h2>
-      <p>We try different images and headlines on Facebook and Instagram to see which ads bring in more bookings.</p>
-      <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See how we test ads {{arrow}}</button>
+      <div class="story-who">
+        <span class="guide-icon" aria-hidden="true" data-portrait="ads"></span>
+        <strong class="story-profile">
+          <span>Ads<span class="mo-dot">.</span></span>
+          <span class="story-role">Your Advertising Specialist</span>
+        </strong>
+      </div>
+      <h2 id="ads-job">Which ad gets the most bookings?</h2>
+      <p>Your agent tests photos and headlines on Facebook and Instagram. Pick an ad to see the results.</p>
+      <div class="story-choices" role="group" aria-label="Choose what the sample ad highlights">
+        <button type="button" data-ad="price" aria-pressed="false" aria-controls="ad-preview">
+          {{ad-price}}<span>Price</span>{{check}}
+        </button>
+        <button type="button" data-ad="comfort" aria-pressed="true" aria-controls="ad-preview">
+          {{ad-comfort}}<span>Comfort</span>{{check}}
+        </button>
+        <button type="button" data-ad="details" aria-pressed="false" aria-controls="ad-preview">
+          {{ad-details}}<span>Details</span>{{check}}
+        </button>
+      </div>
     </div>
     <div class="story-example">
-      <div class="story-ads" role="img" aria-label="Three sample Canyon Air ads feature the $79 price, a warm home and what’s included in a tune-up."></div>
+      <div class="story-ads">
+        <div class="ad-heading">
+          <small>Canyon Air · Sample results</small>
+          {{facebook}}{{instagram}}
+        </div>
+        <div id="ad-preview" aria-live="polite" aria-atomic="true"></div>
+      </div>
     </div>
+    <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See how we created these ads {{arrow}}</button>
   </section>
 
   <section class="agent-story" id="agent-pages" aria-labelledby="pages-job">

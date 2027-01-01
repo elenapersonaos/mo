@@ -15,22 +15,26 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
     return portrait;
   }
+  window.moConversation(members,portraitFor);
   for (const icon of document.querySelectorAll('[data-portrait]')) {
     const member = members.find(button => button.dataset.agent === icon.dataset.portrait);
     icon.append(portraitFor(member));
   }
-  window.moConversation(members,portraitFor);
 
-  // Goal choices only switch the local four-week example.
-  const choices = [...document.querySelectorAll('.goal-choices button')];
-  const plans = document.querySelectorAll('#monthly-plan [data-plan]');
-  for (const choice of choices) {
-    choice.addEventListener('click', () => {
-      if (choice.getAttribute('aria-pressed') === 'true') return;
-      for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
-      for (const plan of plans) plan.hidden = plan.dataset.plan !== choice.dataset.goal;
-    });
+  // Each group switches only its own local example.
+  function bindChoices(group, choiceKey, panelKey) {
+    const choices = group.querySelectorAll('button');
+    const panels = document.getElementById(choices[0].getAttribute('aria-controls')).children;
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        if (choice.getAttribute('aria-pressed') === 'true') return;
+        for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+        for (const panel of panels) panel.hidden = panel.dataset[panelKey] !== choice.dataset[choiceKey];
+      });
+    }
   }
+  bindChoices($('#agent-mo .story-choices'), 'goal', 'plan');
+  bindChoices($('#agent-ads .story-choices'), 'ad', 'adPanel');
 
   // A soft highlight passes between Mo and each specialist in turn.
   // Only the artwork moves. The labels and demo buttons keep their positions.

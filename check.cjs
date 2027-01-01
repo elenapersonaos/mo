@@ -73,7 +73,7 @@ assert.match(markup, /monthly price/);
 console.log('Passed managed-service links, hero, call details, eight agents and Canyon Air HVAC.');
 
 const storyContext={window:{moMeme,moArt}};
-vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks};window.moConversation ='),storyContext);
+vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks,adPanels};window.moConversation ='),storyContext);
 const story=storyContext.window.story;
 const storyKeys = ['mo', ...story.assigned];
 assert.deepEqual([...storyKeys].sort(), agents);
@@ -109,6 +109,28 @@ for (const brand of ['google','facebook','instagram']) {
   assert.ok(planner.includes('href="#brand-' + brand + '"'));
 }
 console.log('Passed the three monthly goals, matching four-week plans and channel logos.');
+const ads = sections[2][0];
+assert.match(ads, /Your Advertising Specialist/);
+assert.match(ads, /href="#brand-facebook"[\s\S]*href="#brand-instagram"/);
+assert.match(ads, /id="ad-preview" aria-live="polite"/);
+const adChoices = [...ads.matchAll(/<button [^>]*data-ad="([^"]+)"[^>]*>/g)];
+const adKeys = adChoices.map(m => m[1]);
+assert.deepEqual(adKeys, ['price','comfort','details']);
+assert.equal(adChoices.filter(([tag]) => tag.includes('aria-pressed="true"')).length, 1);
+const air = moSamples[0], {ids, counts, spend} = air.adResults;
+for (const [tag, key] of adChoices) {
+  assert.ok(tag.includes('aria-controls="ad-preview"'));
+  const panels = story.adPanels(air,key).split('<div data-ad-panel="').slice(1);
+  assert.equal(panels.length, adKeys.length);
+  for (const [i,panel] of panels.entries()) {
+    assert.ok(panel.startsWith(adKeys[i]+'"'+(key===adKeys[i]?'':' hidden')+'>'));
+    assert.ok(panel.includes(moArt(air,ids[i])));
+    assert.ok(panel.includes('<strong>'+counts[i]+' booking'+(counts[i]===1?'':'s')+'</strong>'));
+    assert.ok(panel.includes('<dd>$'+spend+'</dd>'));
+    assert.ok(panel.includes('Per booking</dt><dd>$'+spend/counts[i]+'</dd>'));
+  }
+}
+console.log('Passed the Ads selector, three campaign previews and booking costs.');
 for(const brand of moSamples){
   for(const key of ['mo',...story.assigned]){
     const sample=story.example(key,brand);

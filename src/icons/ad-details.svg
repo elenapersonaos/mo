@@ -1,0 +1,20 @@
+<svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="checklist-board" x2=".4" y2="1"><stop stop-color="#c8aeff"/><stop offset=".5" stop-color="#9260ff"/><stop offset="1" stop-color="#5828ec"/></linearGradient>
+    <linearGradient id="checklist-clip" x2="0" y2="1"><stop stop-color="#eef3ff"/><stop offset=".48" stop-color="#c4d1f2"/><stop offset="1" stop-color="#899dc4"/></linearGradient>
+    <radialGradient id="checklist-badge" cx=".32" cy=".06" r="1"><stop stop-color="#8dffba"/><stop offset=".42" stop-color="#23e477"/><stop offset="1" stop-color="#00a95d"/></radialGradient>
+  </defs>
+  <g transform="rotate(-8 44 43)">
+    <rect x="16" y="10" width="56" height="64" rx="8" fill="#481db9"/>
+    <rect x="15" y="7" width="56" height="64" rx="8" fill="url(#checklist-board)" stroke="#b89bff"/>
+    <rect x="21" y="13" width="44" height="51" rx="4" fill="#feffff"/>
+    <rect x="29" y="8" width="28" height="10" rx="3" fill="#5c64a0"/>
+    <rect x="29" y="6" width="28" height="10" rx="3" fill="url(#checklist-clip)"/>
+    <circle cx="43" cy="7" r="5" fill="url(#checklist-clip)"/><circle cx="43" cy="7" r="2" fill="#6979a6"/>
+    <path d="m27 28 3 3 5-6m-8 16 3 3 5-6m-8 16 3 3 5-6" stroke="#834cff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M41 28h16M41 41h16M41 54h12" stroke="#a9b8d5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="71" cy="60" r="18" fill="#068648"/>
+  <circle cx="71" cy="58" r="18" fill="url(#checklist-badge)" stroke="#c2ffdd"/>
+  <path d="m62 58 6 6 12-13" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -26,6 +26,8 @@ Serve `public/` for the hosted version. For an offline preview, open `preview.ht
 
 Mo’s three goal buttons switch between local sample plans for a café, a cleaning business and Canyon Air. Match each button’s `data-goal` with its `data-plan` in `src/sections/agents.html`. Each plan has four weeks. The buttons do not collect or send any information. The full conversation uses Canyon Air’s appointment goal.
 
+The Ads section compares price, comfort and service details for Canyon Air. The `data-ad` keys in `src/sections/agents.html` match the `adIdeas` entries in `src/scripts/conversation.js`. Keep them in the same order as the Data agent’s `adResults` in `src/scripts/samples.js`, which supply the artwork order, ad spend and bookings.
+
 The scrolling sections between the hero and the FAQ live in `src/sections/agents.html` and `src/styles/agents.css`. They follow Mo’s plan in order. Each `data-portrait` reuses the hero character and its `data-agent-demo` button opens the corresponding sample conversation. Keep the example copy in sync with the campaign in `src/scripts/samples.js` and `src/scripts/conversation.js`.
 
 The animation uses `src/scripts/team.js`, `src/sections/team.html` and `src/styles/handoffs.css`. A subtle line connects Mo to each specialist in turn. Tapping a character opens its example conversation. The animation pauses when a dialog is open or the team is out of view and stays still when visitors request reduced motion.

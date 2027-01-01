@@ -20,12 +20,12 @@
   display:flex;align-items:center;margin:0 0 12px;
   font-size:clamp(20px,2.05vw,25px);letter-spacing:-.045em;
 }
-#agent-mo .story-who{margin-bottom:clamp(9px,2.3cqi,15px)}
-.mo-profile{
+:is(#agent-mo,#agent-ads) .story-who{margin-bottom:clamp(9px,2.3cqi,15px)}
+.story-profile{
   display:grid;gap:5px;text-align:left;color:#101114;
   font-size:clamp(32px,3.3vw,42px);line-height:1;letter-spacing:-.102em;
 }
-.mo-role{font-size:clamp(14px,4.1cqi,19px);line-height:1.17;letter-spacing:-.026em;color:#245ac0}
+.story-role{font-size:clamp(14px,4.1cqi,19px);line-height:1.17;letter-spacing:-.026em;color:#245ac0}
 .mo-dot{color:#1264f6}
 .story-who .guide-icon{width:clamp(78px,8.3vw,104px);margin:0 9px 0 -7px}
 .story-copy p{
@@ -55,31 +55,34 @@
 
 /* Keep all three outcomes visible while the sample month changes. */
 #agent-mo{--glow:#c8d9ff}
-#agent-mo .story-copy{container-type:inline-size;align-self:end}
+:is(#agent-mo,#agent-ads) .story-copy{container-type:inline-size;align-self:end}
 #agent-mo .story-example{grid-area:1/2/3/3}
-#agent-mo .jump{align-self:start}
-.goal-choices{
+#agent-ads .story-example{grid-area:1/1/3/2}
+#agent-ads .story-profile{letter-spacing:-.062em}
+#agent-ads .jump{grid-column:2}
+:is(#agent-mo,#agent-ads) .jump{align-self:start}
+.story-choices{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqi;margin-top:5cqi;
 }
-.goal-choices button{
+.story-choices button{
   display:grid;position:relative;justify-items:center;align-content:center;gap:1.8cqi;
   color:#1d2637;background:white;border:1px solid #dce2ed;border-radius:4cqi;
   padding:3.5cqi .3cqi 3cqi;box-shadow:0 1cqi 2cqi #193b6610;
   font-size:clamp(12px,3.78cqi,17px);line-height:1.15;letter-spacing:-.035em;font-weight:700;
   transition:background .2s,border-color .2s,box-shadow .2s;
 }
-.goal-choices button:hover{border-color:#79abff}
-.goal-choices [aria-pressed=true]{
+.story-choices button:hover{border-color:#79abff}
+.story-choices [aria-pressed=true]{
   border-color:#1669fa;color:#064bc8;background:linear-gradient(#f7fbff,#eaf2ff);
   box-shadow:0 0 0 1px #1669fa,0 1.35cqi 3.5cqi #005cff1c;
 }
 .goal-art{display:block;width:55%;filter:drop-shadow(0 .65cqi .72cqi #12264a26)}
-.goal-choices button>svg:last-child{
+.story-choices button>svg:last-child{
   position:absolute;top:.7cqi;right:.7cqi;width:clamp(18px,5.8cqi,26px);height:auto;
   background:#1469fc;border:2px solid white;border-radius:50%;padding:.6cqi;color:white;
   visibility:hidden;
 }
-.goal-choices [aria-pressed=true]>svg:last-child{visibility:visible}
+.story-choices [aria-pressed=true]>svg:last-child{visibility:visible}
 #agent-mo .story-plan{width:100%;overflow:hidden;text-align:left}
 .plan-goal{
   position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
@@ -97,19 +100,43 @@
 .story-plan b{color:#485777;white-space:nowrap;font-size:.94em}
 .story-plan .plan-icon{display:block;width:100%}
 @media(prefers-reduced-motion:no-preference){
-  .story-plan [data-plan]:not([hidden]){animation:show-plan .26s var(--curve)}
+  :is(.story-plan [data-plan],.story-ads [data-ad-panel]):not([hidden]){animation:show-plan .26s var(--curve)}
   @keyframes show-plan{from{opacity:.55;transform:translateY(5px)}}
 }
 
-/* The same three ad designs and social post appear in the chat demos. */
-.story-example .story-ads{width:100%;display:grid;place-items:center;aspect-ratio:1.58}
-.story-ads .creative{
-  grid-area:1/1;width:41%;border-radius:2.7cqi;
-  box-shadow:0 2cqi 5cqi #1e152234,0 0 0 .65cqi white;
+/* Match the artwork to its booking results at the same spend. */
+.story-example .story-ads{
+  width:100%;overflow:hidden;text-align:left;background:white;
+  border-radius:4.4cqi;box-shadow:var(--shadow);
 }
-.story-ads .creative:first-child{translate:-63% 2%;rotate:-9deg}
-.story-ads .creative:nth-child(2){z-index:1;width:45%;translate:0 -4%}
-.story-ads .creative:last-child{translate:63% 2%;rotate:9deg}
+.ad-heading{
+  display:flex;align-items:center;gap:1.7cqi;padding:2.7cqi 4.8cqi;
+  border-bottom:1px solid #e8edf5;
+}
+.ad-heading small{margin-right:auto;color:#475775;font-weight:700}
+.ad-heading .plan-icon{width:5.4cqi}
+.ad-comparison{
+  display:grid;grid-template-columns:41% 1fr;align-items:center;
+  gap:5cqi;padding:3.4cqi 4.8cqi;
+}
+.ad-comparison .creative{border-radius:2.5cqi;box-shadow:0 1cqi 2.5cqi #1121371c}
+.ad-numbers b{font-size:.9em;color:#475775}
+.ad-numbers b span{text-transform:capitalize}
+.ad-numbers strong{font-size:6.3cqi;line-height:1.1;margin-top:.15em}
+.ad-numbers dl{margin:3.6cqi 0 0;color:#49556b;font-size:clamp(12px,3.65cqi,17px)}
+.ad-numbers dl div{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-block:2.1cqi;border-top:1px solid #e3e9f2;
+}
+.ad-numbers dd{margin:0;font-weight:700;color:#121722}
+.ad-numbers dl div:last-child{padding-bottom:0}
+.ad-advice{
+  display:flex;align-items:center;gap:2cqi;padding:2.1cqi 4.8cqi 2.1cqi 3.4cqi;
+  color:#334362;font-size:clamp(12px,3.7cqi,17px);line-height:1.36;
+  background:#f4f8ff;text-wrap:pretty;
+}
+.ad-advice .guide-icon{width:11.4cqi}
+
 .story-example .story-social{max-width:none;width:76%}
 .story-social figure{box-shadow:var(--shadow)}
 .story-social figcaption{font-size:1em}
@@ -172,14 +199,15 @@
   .story-who .guide-icon{width:clamp(64px,20vw,94px);margin-left:0}
   .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
   .agent-story .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
-  #agent-mo{row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
-  #agent-mo .guide-icon{width:clamp(58px,18vw,81px)}
-  #agent-mo .story-copy p{margin-top:11px}
-  .goal-choices{margin-top:clamp(16px,4.5cqi,19px)}
-  .goal-choices button{padding-block:3cqi 2.7cqi}
+  :is(#agent-mo,#agent-ads){row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
+  #agent-ads{row-gap:clamp(14px,3.4vw,16px);padding-block:16px}
+  :is(#agent-mo,#agent-ads) .story-who .guide-icon{width:clamp(58px,18vw,81px)}
+  :is(#agent-mo,#agent-ads) .story-copy p{margin-top:11px}
+  .story-choices{margin-top:clamp(16px,4.5cqi,19px)}
+  .story-choices button{padding-block:3cqi 2.7cqi}
   .story-plan li{min-height:clamp(35px,12cqi,49px)}
-  #agent-mo .story-example{grid-area:auto}
-  #agent-mo .jump{margin-top:-9px}
+  :is(#agent-mo,#agent-ads) .story-example,#agent-ads .jump{grid-area:auto}
+  :is(#agent-mo,#agent-ads) .jump{margin-top:-9px}
   .story-example{min-height:0}
   .story-example::before{inset:-2% 0}
   .story-example>div{width:96%;font-size:clamp(13px,4cqi,17px)}
