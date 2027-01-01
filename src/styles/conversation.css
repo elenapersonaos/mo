@@ -46,7 +46,7 @@
 }
 .mo-builders{
   width:min(94%,432px);margin:0;border-top:1px solid #e9edf4;padding-top:20px;
-  font-size:clamp(12px,3.68cqi,15px);line-height:1;color:#475369;
+  font-size:clamp(12px,3.68cqi,15px);line-height:1;color:#0f0f0f;
 }
 .builder-credit{
   display:block;color:#657187;text-transform:uppercase;font-size:10.25px;
@@ -56,14 +56,12 @@
 .builder-names{margin-top:10px;gap:clamp(16px,5.7cqi,30px)}
 .builder-names svg{display:block;flex:none}
 .builder-house{
-  gap:.4em;white-space:nowrap;
+  gap:.4em;white-space:nowrap;color:#19355a;
   font:700 .89em/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.04em;
 }
 .builder-names .youtube-mark{width:4.85em}
 .builder-names .house-mark{width:2em}
-.builder-names .youtube-mark>path:first-child,.builder-names .house-mark{fill:currentColor}
 .builder-names .google-mark{width:4.45em;transform:translateY(.1em)}
-.builder-names .google-mark>*{stroke:currentColor}
 .call-details{width:100%;line-height:1.35}
 .call-details ul,.call-details li,.call-policy{display:flex;align-items:center;justify-content:center}
 .call-details ul{
