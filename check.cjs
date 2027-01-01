@@ -10,6 +10,8 @@ assert.equal((markup.match(/<section\b/g) || []).length, 2);
 assert.doesNotMatch(markup, /<(nav|footer)\b/);
 assert.doesNotMatch(page, /watch-agents|demo-video|<video\b|agent-demo\.mp4/i);
 const hero = markup.split('<section class="proposal-hero"')[1].split('</section>')[0];
+assert.match(hero, /Your marketing, <em>fully managed\.<\/em>/);
+assert.doesNotMatch(hero, /class="compat"|ChatGPT|Claude/);
 const details = hero.split('class="call-details"')[1];
 assert.ok(details && hero.indexOf('class="call-details"') > hero.indexOf('id="setup-mo"'));
 assert.match(hero, /aria-describedby="call-benefits call-notice"/);
@@ -27,7 +29,7 @@ assert.doesNotMatch(markup, /class="team-player"/);
 const setupURL = 'https://talk.personaos.com/start/team?team=personaos&talk=now';
 const callLinks = [...markup.matchAll(/<a\b[^>]*href="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .filter(([, href]) => href.replaceAll('&amp;', '&') === setupURL);
-assert.ok(callLinks.some(([a]) => a.includes('class="head-cta"') && a.includes('Start a setup call')));
+assert.ok(callLinks.some(([a]) => a.includes('class="head-cta"') && a.includes('Call our team')));
 assert.ok(callLinks.some(([a]) => a.includes('id="setup-mo"') && a.includes('Set up my AI now') && a.includes('live call')));
 assert.ok(callLinks.some(([a]) => markup.split('id="agent-preview"')[1].split('</dialog>')[0].includes(a)));
 for (const [link] of callLinks) assert.doesNotMatch(link, /data-buy|moCart|disabled/);
