@@ -129,6 +129,9 @@
     const nodes = ['#demo-question','#demo-clarify','#demo-details','#demo-answer','#demo-whats-next','#demo-suggestion'].map(s=>$(s));
     const actions = Object.fromEntries(list('[data-demo-action]',dialog).map(b=>[b.dataset.demoAction,b]));
     const brand=window.moSamples.find(sample=>sample.key==='air');
+    // Show the campaign's actual artwork before visitors open a conversation.
+    $('.story-ads').innerHTML=brand.adResults.ids.map(i=>window.moArt(brand,i)).join('');
+    $('.story-social').innerHTML=window.moMeme(brand);
     const storageKey='mo:monthly-chat:v2';
     let progress={};
     try {
@@ -393,6 +396,10 @@
       tab.addEventListener('click',()=>start(index));
       $('.demo-tabs',dialog).append(tab);
     });
+    for(const button of list('[data-agent-demo]')){
+      const index=keys.indexOf(button.dataset.agentDemo);
+      button.addEventListener('click',()=>open(index));
+    }
     messages.addEventListener('click',event=>{
       const task=event.target.closest('[data-plan-agent]');
       if(!task)return;

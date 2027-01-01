@@ -1103,6 +1103,141 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .chat-compare tbody th{font-weight:700;color:#161b24}
 
 .faq-call{margin:28px auto 0;min-height:50px;font-size:17px;padding-inline:26px}
+
+/* One job and one sample from the same campaign per section. */
+.agent-stories{border-top:1px solid #e7ecf5}
+.agent-story{
+  --glow:#d7c6ff;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:7%;
+  width:min(89%,1080px);margin:auto;padding-block:clamp(48px,5.2vw,78px);
+}
+.agent-story+.agent-story{border-top:1px solid #e4e8ef}
+#agent-ads{--glow:#ffd9bd}
+#agent-pages{--glow:#d8c5ff}
+#agent-google{--glow:#ffe493}
+#agent-followup{--glow:#abf5cc}
+#agent-social{--glow:#ffc3e3}
+#agent-competitors{--glow:#a6eee7}
+#agent-data{--glow:#bbdfff}
+.agent-story:nth-child(even) .story-copy{grid-area:1/2}
+.story-copy,.story-example{min-width:0}
+.story-copy h2{color:#101114;font-size:clamp(36px,4.25vw,54px);letter-spacing:-.056em;line-height:1.045}
+.story-who{
+  display:flex;align-items:center;margin:0 0 12px;
+  font-size:clamp(20px,2.05vw,25px);letter-spacing:-.045em;
+}
+#agent-mo .story-who{font-size:clamp(32px,3.3vw,42px);letter-spacing:-.102em}
+.mo-dot{color:#1264f6}
+.story-who .guide-icon{width:clamp(78px,8.3vw,104px);margin:0 9px 0 -7px}
+.story-copy p{
+  max-width:41ch;color:#414b5e;font-size:clamp(17px,1.65vw,20px);
+  margin-top:17px;line-height:1.48;letter-spacing:-.018em;
+}
+.story-copy .jump{min-height:44px;margin-top:12px;font-size:clamp(16px,1.5vw,18px);text-align:left}
+.story-copy .jump:hover{color:#0347b6}
+.story-example{
+  position:relative;isolation:isolate;container-type:inline-size;display:grid;
+  place-items:center;min-height:clamp(285px,28vw,354px);
+  --shadow:0 1.4cqi 4.5cqi #20264910,0 .3cqi .8cqi #20264909,0 0 0 1px #24295a0b;
+}
+.story-example::before{
+  content:"";position:absolute;z-index:-1;inset:3% 0;
+  background:var(--glow);border-radius:45%;filter:blur(7cqi);opacity:.65;
+}
+.story-example>div{
+  width:89%;font-size:clamp(13px,3.65cqi,18px);line-height:1.3;letter-spacing:-.018em;
+}
+.story-plan,.story-site,.story-listing,.story-query,.story-comparison,.story-report{
+  background:white;box-shadow:var(--shadow);border-radius:4.4cqi;
+}
+.story-plan,.story-comparison,.story-report{padding:5.4cqi}
+.story-example small{display:block;font-size:.86em;letter-spacing:-.012em;color:#5b6679}
+.story-example strong{display:block;font-size:1.36em;line-height:1.17;letter-spacing:-.046em;margin-top:.22em}
+.plan-goal{display:flex;align-items:center;gap:3cqi}
+.plan-goal strong{text-wrap:balance}
+.plan-goal svg{color:#5b3bce;width:9cqi;flex:none}
+.story-plan ol{margin:4cqi 0 0;padding:0;list-style:none;font-size:.92em}
+.story-plan li{display:flex;align-items:baseline;gap:3cqi;border-top:1px solid #eceef5;padding-block:2.6cqi}
+.story-plan li:last-child{padding-bottom:0}
+.story-plan b{color:#5d3cbd;flex:none}
+
+/* The same three ad designs and social post appear in the chat demos. */
+.story-example .story-ads{width:100%;display:grid;place-items:center;aspect-ratio:1.58}
+.story-ads .creative{
+  grid-area:1/1;width:41%;border-radius:2.7cqi;
+  box-shadow:0 2cqi 5cqi #1e152234,0 0 0 .65cqi white;
+}
+.story-ads .creative:first-child{translate:-63% 2%;rotate:-9deg}
+.story-ads .creative:nth-child(2){z-index:1;width:45%;translate:0 -4%}
+.story-ads .creative:last-child{translate:63% 2%;rotate:9deg}
+.story-example .story-social{max-width:none;width:76%}
+.story-social figure{box-shadow:var(--shadow)}
+.story-social figcaption{font-size:1em}
+
+/* Sample booking page and local search result. */
+.story-example .story-site{width:95%;overflow:hidden}
+.site-chrome{
+  position:relative;padding:2.4cqi 0;color:#505866;
+  font-size:.82em;text-align:center;letter-spacing:-.01em;
+}
+.site-chrome i{
+  position:absolute;top:50%;left:4cqi;translate:0 -50%;width:1.65cqi;aspect-ratio:1;
+  border-radius:50%;background:#ff8077;box-shadow:2.65cqi 0 #ffc851,5.3cqi 0 #59ce84;
+}
+.site-offer{
+  display:grid;grid-template-columns:55% 45%;align-items:center;
+  background:#ffc568;color:#073c30;
+}
+.site-offer>div{padding:6cqi 0 6cqi 5cqi}
+.site-offer b{font-size:.95em;letter-spacing:-.05em}
+.site-offer strong{font-size:8cqi;letter-spacing:-.06em;line-height:.96;margin:3cqi 0 2cqi}
+.site-offer p{font-size:.91em}
+.site-offer span{display:flex;align-items:center;gap:.5em;width:fit-content;margin-top:4cqi;padding:2.5cqi 3.4cqi;border-radius:99px;background:#073c30;color:white;font-size:3.2cqi;font-weight:700}
+.site-offer img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:30% 50%}
+.story-query{display:flex;align-items:center;gap:2.7cqi;padding:3cqi 4.8cqi;border-radius:99px}
+.story-query svg{width:1.15em;color:#576477}
+.story-listing{margin-top:3cqi;padding:4.8cqi}
+.story-listing small{display:flex;align-items:center;gap:.7em}
+.story-listing small b{display:grid;place-items:center;width:1.9em;aspect-ratio:1;border-radius:50%;background:#073c30;color:#ffc568}
+.story-listing strong{font-weight:400;color:#1925a1;letter-spacing:-.033em;margin:.5em 0 .25em}
+.story-listing p{color:#474e57;font-size:.92em;line-height:1.42}
+
+/* Text exchange, competitor research and booking costs. */
+.story-example .story-texts{display:grid;gap:2.1cqi}
+.story-texts small{text-align:center;margin-bottom:1.2cqi;color:#3b594f}
+.story-texts p{
+  justify-self:start;max-width:82%;border-radius:4.6cqi 4.6cqi 4.6cqi 1cqi;
+  padding:2.6cqi 3.8cqi;background:white;box-shadow:var(--shadow);
+}
+.story-texts p:nth-of-type(even){justify-self:end;background:#076adf;color:white;border-radius:4.6cqi 4.6cqi 1cqi 4.6cqi}
+.story-comparison strong,.story-report strong{margin-bottom:4cqi}
+.story-comparison div{display:flex;align-items:center;justify-content:space-between;padding:3cqi 0;border-top:1px solid #e5eaed}
+.story-comparison b{color:#58606c}
+.story-comparison div+div b,.story-report p{display:flex;align-items:center;gap:1.1cqi;color:#087345}
+.story-comparison p{font-weight:700;letter-spacing:-.03em;margin:1.5cqi -1cqi -1cqi;padding:3.4cqi;background:#e2f9f4;color:#04594d;border-radius:2.5cqi;text-wrap:balance}
+.story-report div{display:grid;grid-template-columns:2.6em 1fr 3em;gap:2cqi;align-items:center;margin:2.8cqi 0}
+.story-report b{text-align:right}
+.story-report i{background:#b1d5ff;border-radius:0 .25em .25em 0;height:1.1em}
+.report-best{font-weight:700;color:#055bd5}
+.report-best i{background:#0867f4}
+.story-report p{border-top:1px solid #e5eaed;margin-top:4.5cqi;padding-top:3.6cqi;font-weight:700;font-size:.93em}
+.story-example :is(.story-report,.story-comparison) svg{width:1.13em;height:auto;flex:none}
+
+@media(max-width:799px){
+  .agent-story{grid-template-columns:1fr;width:min(89%,460px);padding:clamp(30px,8vw,48px) 0 clamp(44px,11vw,62px);row-gap:22px}
+  .agent-story:nth-child(even) .story-copy{grid-area:auto}
+  .story-copy{text-align:center}
+  .story-copy h2{font-size:clamp(30px,8.6vw,42px);line-height:1.06}
+  .story-who{justify-content:center;font-size:clamp(16px,5vw,22px);margin:0 0 7px}
+  .story-who .guide-icon{width:clamp(64px,20vw,94px);margin-left:0}
+  .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
+  .story-copy .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
+  .story-example{min-height:0}
+  .story-example::before{inset:-2% 0}
+  .story-example>div{width:96%;font-size:clamp(13px,4cqi,17px)}
+  .story-example .story-social{width:88%}
+  .story-example .story-site{width:98%}
+}
 </style>
 </head><body id="top">
 <div id="front-page">
@@ -1342,6 +1477,175 @@ No signup</li>
 </div>
 </div>
 </section>
+<div class="agent-stories">
+  <section class="agent-story" id="agent-mo" aria-labelledby="mo-job">
+    <div class="story-copy">
+      <h2 id="mo-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="mo"></span>Mo<span class="mo-dot">.</span></span>
+        Plans your month.
+      </h2>
+      <p>Tell us how many jobs you want to book. Mo breaks that goal into weekly tasks and assigns them to the team.</p>
+      <button class="jump" type="button" data-agent-demo="mo" aria-haspopup="dialog" aria-controls="agent-preview">See Mo’s plan <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-plan">
+        <div class="plan-goal">
+          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6">
+            <rect x="4" y="7" width="32" height="29" rx="7"/><path d="M12 4v6m16-6v6M5 16h30m-21 9 4 4 8-8"/>
+          </svg>
+          <div><small>Canyon Air · Sample plan</small><strong>Book 8 Thursday tune‑ups</strong></div>
+        </div>
+        <ol>
+          <li><b>Week 1</b>Launch ads and a booking page</li>
+          <li><b>Week 2</b>Update page titles and text leads</li>
+          <li><b>Week 3</b>Share a post and compare offers</li>
+          <li><b>Week 4</b>Run the best ad again</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-ads" aria-labelledby="ads-job">
+    <div class="story-copy">
+      <h2 id="ads-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="ads"></span>Ads agent</span>
+        Creates and tests ads.
+      </h2>
+      <p>We try different images and headlines on Facebook and Instagram to see which ads bring in more bookings.</p>
+      <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See how we test ads <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-ads" role="img" aria-label="Three sample Canyon Air ads feature the $79 price, a warm home and what’s included in a tune-up."></div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-pages" aria-labelledby="pages-job">
+    <div class="story-copy">
+      <h2 id="pages-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="pages"></span>Pages agent</span>
+        Builds your booking page.
+      </h2>
+      <p>When people click your ad, they can see what’s included and request a time on the same page.</p>
+      <button class="jump" type="button" data-agent-demo="pages" aria-haspopup="dialog" aria-controls="agent-preview">See the page draft <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-site">
+        <div class="site-chrome"><i aria-hidden="true"></i>Canyon Air · Page preview</div>
+        <div class="site-offer">
+          <div>
+            <b>Canyon Air</b>
+            <strong>$79 AC<br>tune-up</strong>
+            <p>One system.<br>No membership required.</p>
+            <span>Pick a Thursday <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+          </div>
+          <img loading="lazy" src="assets/campaign/thumbs/ad-price-384.webp" alt="A technician servicing an AC unit">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-google" aria-labelledby="google-job">
+    <div class="story-copy">
+      <h2 id="google-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="google"></span>Google agent</span>
+        Helps locals find you.
+      </h2>
+      <p>It updates your page titles and descriptions with the words local customers use to search for your services.</p>
+      <button class="jump" type="button" data-agent-demo="google" aria-haspopup="dialog" aria-controls="agent-preview">See a search example <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-search">
+        <div class="story-query">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          AC tune-up in Temecula
+        </div>
+        <div class="story-listing">
+          <small><b aria-hidden="true">C</b>Canyon Air · Sample result</small>
+          <strong>AC tune-ups in Temecula</strong>
+          <p>$79 for one system. No membership required. Request a Thursday appointment with Canyon Air.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-followup" aria-labelledby="followup-job">
+    <div class="story-copy">
+      <h2 id="followup-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="followup"></span>Follow-up agent</span>
+        Turns texts into appointments.
+      </h2>
+      <p>It replies to leads, offers open times and adds confirmed bookings to your calendar.</p>
+      <button class="jump" type="button" data-agent-demo="followup" aria-haspopup="dialog" aria-controls="agent-preview">See how it replies <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-texts">
+        <small>Canyon Air · Sample texts</small>
+        <p>Can you check my AC on Thursday?</p>
+        <p>Yes! We have 10 AM or 2 PM open. Which works better for you?</p>
+        <p>10 AM would be great!</p>
+        <p>You’re booked for Thursday at 10 AM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-social" aria-labelledby="social-job">
+    <div class="story-copy">
+      <h2 id="social-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="social"></span>Social agent</span>
+        Creates social posts.
+      </h2>
+      <p>It writes posts for Instagram, Facebook and TikTok. Our team publishes them and flags potential customers in the comments.</p>
+      <button class="jump" type="button" data-agent-demo="social" aria-haspopup="dialog" aria-controls="agent-preview">See how we write a post <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-social chat-meme" role="group" aria-label="Sample Canyon Air social post"></div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-competitors" aria-labelledby="competitors-job">
+    <div class="story-copy">
+      <h2 id="competitors-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="competitors"></span>Competitor research agent</span>
+        Spots what sets you apart.
+      </h2>
+      <p>It checks competitors’ ads and websites for details they leave out, like whether customers need a membership.</p>
+      <button class="jump" type="button" data-agent-demo="competitors" aria-haspopup="dialog" aria-controls="agent-preview">See the comparison <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-comparison">
+        <small>Sample offer comparison</small>
+        <strong>Do I need a membership?</strong>
+        <div><span>3 local competitors</span><b>Unclear</b></div>
+        <div><span>Canyon Air</span><b><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ No</b></div>
+        <p>“$79 AC tune-up. No membership required.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agent-story" id="agent-data" aria-labelledby="data-job">
+    <div class="story-copy">
+      <h2 id="data-job">
+        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="data"></span>Data agent</span>
+        Tracks your bookings.
+      </h2>
+      <p>It shows how many jobs each ad brought in and what you paid per booking. That helps us decide which ads to run again.</p>
+      <button class="jump" type="button" data-agent-demo="data" aria-haspopup="dialog" aria-controls="agent-preview">See how we pick the best ad <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="story-example">
+      <div class="story-report">
+        <small>Canyon Air · Sample results</small>
+        <strong>Cost per booking</strong>
+        <div><span>Ad 1</span><i style="width:50%"></i><b>$90</b></div>
+        <div class="report-best"><span>Ad 2</span><i style="width:33.33%"></i><b>$60</b></div>
+        <div><span>Ad 3</span><i style="width:100%"></i><b>$180</b></div>
+        <p><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ Ad 2 brought in 3 of the 6 bookings.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
 <section class="mo-faq" aria-labelledby="faq-title">
   <div>
     <h2 id="faq-title">Frequently asked questions</h2>
@@ -1739,6 +2043,9 @@ window.moSamples = [
     const nodes = ['#demo-question','#demo-clarify','#demo-details','#demo-answer','#demo-whats-next','#demo-suggestion'].map(s=>$(s));
     const actions = Object.fromEntries(list('[data-demo-action]',dialog).map(b=>[b.dataset.demoAction,b]));
     const brand=window.moSamples.find(sample=>sample.key==='air');
+    // Show the campaign's actual artwork before visitors open a conversation.
+    $('.story-ads').innerHTML=brand.adResults.ids.map(i=>window.moArt(brand,i)).join('');
+    $('.story-social').innerHTML=window.moMeme(brand);
     const storageKey='mo:monthly-chat:v2';
     let progress={};
     try {
@@ -2003,6 +2310,10 @@ window.moSamples = [
       tab.addEventListener('click',()=>start(index));
       $('.demo-tabs',dialog).append(tab);
     });
+    for(const button of list('[data-agent-demo]')){
+      const index=keys.indexOf(button.dataset.agentDemo);
+      button.addEventListener('click',()=>open(index));
+    }
     messages.addEventListener('click',event=>{
       const task=event.target.closest('[data-plan-agent]');
       if(!task)return;

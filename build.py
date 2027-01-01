@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent
 SETUP_URL = "https://talk.personaos.com/start/team?team=personaos&talk=now"
 SRC = ROOT / "src"
 PUBLIC = ROOT / "public"
-# The live setup page keeps the interactive agent demos in the hero.
-STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation")
+# The hero and the agent sections share the same interactive demos.
+STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "agents")
 SCRIPTS = ("clock", "samples", "art", "conversation", "team")
 TOKEN = re.compile(r"{{([a-z-]+)}}")
 ASSET = re.compile(r"assets/[\w./-]+\.[a-zA-Z0-9]+")
@@ -30,7 +30,7 @@ def read(path):
 def render():
     parts = {f.stem: read(f) for f in (SRC / "icons").glob("*.svg")}
     parts["setup-url"] = escape(SETUP_URL)
-    for name in ("team", "conversation"):
+    for name in ("team", "agents", "conversation"):
         html = read(f"sections/{name}.html")
         parts[name] = TOKEN.sub(lambda m: parts[m[1]], html)
     parts["style"] = "\n".join(read(f"styles/{s}.css") for s in STYLES)

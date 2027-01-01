@@ -6,7 +6,7 @@ const page = fs.readFileSync('public/index.html', 'utf8');
 const scripts = [...page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 for (const script of scripts) new vm.Script(script);
 const markup = page.slice(page.indexOf('<body')).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '');
-assert.equal((markup.match(/<section\b/g) || []).length, 2);
+const sections = [...markup.matchAll(/<section class="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)];
 assert.doesNotMatch(markup, /<(nav|footer)\b/);
 assert.doesNotMatch(page, /watch-agents|demo-video|<video\b|agent-demo\.mp4/i);
 const hero = markup.split('<section class="proposal-hero"')[1].split('</section>')[0];
@@ -78,6 +78,20 @@ console.log('Passed managed-service links, hero, call details, eight agents and 
 const storyContext={window:{moMeme,moArt}};
 vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks};window.moConversation ='),storyContext);
 const story=storyContext.window.story;
+const storyKeys = ['mo', ...story.assigned];
+assert.deepEqual([...storyKeys].sort(), agents);
+assert.deepEqual(sections.map(m => m[1]), ['proposal-hero', ...storyKeys.map(() => 'agent-story'), 'mo-faq']);
+for (const [i, key] of storyKeys.entries()) {
+  const section = sections[i+1][0];
+  assert.ok(section.includes('aria-labelledby="' + key + '-job"'));
+  assert.ok(section.includes('<h2 id="' + key + '-job">'));
+  assert.ok(section.includes('data-portrait="' + key + '"'));
+  assert.match(section, /<\/h2>\s*<p>[^<]+<\/p>/);
+  assert.match(section, /class="story-example"/);
+  assert.ok(section.includes('data-agent-demo="' + key + '" aria-haspopup="dialog" aria-controls="agent-preview"'));
+  assert.doesNotMatch(section, /<a\b/);
+}
+console.log('Passed the eight agent sections in campaign order and their demo controls.');
 for(const brand of moSamples){
   for(const key of ['mo',...story.assigned]){
     const sample=story.example(key,brand);
