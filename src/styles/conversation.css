@@ -92,25 +92,28 @@
   .hero-content .actions{grid-column:1;grid-row:2;align-self:start;margin:clamp(25px,4svh,40px) 0 0}
 }
 
-/* Keep the setup invitation centered between Mo and the call icon. */
+/* Keep the live link stationary while the visible button moves. */
 #setup-mo{
   --size:clamp(56px,7.65svh,66px);
-  display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
-  position:relative;isolation:isolate;
-  width:100%;min-height:var(--size);padding:7px;gap:0;
-  color:#111811;background:linear-gradient(180deg,#deff8b,#caf95b 54%,#b7ef37);
-  box-shadow:0 4px 10px -4px #4a850a70,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6;
+  display:block;position:relative;isolation:isolate;
+  width:100%;min-height:var(--size);padding:0;
+  color:#111811;background:transparent;
   font-size:clamp(20px,2.9vw,23px);font-weight:700;line-height:1.1;
-  white-space:nowrap;letter-spacing:-.04em;
-  transition:scale .2s ease-out,box-shadow .22s ease-out;
+  white-space:nowrap;letter-spacing:-.04em;transition:scale .2s ease-out;
 }
-/* Pulse only the outer light so the text and tap target stay still. */
+.setup-face{
+  display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
+  position:relative;align-items:center;min-height:inherit;padding:7px;pointer-events:none;
+  border-radius:inherit;background:linear-gradient(180deg,#deff8b,#caf95b 54%,#b7ef37);
+  box-shadow:0 4px 10px -4px #4a850a70,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6;
+  transition:box-shadow .22s ease-out;
+}
 #setup-mo::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
   box-shadow:0 0 0 3px #a3ed362e,0 0 14px 4px #a6ef3699,0 1px 26px 4px #8fe82f66;
   opacity:.45;
 }
-#setup-mo::after{
+.setup-face::after{
   position:absolute;content:"";inset:1.5px;pointer-events:none;
   border:1px solid #f7ffcc73;border-top-color:#ffffe6ad;border-bottom-color:#609b0b30;
   border-radius:inherit;
@@ -143,6 +146,18 @@
 }
 @media(prefers-reduced-motion:no-preference){
   #setup-mo::before{animation:setup-glow 2.4s ease-in-out infinite}
+  /* A 600ms shake every fourth glow, with time to read before the first one. */
+  .setup-face{animation:setup-shake 9.6s ease-in-out 5.7s infinite}
+  #setup-mo:is(:hover,:focus,:active) .setup-face,body:has(dialog[open]) .setup-face{animation:none}
+  @keyframes setup-shake{
+    0%,6.25%,100%{transform:none}
+    .9%{transform:translateX(-3px) rotate(-.5deg)}
+    1.8%{transform:translateX(4px) rotate(.75deg)}
+    2.7%{transform:translateX(-4px) rotate(-.65deg)}
+    3.6%{transform:translateX(3px) rotate(.45deg)}
+    4.5%{transform:translateX(-2px) rotate(-.28deg)}
+    5.4%{transform:translateX(1px) rotate(.12deg)}
+  }
   .setup-gem .role-eyes{animation:setup-blink 6.8s ease-in-out infinite}
   body:has(dialog[open]) #setup-mo::before,body:has(dialog[open]) .setup-gem .role-eyes{animation-play-state:paused}
   @keyframes setup-glow{
@@ -151,7 +166,7 @@
   }
   @keyframes setup-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
   @media(hover:hover){
-    #setup-mo:hover{box-shadow:0 4px 16px #8cdc248c,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6}
+    #setup-mo:hover .setup-face{box-shadow:0 4px 16px #8cdc248c,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6}
     #setup-mo:hover .setup-gem svg{transform:none}
     #setup-mo:hover .call-icon{transform:rotate(-9deg)}
   }

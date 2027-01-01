@@ -826,25 +826,28 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .hero-content .actions{grid-column:1;grid-row:2;align-self:start;margin:clamp(25px,4svh,40px) 0 0}
 }
 
-/* Keep the setup invitation centered between Mo and the call icon. */
+/* Keep the live link stationary while the visible button moves. */
 #setup-mo{
   --size:clamp(56px,7.65svh,66px);
-  display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
-  position:relative;isolation:isolate;
-  width:100%;min-height:var(--size);padding:7px;gap:0;
-  color:#111811;background:linear-gradient(180deg,#deff8b,#caf95b 54%,#b7ef37);
-  box-shadow:0 4px 10px -4px #4a850a70,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6;
+  display:block;position:relative;isolation:isolate;
+  width:100%;min-height:var(--size);padding:0;
+  color:#111811;background:transparent;
   font-size:clamp(20px,2.9vw,23px);font-weight:700;line-height:1.1;
-  white-space:nowrap;letter-spacing:-.04em;
-  transition:scale .2s ease-out,box-shadow .22s ease-out;
+  white-space:nowrap;letter-spacing:-.04em;transition:scale .2s ease-out;
 }
-/* Pulse only the outer light so the text and tap target stay still. */
+.setup-face{
+  display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
+  position:relative;align-items:center;min-height:inherit;padding:7px;pointer-events:none;
+  border-radius:inherit;background:linear-gradient(180deg,#deff8b,#caf95b 54%,#b7ef37);
+  box-shadow:0 4px 10px -4px #4a850a70,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6;
+  transition:box-shadow .22s ease-out;
+}
 #setup-mo::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
   box-shadow:0 0 0 3px #a3ed362e,0 0 14px 4px #a6ef3699,0 1px 26px 4px #8fe82f66;
   opacity:.45;
 }
-#setup-mo::after{
+.setup-face::after{
   position:absolute;content:"";inset:1.5px;pointer-events:none;
   border:1px solid #f7ffcc73;border-top-color:#ffffe6ad;border-bottom-color:#609b0b30;
   border-radius:inherit;
@@ -877,6 +880,18 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 }
 @media(prefers-reduced-motion:no-preference){
   #setup-mo::before{animation:setup-glow 2.4s ease-in-out infinite}
+  /* A 600ms shake every fourth glow, with time to read before the first one. */
+  .setup-face{animation:setup-shake 9.6s ease-in-out 5.7s infinite}
+  #setup-mo:is(:hover,:focus,:active) .setup-face,body:has(dialog[open]) .setup-face{animation:none}
+  @keyframes setup-shake{
+    0%,6.25%,100%{transform:none}
+    .9%{transform:translateX(-3px) rotate(-.5deg)}
+    1.8%{transform:translateX(4px) rotate(.75deg)}
+    2.7%{transform:translateX(-4px) rotate(-.65deg)}
+    3.6%{transform:translateX(3px) rotate(.45deg)}
+    4.5%{transform:translateX(-2px) rotate(-.28deg)}
+    5.4%{transform:translateX(1px) rotate(.12deg)}
+  }
   .setup-gem .role-eyes{animation:setup-blink 6.8s ease-in-out infinite}
   body:has(dialog[open]) #setup-mo::before,body:has(dialog[open]) .setup-gem .role-eyes{animation-play-state:paused}
   @keyframes setup-glow{
@@ -885,7 +900,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   }
   @keyframes setup-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
   @media(hover:hover){
-    #setup-mo:hover{box-shadow:0 4px 16px #8cdc248c,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6}
+    #setup-mo:hover .setup-face{box-shadow:0 4px 16px #8cdc248c,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6}
     #setup-mo:hover .setup-gem svg{transform:none}
     #setup-mo:hover .call-icon{transform:rotate(-9deg)}
   }
@@ -1300,10 +1315,12 @@ Start a setup call</a></div></header>
 
 <div class="actions">
   <a id="setup-mo" class="primary" aria-describedby="call-benefits call-notice" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now">
-    <span class="setup-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
-    <span class="setup-label">Set up my AI now<small>Start a live call with our team</small></span>
-    <span class="setup-icon" aria-hidden="true"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+    <span class="setup-face">
+      <span class="setup-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
+      <span class="setup-label">Set up my AI now<small>Start a live call with our team</small></span>
+      <span class="setup-icon" aria-hidden="true"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
 </span>
+    </span>
   </a>
   <div class="call-details">
     <ul id="call-benefits" role="list">
