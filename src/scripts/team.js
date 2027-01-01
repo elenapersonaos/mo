@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
 
   // One clock controls the characters, the assignment and the result. Pausing
-  // for a chat, video or checkout freezes the entire exchange on that frame.
+  // for a chat freezes the entire exchange on that frame.
   window.moScene({
     target:stage,threshold:.3,duration,loop:true,
     render(time,reduced){

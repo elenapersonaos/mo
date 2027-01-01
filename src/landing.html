@@ -20,21 +20,23 @@
 <p class="meet-mo">Meet Mo. Our team sets up and runs your ads, website and lead follow-up for you.</p>
 {{team}}
 <div class="actions">
-  <a id="setup-mo" class="primary" href="{{setup-url}}">
+  <a id="setup-mo" class="primary" aria-describedby="call-camera call-notice" href="{{setup-url}}">
     <span class="setup-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
     <span class="setup-label">Set up my AI now<small>Start a live call with our team</small></span>
     <span class="setup-icon" aria-hidden="true">{{call}}</span>
   </a>
-  <button type="button" id="watch-agents" aria-haspopup="dialog" aria-controls="demo-video">
-    <span class="watch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.5c0-1.4 1.4-2.1 2.6-1.4l11 6.5c1.1.7 1.1 2.1 0 2.8l-11 6.5C7.4 20.6 6 19.9 6 18.5Z"/></svg></span>
-    <span class="watch-label">Watch all 8 agents</span>
-    <time datetime="PT1M46S" aria-label="1 minute 46 seconds">1:46</time>
-    <span class="watch-cast" aria-hidden="true">
-      <span class="guide-icon" data-portrait="data"></span>
-      <span class="guide-icon" data-portrait="social"></span>
-      <span class="guide-icon" data-portrait="mo"></span>
-    </span>
-  </button>
+  <div class="call-details">
+    <ul aria-label="About the setup call" role="list">
+      <li>{{check}}Free call</li>
+      <li>{{check}}15 minutes</li>
+      <li>{{check}}No signup</li>
+    </ul>
+    <p id="call-camera">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20M8 5h6a2 2 0 0 1 2 2v5l6-4v9l-2-1.3M2 6v11a2 2 0 0 0 2 2h10c.64 0 1.21-.3 1.58-.77M2 6l1-1"/></svg>
+      <span><strong>Your camera stays off</strong> unless you turn it on.</span>
+    </p>
+    <p id="call-notice">We record call audio. <a href="https://personaos.com/terms">Terms of Use</a> <span aria-hidden="true">·</span> <a href="https://personaos.com/privacy">Privacy Policy</a></p>
+  </div>
 </div>
 </div>
 </section>
@@ -58,8 +60,8 @@
       <p>Bring one goal, like filling two openings on Thursday. If you have a website or a current offer, we can start there.</p>
     </details>
     <details>
-      <summary>Can I join without turning on my camera?</summary>
-      <p>Yes. Join from your browser and allow microphone access so we can hear you. Your camera is optional.</p>
+      <summary>Will my camera turn on?</summary>
+      <p>When you start a live call, your browser asks for microphone access only. You’ll see a real person from our team, and your camera stays off unless you turn it on. If you book a time instead, your camera starts on for that scheduled call.</p>
     </details>
     <details>
       <summary>What if the team is busy?</summary>
@@ -71,12 +73,5 @@
 </main>
 </div>
 {{conversation}}
-<dialog id="demo-video" aria-label="Watch all 8 agents">
-  <video playsinline controls preload="none" aria-label="Mo and the seven specialists in action" src="assets/agent-demo.mp4"></video>
-  <button type="button" data-close autofocus aria-label="Close video">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <p role="status" hidden>This video couldn’t load. Close it to try the agents individually.</p>
-</dialog>
 <script>{{script}}</script>
 </body></html>

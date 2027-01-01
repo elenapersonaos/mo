@@ -1,12 +1,14 @@
 # Mo landing page for DoubleUp
 
-This branch presents PersonaOS’s managed AI marketing service. Visitors can explore Canyon Air’s sample HVAC campaign with Mo and seven specialists, watch the 1:46 walkthrough or start a live setup call. The team discusses service pricing during the call. The dollar amounts in the campaign are examples of HVAC offers and ad results.
+This branch presents PersonaOS’s managed AI marketing service. Visitors can explore Canyon Air’s sample HVAC campaign with Mo and seven specialists or start a live setup call. The team discusses service pricing during the call. The dollar amounts in the campaign are examples of HVAC offers and ad results.
 
 ## Live setup calls
 
 The header, **Set up my AI now** button, agent chats and FAQ share the DoubleUp link in `SETUP_URL` in `build.py`. It opens the PersonaOS team room. If no one is available, DoubleUp shows the scheduling calendar.
 
 **Opening a setup link can ring a team member**, including from an offline preview. The automated checks inspect link destinations without placing a call. The sample conversations and animations run locally. This build leaves out the self-service checkout and add-ons.
+
+The hero describes a free 15-minute live call. Visitors join with their microphones. Their cameras stay off until they turn them on. The page discloses audio recording and links to the PersonaOS terms and privacy policy. The calendar for scheduled calls has its own slot length and camera settings.
 
 ## Preview and build
 
@@ -18,10 +20,10 @@ python3 build.py --check --standalone
 node check.cjs
 ```
 
-Serve `public/` for the version that loads the video on demand. For an offline preview, open `preview.html` or `Mo-Full-Preview.html`. Both contain the same embedded assets. The checks verify the generated files, four setup links, hero controls, video reference and eight campaign examples.
+Serve `public/` for the hosted version. For an offline preview, open `preview.html` or `Mo-Full-Preview.html`. Both contain the same embedded assets. The checks verify the generated files, four setup links, call details, policy links and eight campaign examples.
 
 ## Edit the demo
 
 The animation uses `src/scripts/team.js`, `src/sections/team.html` and `src/styles/handoffs.css`. A vertical bar in the script marks a deliberate line break in Mo’s speech bubble. The animation pauses when a dialog is open or the team is out of view and stays still when visitors request reduced motion.
 
-The interactive conversations use `src/scripts/conversation.js`. The video is a separate silent portrait recording of the eight examples. When the examples change, update `src/assets/agent-demo.mp4` and the watch button’s time and accessible label in `src/landing.html`, then rebuild.
+The interactive conversations use `src/scripts/conversation.js`.

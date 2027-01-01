@@ -8,7 +8,17 @@ for (const script of scripts) new vm.Script(script);
 const markup = page.slice(page.indexOf('<body')).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '');
 assert.equal((markup.match(/<section\b/g) || []).length, 2);
 assert.doesNotMatch(markup, /<(nav|footer)\b/);
-assert.match(markup, /id="watch-agents"[^>]*aria-controls="demo-video"[^>]*>[\s\S]*?Watch all 8 agents<\/span>[\s\S]*?<\/button>\s*<\/div>\s*<\/div>\s*<\/section>\s*<section class="mo-faq"[\s\S]*?<\/section>\s*<\/main>/);
+assert.doesNotMatch(page, /watch-agents|demo-video|<video\b|agent-demo\.mp4/i);
+const hero = markup.split('<section class="proposal-hero"')[1].split('</section>')[0];
+const details = hero.split('class="call-details"')[1];
+assert.ok(details && hero.indexOf('class="call-details"') > hero.indexOf('id="setup-mo"'));
+assert.match(hero, /aria-describedby="call-camera call-notice"/);
+assert.match(details, /Free call[\s\S]*15 minutes[\s\S]*No signup/);
+assert.match(details.replace(/<[^>]+>/g, ''), /Your camera stays off unless you turn it on/);
+assert.match(details, /id="call-notice"[\s\S]*record call audio/);
+for (const policy of ['terms', 'privacy']) {
+  assert.ok(details.includes('href="https://personaos.com/' + policy + '"'));
+}
 for (const [, id] of markup.matchAll(/(?:href="#|aria-controls=")([^"]+)"/g)) {
   assert.ok(markup.includes('id="' + id + '"'), 'Missing link target ' + id);
 }
@@ -22,7 +32,6 @@ assert.ok(callLinks.some(([a]) => a.includes('id="setup-mo"') && a.includes('Set
 assert.ok(callLinks.some(([a]) => markup.split('id="agent-preview"')[1].split('</dialog>')[0].includes(a)));
 for (const [link] of callLinks) assert.doesNotMatch(link, /data-buy|moCart|disabled/);
 assert.doesNotMatch(markup, /coming soon|id="buy-mo"/i);
-assert.match(markup, /<time datetime="PT\d+M\d+S"[^>]*>\d+:[0-5]\d<\/time>/);
 const agents = [...markup.matchAll(/data-agent="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(agents.sort(), ['ads','competitors','data','followup','google','mo','pages','social']);
 assert.doesNotMatch(markup, /class="team-lead"/);
@@ -37,12 +46,6 @@ assert.deepEqual([...new Set(jobs.map(m => m[1]))].sort(), routes);
 for (const [,agent,sample] of jobs) {
   assert.ok(markup.includes('data-sample="' + sample + '"'), 'Missing work sample for ' + agent);
 }
-const video = markup.match(/<dialog id="demo-video"[^>]*>\s*(<video [^>]*>)/)[1];
-for (const attr of ['playsinline', 'controls', 'preload="none"', 'src="assets/agent-demo.mp4"']) {
-  assert.ok(video.includes(attr), 'Missing video attribute ' + attr);
-}
-assert.equal(fs.readFileSync('public/assets/agent-demo.mp4').toString('ascii', 4, 8), 'ftyp');
-
 const context = {window: {}};
 for (const script of ['samples', 'art']) {
   vm.runInNewContext(fs.readFileSync('src/scripts/' + script + '.js', 'utf8'), context);
@@ -68,7 +71,7 @@ for (const b of moSamples) {
 assert.equal(callLinks.length, 4);
 assert.doesNotMatch(page, /data-buy|moCart|research-page|self-service|image credits|\$(?:17|27|37|499)\b/i);
 assert.match(markup, /monthly price/);
-console.log('Passed managed-service links, hero, video, eight agents and Canyon Air HVAC.');
+console.log('Passed managed-service links, hero, call details, eight agents and Canyon Air HVAC.');
 
 const storyContext={window:{moMeme,moArt}};
 vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks};window.moConversation ='),storyContext);

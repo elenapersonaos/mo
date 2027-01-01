@@ -732,21 +732,37 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .guide-icon .mo-character .role-eyes::before,.guide-icon .mo-character .role-eyes::after{width:25%}
 .guide-icon .mo-character img{display:block;height:auto;width:125%;max-width:none}
 
-/* The diagram is the navigation. Keep both hero actions below it on phones. */
-.proposal-hero{padding:clamp(14px,2.2svh,36px) 0 clamp(22px,4.4svh,56px)}
-.proposal-hero #hero-title{font-size:clamp(42px,min(6.25cqi,7.6svh),84px);line-height:1.01;letter-spacing:-.066em;margin:clamp(10px,1.7svh,22px) auto 0}
+/* Keep the live call and its details together below the interactive team. */
+.proposal-hero{padding:clamp(10px,1.6svh,28px) 0 clamp(22px,4.4svh,56px)}
+.proposal-hero #hero-title{font-size:clamp(42px,min(6.25cqi,7.4svh),84px);line-height:1.01;letter-spacing:-.066em;margin:clamp(8px,1.3svh,20px) auto 0}
 .proposal-hero #hero-title br{display:initial}
-.proposal-hero .team-stage{width:min(92cqi,54svh,620px);min-width:320px;margin-top:clamp(8px,1.2svh,20px)}
+.proposal-hero .team-stage{width:min(92cqi,calc(70svh - 190px),54svh,620px);min-width:320px;margin-top:clamp(6px,1svh,20px)}
 .team-start{position:absolute;top:30%;left:36%;width:28%;height:49%;border-radius:46% 46% 24% 24%;z-index:1}
 .team-stage:has(.team-start:hover) .mo-character{filter:brightness(1.025)}
-.hero-content .actions{display:flex;margin:clamp(12px,1.8svh,24px) auto 0;gap:14px}
-#watch-agents{min-height:54px;font-weight:700;font-size:18px;letter-spacing:-.025em;line-height:1.2}
+.hero-content .actions{flex-direction:column;width:min(100%,404px);margin:clamp(12px,1.8svh,24px) auto 0;gap:15px}
+.call-details{width:100%;letter-spacing:-.014em;line-height:1.35}
+.call-details ul{
+  display:flex;justify-content:space-between;align-items:center;
+  width:min(100%,352px);padding:0 5px;margin:0 auto;list-style:none;
+  font-size:clamp(12px,3.6cqi,14px);font-weight:600;color:#1d2b25;
+}
+.call-details li{display:flex;align-items:center;gap:5px}
+.call-details li svg{width:1.32em;height:1.32em;color:#087341}
+#call-camera{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:11px;color:#414956;font-size:clamp(12px,3.55cqi,14px);
+}
+#call-camera svg{width:1.2em;height:1.2em;flex:none}
+#call-camera strong{color:#262e38}
+#call-notice{color:#555e6d;margin-top:4px;font-size:clamp(12px,3.22cqi,13px)}
+#call-notice a{color:#364252;padding-block:5px;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#96a1ac;white-space:nowrap}
+#call-notice a:hover{text-decoration-color:currentColor;color:#15191e}
+#call-notice span{padding:0 .18em}
 @media(max-width:610px){
   .proposal-hero{padding-top:clamp(16px,3svh,30px);padding-bottom:clamp(23px,4svh,40px)}
   .proposal-hero #hero-title{font-size:min(10.85cqi,51px);line-height:1.02;letter-spacing:-.063em;margin:clamp(13px,2.2svh,22px) -3% 0}
-  .proposal-hero .team-stage{width:min(100cqi,49svh,500px);min-width:0;margin-top:clamp(12px,1.6svh,20px)}
-  .hero-content .actions{width:min(100%,370px);display:grid;grid-template-columns:1fr;gap:14px;margin-top:clamp(14px,2.2svh,20px)}
-  #watch-agents{min-height:clamp(48px,6.45svh,56px);padding:9px}
+  .proposal-hero .team-stage{width:min(100cqi,calc(85svh - 322px),49svh,500px);min-width:0;margin-top:clamp(12px,1.6svh,20px)}
+  .hero-content .actions{width:min(100%,370px);gap:14px;margin-top:clamp(14px,2.2svh,20px)}
 }
 @media(min-width:445px) and (max-width:610px) and (max-height:920px){
   .proposal-hero{padding-top:14px}
@@ -757,16 +773,17 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 @media(max-height:785px) and (max-width:610px) {
   .proposal-hero{padding:10px 0 18px}
   .proposal-hero #hero-title{font-size:min(10.6cqi,5.8svh);margin-top:9px}
-  .proposal-hero .team-stage{width:min(100cqi,48svh);margin-top:10px}
+  .proposal-hero .team-stage{width:min(100cqi,calc(68svh - 155px),48svh);margin-top:10px}
   .proposal-hero .meet-mo{margin-top:8px}
-  .hero-content .actions{gap:9px;margin-top:9px}
-  #watch-agents{min-height:44px}
+  .hero-content .actions{gap:11px;margin-top:9px}
+  #call-camera{margin-top:7px}
+  #call-notice{margin-top:2px}
 }
 @media(max-width:610px) and (max-height:635px) and (orientation:portrait){
   .proposal-hero{padding-top:7px}
   .proposal-hero #hero-title{margin-top:6px}
   .proposal-hero .meet-mo{font-size:15px;line-height:1.24;margin-top:6px}
-  .proposal-hero .team-stage{width:min(100cqi,calc(72svh - 152px));margin-top:7px}
+  .proposal-hero .team-stage{width:min(100cqi,max(225px,72svh - 171px));margin-top:7px}
 }
 @media(max-height:515px) and (orientation:landscape){
   .proposal-hero .team-stage{width:min(84cqi,340px)}
@@ -778,7 +795,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   --size:clamp(56px,7.65svh,66px);
   display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
   position:relative;isolation:isolate;
-  width:min(360px,calc(100% - 350px));min-height:var(--size);padding:7px;gap:0;
+  width:100%;min-height:var(--size);padding:7px;gap:0;
   color:#111811;background:linear-gradient(180deg,#deff8b,#caf95b 54%,#b7ef37);
   box-shadow:0 4px 10px -4px #4a850a70,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6;
   font-size:clamp(20px,2.9vw,23px);font-weight:700;line-height:1.1;
@@ -813,16 +830,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .setup-label small{font-size:clamp(12px,.6em,14px);font-weight:600;letter-spacing:-.008em;line-height:1.12}
 .setup-icon .call-icon{width:54%;height:54%;transition:transform .2s ease-out}
 #setup-mo:focus-visible{outline:3px solid #174928;outline-offset:3px}
-@media(min-width:611px) and (max-width:730px){
-  #setup-mo{--size:54px;display:flex;gap:10px;justify-content:center;font-size:18px}
-  .setup-icon{order:-1}
-  .setup-gem{display:none}
-}
-@media(min-width:611px) and (max-width:690px){
-  #setup-mo{width:calc(100% - 330px)}
-}
 @media(max-width:610px){
-  #setup-mo{width:100%;font-size:clamp(19px,5.9vw,24px)}
+  #setup-mo{font-size:clamp(19px,5.9vw,24px)}
 }
 @media(max-width:610px) and (max-height:739px){
   #setup-mo{--size:52px;font-size:clamp(18px,5.8vw,21px)}
@@ -1054,163 +1063,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .topbar .head .branding>span{display:none}
 }
 .faq-call{margin:28px auto 0;min-height:50px;font-size:17px;padding-inline:26px}
-
-/* The player occupies the whole viewport, even in an embedded phone preview. */
-#demo-video {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100vh;
-  height:100dvh;
-  max-width:none;
-  max-height:none;
-  margin:0;
-  border:0;
-  border-radius:0;
-  padding:0;
-  background:#090a0c;
-  color:white;
-  overflow:hidden;
-}
-#demo-video::backdrop{background:#090a0c;backdrop-filter:none}
-#demo-video video {
-  display:block;
-  width:100%;
-  height:100%;
-  padding-top:env(safe-area-inset-top);
-  padding-bottom:env(safe-area-inset-bottom);
-  object-fit:contain;
-}
-#demo-video button {
-  position:absolute;
-  top:calc(10px + env(safe-area-inset-top));
-  right:calc(12px + env(safe-area-inset-right));
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  background:#13161bcf;
-  border:1px solid #ffffff52;
-}
-#demo-video button:hover{background:#262930}
-#demo-video button:focus-visible{outline:3px solid #72aaff;outline-offset:2px}
-#demo-video p {
-  position:absolute;
-  top:40%;
-  left:50%;
-  transform:translateX(-50%);
-  max-width:340px;
-  width:80%;
-  text-align:center;
-  font-size:17px;
-}
-@media(prefers-reduced-motion:no-preference){
-  #demo-video[open]{animation:show-film .22s ease-out}
-  @keyframes show-film{from{opacity:0}}
-}
-
-/* A small, branded poster for the walkthrough, using the live team portraits. */
-#watch-agents{
-  position:relative;isolation:isolate;overflow:hidden;
-  display:flex;align-items:center;justify-content:flex-start;
-  color:#fff;
-  background:
-    radial-gradient(ellipse 40% 180% at 100% 125%,#9b59e8 0%,transparent 78%),
-    radial-gradient(ellipse 37% 175% at 89% -22%,#3769dd,transparent 85%),
-    radial-gradient(ellipse 18% 160% at 6% 80%,#27428c,transparent 96%),
-    linear-gradient(110deg,#0c142f 8%,#131732 53%,#21215a 92%);
-  box-shadow:inset 0 0 0 1px #1b275529,0 5px 13px -6px #15266855;
-  border-radius:60px;
-  font-size:17px;font-weight:700;letter-spacing:-.023em;
-  text-align:left;white-space:nowrap;
-  width:336px;padding:7px 0 7px 12px;gap:10px;
-  transition:scale .18s ease-out,box-shadow .22s;
-}
-.watch-play{
-  flex:none;display:grid;place-items:center;position:relative;
-  height:2em;width:2em;border-radius:50%;
-  background:white;color:#102159;
-  box-shadow:0 0 0 4px #c2e3ff33,0 0 16px #4da6ffa1;
-  transition:transform .23s var(--curve);
-}
-.watch-play::before{
-  content:"";position:absolute;inset:-1px;border-radius:inherit;
-  border:1px solid #b9e9ff;opacity:0;
-}
-.watch-play svg{width:53%;height:53%;margin-left:4%}
-#watch-agents time{
-  font-size:.72em;line-height:1.25;letter-spacing:.01em;
-  font-weight:650;font-variant-numeric:tabular-nums;
-  border-radius:6px;background:#f1f3ff24;padding:3px 6px;
-  box-shadow:inset 0 0 0 1px #fff2;
-}
-.watch-cast{
-  flex:1;align-self:stretch;position:relative;
-  pointer-events:none;display:block;
-  transition:transform .32s var(--curve);
-}
-.watch-cast .guide-icon{position:absolute;bottom:-.8em;width:2.6em;overflow:visible}
-.watch-cast .guide-icon[data-portrait=data]{left:-.4em;bottom:-.34em;transform:rotate(-10deg)}
-.watch-cast .guide-icon[data-portrait=social]{right:-.19em;bottom:-.31em;width:3.05em;transform:rotate(10deg)}
-.watch-cast .guide-icon[data-portrait=mo]{left:46%;width:3.16em;bottom:-.96em;transform:translateX(-50%) rotate(-7deg)}
-.watch-cast .role-badge{display:none}
-.watch-cast .role-eyes{--look-x:-12%;--look-y:-16%}
-#watch-agents:active{scale:.981}
-@media(hover:hover){
-  #watch-agents:hover{box-shadow:0 5px 20px -5px #353fb978}
-  #watch-agents:hover .watch-play{transform:scale(1.08)}
-  #watch-agents:hover .watch-cast{transform:translateY(-1.5px)}
-}
-@media(min-width:611px) and (max-width:690px){
-  #watch-agents{width:316px;font-size:15.5px;gap:9px}
-}
-@media(max-width:610px){
-  #watch-agents{font-size:clamp(15px,4.5vw,18px);width:100%;padding-left:15px;gap:clamp(9px,2.8vw,13px)}
-}
-@media(max-width:359px),(max-height:739px) and (max-width:610px){
-  #watch-agents{padding-block:5px;padding-left:12px;gap:9px;font-size:clamp(14px,4.5vw,16px)}
-}
-@media(max-width:310px){
-  #watch-agents{justify-content:center;padding-inline:5px}
-  .watch-cast{display:none}
-}
-/* Independent motion within the poster keeps its label and tap area steady. */
-@media(prefers-reduced-motion:no-preference){
-  #watch-agents{animation:watch-glow 3.8s ease-in-out infinite}
-  .watch-play::before{animation:watch-ripple 3.8s ease-out infinite}
-  .watch-cast [data-portrait=data]{--sway:-.12em;--rise:-.28em;--tip:-7deg;--beat:3.4s;--lag:-.7s}
-  .watch-cast [data-portrait=social]{--sway:.11em;--rise:-.17em;--tip:6deg;--beat:3s;--lag:-2.1s}
-  .watch-cast [data-portrait=mo]{--sway:.1em;--rise:-.26em;--tip:3deg;--beat:3.8s;--lag:-.1s}
-  .watch-cast .guide-icon{animation:watch-peek var(--beat) ease-in-out var(--lag) infinite}
-  .watch-cast .role-eyes{animation:watch-blink 5.8s ease-in-out var(--lag) infinite}
-  body:has(dialog[open]) #watch-agents,
-  body:has(dialog[open]) #watch-agents :is(.guide-icon,.role-eyes),
-  body:has(dialog[open]) .watch-play::before{animation-play-state:paused}
-}
-@keyframes watch-glow{
-  0%,100%{box-shadow:inset 0 0 0 1px #8eb4ff32,0 3px 10px -3px #294ed344,0 0 7px #775bff21}
-  50%{box-shadow:inset 0 0 0 1px #a7cbff9c,0 3px 17px -1px #346aff69,0 0 13px #8e64ff52}
-}
-@keyframes watch-ripple{
-  0%,48%,100%{opacity:0}
-  0%{transform:scale(1)}
-  9%{opacity:.85}
-  48%,100%{transform:scale(1.52)}
-}
-@keyframes watch-peek{
-  0%,100%{translate:0 .07em;rotate:0deg}
-  46%{translate:var(--sway) var(--rise);rotate:var(--tip)}
-  73%{translate:0 -.04em;rotate:calc(var(--tip) * -.28)}
-}
-@keyframes watch-blink{
-  0%,39%,43%,100%{scale:1 1}
-  41%{scale:1 .08}
-}
-@media(prefers-reduced-motion:reduce){
-  #watch-agents,.watch-play,.watch-cast{transition:none}
-  #watch-agents:hover .watch-play,#watch-agents:hover .watch-cast{transform:none}
-}
 </style>
 </head><body id="top">
 <div id="front-page">
@@ -1421,22 +1273,27 @@ Start a setup call</a></div></header>
 </div>
 
 <div class="actions">
-  <a id="setup-mo" class="primary" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now">
+  <a id="setup-mo" class="primary" aria-describedby="call-camera call-notice" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now">
     <span class="setup-gem" aria-hidden="true"><span class="guide-icon" data-portrait="mo"></span><svg viewBox="0 0 60 60" fill="white"><path d="M10 4Q10 10 16 10Q10 10 10 16Q10 10 4 10Q10 10 10 4M53 29Q53 37 60 37Q53 37 53 45Q53 37 46 37Q53 37 53 29M47 6Q47 10 51 10Q47 10 47 14Q47 10 43 10Q47 10 47 6"/></svg></span>
     <span class="setup-label">Set up my AI now<small>Start a live call with our team</small></span>
     <span class="setup-icon" aria-hidden="true"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
 </span>
   </a>
-  <button type="button" id="watch-agents" aria-haspopup="dialog" aria-controls="demo-video">
-    <span class="watch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.5c0-1.4 1.4-2.1 2.6-1.4l11 6.5c1.1.7 1.1 2.1 0 2.8l-11 6.5C7.4 20.6 6 19.9 6 18.5Z"/></svg></span>
-    <span class="watch-label">Watch all 8 agents</span>
-    <time datetime="PT1M46S" aria-label="1 minute 46 seconds">1:46</time>
-    <span class="watch-cast" aria-hidden="true">
-      <span class="guide-icon" data-portrait="data"></span>
-      <span class="guide-icon" data-portrait="social"></span>
-      <span class="guide-icon" data-portrait="mo"></span>
-    </span>
-  </button>
+  <div class="call-details">
+    <ul aria-label="About the setup call" role="list">
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#dcfce7"/><path d="m5 9 2.7 2.7L13 6.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Free call</li>
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#dcfce7"/><path d="m5 9 2.7 2.7L13 6.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+15 minutes</li>
+      <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#dcfce7"/><path d="m5 9 2.7 2.7L13 6.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+No signup</li>
+    </ul>
+    <p id="call-camera">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20M8 5h6a2 2 0 0 1 2 2v5l6-4v9l-2-1.3M2 6v11a2 2 0 0 0 2 2h10c.64 0 1.21-.3 1.58-.77M2 6l1-1"/></svg>
+      <span><strong>Your camera stays off</strong> unless you turn it on.</span>
+    </p>
+    <p id="call-notice">We record call audio. <a href="https://personaos.com/terms">Terms of Use</a> <span aria-hidden="true">·</span> <a href="https://personaos.com/privacy">Privacy Policy</a></p>
+  </div>
 </div>
 </div>
 </section>
@@ -1460,8 +1317,8 @@ Start a setup call</a></div></header>
       <p>Bring one goal, like filling two openings on Thursday. If you have a website or a current offer, we can start there.</p>
     </details>
     <details>
-      <summary>Can I join without turning on my camera?</summary>
-      <p>Yes. Join from your browser and allow microphone access so we can hear you. Your camera is optional.</p>
+      <summary>Will my camera turn on?</summary>
+      <p>When you start a live call, your browser asks for microphone access only. You’ll see a real person from our team, and your camera stays off unless you turn it on. If you book a time instead, your camera starts on for that scheduled call.</p>
     </details>
     <details>
       <summary>What if the team is busy?</summary>
@@ -1530,13 +1387,6 @@ Start a setup call</a>
   <div class="demo-sr" role="status" aria-live="polite" aria-atomic="true"></div>
 </dialog>
 
-<dialog id="demo-video" aria-label="Watch all 8 agents">
-  <video playsinline controls preload="none" aria-label="Mo and the seven specialists in action" src="assets/agent-demo.mp4"></video>
-  <button type="button" data-close autofocus aria-label="Close video">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <p role="status" hidden>This video couldn’t load. Close it to try the agents individually.</p>
-</dialog>
 <script>// Each scene owns its clock. No animation consumes time under a dialog or off-screen.
 (()=>{
 'use strict';
@@ -1826,6 +1676,13 @@ window.moSamples = [
 
   window.moConversation = (members, portraitFor) => {
     const dialog = $('#agent-preview');
+    $('[data-close]',dialog).addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{
+      if(event.target!==dialog)return;
+      const r=dialog.getBoundingClientRect();
+      if(event.clientX<r.left || event.clientX>r.right ||
+         event.clientY<r.top || event.clientY>r.bottom)dialog.close();
+    });
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const log = $('.demo-log', dialog);
     const messages = $('.demo-messages', dialog);
@@ -2289,7 +2146,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
 
   // One clock controls the characters, the assignment and the result. Pausing
-  // for a chat, video or checkout freezes the entire exchange on that frame.
+  // for a chat freezes the entire exchange on that frame.
   window.moScene({
     target:stage,threshold:.3,duration,loop:true,
     render(time,reduced){
@@ -2376,44 +2233,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
   });
 });
-})();
-
-(() => {
-  'use strict';
-  const trigger = document.getElementById('watch-agents');
-  const modal = document.getElementById('demo-video');
-  const film = modal.querySelector('video');
-  const status = modal.querySelector('[role="status"]');
-
-  // The video stays inside the viewport so the close button works on phones.
-  // Native controls also offer system fullscreen, seeking, audio and replay.
-  trigger.addEventListener('click', () => {
-    modal.showModal();
-    status.hidden = true;
-    if (film.error) film.load();
-    film.play().catch(() => {
-      // Browsers that block playback can still start from the native controls.
-      if (film.error) status.hidden = false;
-    });
-  });
-  film.addEventListener('error', () => {status.hidden = false});
-  modal.addEventListener('close', () => {
-    if (modal.open) return;
-    film.pause();
-    film.currentTime = 0;
-    trigger.focus({preventScroll:true});
-  });
-  window.addEventListener('pagehide', () => film.pause());
-
-  for (const dialog of [modal, document.getElementById('agent-preview')]) {
-    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const r = dialog.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right ||
-          event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-    });
-  }
 })();
 </script>
 </body></html>

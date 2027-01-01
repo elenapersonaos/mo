@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parent
 SETUP_URL = "https://talk.personaos.com/start/team?team=personaos&talk=now"
 SRC = ROOT / "src"
 PUBLIC = ROOT / "public"
-# The compact landing page uses the hero, the chat demos, the live setup links and a video.
-STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation", "video")
-SCRIPTS = ("clock", "samples", "art", "conversation", "team", "player")
+# The live setup page keeps the interactive agent demos in the hero.
+STYLES = ("fonts", "page", "creative", "memes", "mobile", "team", "handoffs", "demo", "conversation")
+SCRIPTS = ("clock", "samples", "art", "conversation", "team")
 TOKEN = re.compile(r"{{([a-z-]+)}}")
 ASSET = re.compile(r"assets/[\w./-]+\.[a-zA-Z0-9]+")
 TYPE = {

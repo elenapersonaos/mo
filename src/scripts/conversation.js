@@ -111,6 +111,13 @@
 
   window.moConversation = (members, portraitFor) => {
     const dialog = $('#agent-preview');
+    $('[data-close]',dialog).addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{
+      if(event.target!==dialog)return;
+      const r=dialog.getBoundingClientRect();
+      if(event.clientX<r.left || event.clientX>r.right ||
+         event.clientY<r.top || event.clientY>r.bottom)dialog.close();
+    });
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const log = $('.demo-log', dialog);
     const messages = $('.demo-messages', dialog);
