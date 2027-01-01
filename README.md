@@ -6,7 +6,7 @@ This branch presents PersonaOS’s managed AI marketing service. Visitors can ex
 
 The header, **Set up your business now** button, agent chats and fixed **Start an AI setup call** button share the DoubleUp link in `SETUP_URL` in `build.py`. It opens the PersonaOS team room. If no one is available, DoubleUp shows the scheduling calendar.
 
-Once the hero scrolls out of view, the fixed button stays at the bottom through the FAQ. An open demo hides it and offers its own call link. The fixed button stays still while the hero button has a pulsing glow.
+Once the hero scrolls out of view, the fixed button stays at the bottom through the FAQ. An open demo hides it and offers its own call link. Both buttons share a pulsing glow and occasional shake. Their links stay in place while the visible buttons shake. Reduced motion disables both effects.
 
 **Opening a setup link can ring a team member**, including from an offline preview. The automated checks inspect link destinations without placing a call. The sample conversations and animations run locally. This build leaves out the self-service checkout and add-ons.
 
@@ -28,7 +28,7 @@ Serve `public/` for the hosted version. For an offline preview, open `preview.ht
 
 Mo’s three goal buttons switch between local sample plans for a café, a cleaning business and Canyon Air. Match each button’s `data-goal` with its `data-plan` in `src/sections/agents.html`. Each plan has four weeks. The buttons do not collect or send any information. The full conversation uses Canyon Air’s appointment goal.
 
-The Ads section walks through Create, Launch and Optimize. Match each `data-ad` with a `data-ad-panel` and each `data-format` with a `data-format-panel` in `src/sections/agents.html`. Create cycles from image to video to slideshow. Picking a format keeps it selected, including the separate Search example. Tap Create to restart the automatic sequence. Launch and Optimize show how a sample campaign runs on Facebook and Instagram. The examples are local and never launch ads.
+The Ads section walks through Create, Launch and Optimize. Match each `data-ad` with a `data-ad-panel` and each `data-format` with a `data-format-panel` in `src/sections/agents.html`. Create cycles through Image, Video, Slideshow and Search in tab order. Picking a format keeps it selected. Tap Create to restart the automatic sequence. Launch and Optimize show how a sample campaign runs on Facebook and Instagram. The examples are local and never launch ads.
 
 The 12-second silent reel in `src/assets/campaign/summer-spots.mp4` contains three four-second ads in picker order. The selfie uses a fictional AI-generated presenter. The other two scenes are an original 3D clay-style house and a hand-drawn cartoon. The headlines and offer are HTML overlays. Keep the clip order and duration aligned with `spotLength` and the buttons in `src/sections/agents.html`.
 

@@ -9,7 +9,11 @@ window.moAdStudio = function (root) {
   const video = one('#summer-spots');
   const styles = all('[data-spot]');
   const reelLength = styles.length*spotLength;
-  const tourLength = length+reelLength+length;
+  // Follow the visible tabs so autoplay includes every available format.
+  const tour = formats.map(button=>button.dataset.format);
+  const durations = {video:reelLength,spot:spotLength};
+  const durationFor = key=>durations[key]??length;
+  const tourLength = tour.reduce((total,key)=>total+durationFor(key),0);
   const curves = 'cubic-bezier(.22,1,.36,1)';
   const settle = 'cubic-bezier(.4,0,.2,1)';
   let mode='tour', active='', clip=-1, selectedClip=0, running=false;
@@ -168,9 +172,12 @@ window.moAdStudio = function (root) {
     render(time,reduced){
       let key=mode, local=time;
       if(mode==='tour'){
-        if(time<length)key='image';
-        else if(time<length+reelLength){key='video';local-=length}
-        else {key='slideshow';local-=length+reelLength}
+        for(const format of tour){
+          key=format;
+          const duration=durationFor(key);
+          if(local<duration)break;
+          local-=duration;
+        }
       }
       if(key==='spot'){key='video';local+=selectedClip*spotLength}
       if(key!==active)compose(key);
@@ -184,8 +191,7 @@ window.moAdStudio = function (root) {
   function restart(key){
     active='';
     mode=key;
-    const times={tour:tourLength,video:reelLength,spot:spotLength};
-    clock.reset({duration:times[key]||length,loop:key==='tour'});
+    clock.reset({duration:key==='tour'?tourLength:durationFor(key),loop:key==='tour'});
   }
   for(const button of formats)button.addEventListener('click',()=>{
     selectedClip=0;

@@ -21,7 +21,7 @@
 </div>
 {{team}}
 <div class="actions">
-  <a id="setup-mo" class="primary" aria-describedby="call-benefits call-notice" href="{{setup-url}}">
+  <a id="setup-mo" class="primary setup-cta" aria-describedby="call-benefits call-notice" href="{{setup-url}}">
     <span class="setup-face">
       <span class="setup-icon" aria-hidden="true">{{call}}</span>
       <span class="setup-label">Set up your business now <small>Live call with an AI expert</small></span>
@@ -84,9 +84,11 @@
 </section>
 </main>
 <div class="setup-dock" hidden>
-  <a href="{{setup-url}}" aria-describedby="call-benefits call-notice">
-    <span class="setup-icon" aria-hidden="true">{{call}}</span>
-    <span class="setup-label">Start an AI setup call<small>Free · 15 minutes with an AI expert</small></span>
+  <a class="setup-cta" href="{{setup-url}}" aria-describedby="call-benefits call-notice">
+    <span class="setup-face">
+      <span class="setup-icon" aria-hidden="true">{{call}}</span>
+      <span class="setup-label">Start an AI setup call<small>Free · 15 minutes with an AI expert</small></span>
+    </span>
   </a>
 </div>
 </div>

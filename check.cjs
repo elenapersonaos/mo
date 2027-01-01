@@ -41,7 +41,7 @@ assert.ok(callLinks.some(([a]) => markup.split('id="agent-preview"')[1].split('<
 const dock = markup.split('<div class="setup-dock" hidden>')[1].split('</div>')[0];
 assert.ok(callLinks.some(([a]) => dock.includes(a) && a.includes('Start an AI setup call')));
 assert.match(dock, /aria-describedby="call-benefits call-notice"/);
-assert.doesNotMatch(dock, /class="setup-face"/);
+for (const area of [hero,dock]) assert.match(area, /<a [^>]*\bsetup-cta\b[^>]*>\s*<span class="setup-face">/);
 for (const [link] of callLinks) assert.doesNotMatch(link, /data-buy|moCart|disabled/);
 assert.doesNotMatch(markup, /coming soon|id="buy-mo"/i);
 const agents = [...markup.matchAll(/data-agent="([^"]+)"/g)].map(m => m[1]);
@@ -153,6 +153,31 @@ const channels=ads.match(/<div role="group" aria-label="Supported platforms" cla
 assert.deepEqual([...channels.matchAll(/href="#brand-([^"]+)"/g)].map(m=>m[1]),['facebook','instagram','youtube','google','tiktok']);
 assert.deepEqual([...channels.matchAll(/aria-label="([^"]+)"/g)].map(m=>m[1]),['Facebook','Instagram','YouTube','Google','TikTok']);
 assert.deepEqual([...ads.matchAll(/data-spot="([^"]+)"/g)].map(m=>m[1]),['ugc','clay','cartoon']);
+// Drive the actual Create timeline at each cut, without playing media or waiting for timers.
+{
+  let tour;
+  const studio = {moScene(config){tour=config}};
+  vm.runInNewContext(fs.readFileSync('src/scripts/ad-studio.js','utf8'), {window:studio});
+  const node = {
+    addEventListener(){}, setAttribute(){}, pause(){}, animate(){return {pause(){},cancel(){}}},
+    textContent:'Sample', querySelector(){return node}, querySelectorAll(){return []}
+  };
+  const buttons = formatButtons.map(([,format])=>({...node,dataset:{format},textContent:format}));
+  const views = formats.map(formatPanel=>({dataset:{formatPanel}}));
+  const groups = {'[data-format]':buttons, '[data-format-panel]':views, '[data-spot]':[node,node,node]};
+  studio.moAdStudio({...node,querySelectorAll(selector){return groups[selector] || []}});
+  assert.equal(tour.loop,true);
+  assert.equal(tour.duration,30000);
+  const cuts = [0,6000,18000,24000,30000];
+  for(const [i,ms] of cuts.entries()){
+    if(ms) checkFrame(ms-1,formats[i-1]);
+    checkFrame(ms,formats[i%formats.length]);
+  }
+  function checkFrame(ms,expected){
+    tour.render(ms % tour.duration,false);
+    assert.deepEqual(views.filter(v=>!v.hidden).map(v=>v.dataset.formatPanel),[expected],'Ad rotation at '+ms+'ms');
+  }
+}
 assert.match(panels[0], /<video id="summer-spots" muted playsinline preload="none"[^>]*src="assets\/campaign\/summer-spots\.mp4"/);
 assert.ok(fs.existsSync('public/assets/campaign/summer-spots.mp4'));
 assert.match(panels[1], /Audience[\s\S]*data-ad-spend[\s\S]*booking page/);
