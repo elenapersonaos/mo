@@ -1,0 +1,21 @@
+<svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="ad-fuselage"><stop stop-color="#83a5fa"/><stop offset=".26" stop-color="#fff"/><stop offset=".52" stop-color="#f8faff"/><stop offset=".9" stop-color="#8da9ed"/><stop offset="1" stop-color="#6479cc"/></linearGradient>
+    <linearGradient id="ad-fin" x2=".86" y2="1"><stop stop-color="#ffb269"/><stop offset=".42" stop-color="#ff6023"/><stop offset=".77" stop-color="#fb301b"/><stop offset="1" stop-color="#c21b16"/></linearGradient>
+    <radialGradient id="ad-window" cx=".3" cy=".2" r=".8"><stop stop-color="#92f4ff"/><stop offset=".45" stop-color="#1ab0ff"/><stop offset="1" stop-color="#1253e4"/></radialGradient>
+    <linearGradient id="ad-exhaust" x2="0" y2="1"><stop stop-color="#ff5700"/><stop offset=".5" stop-color="#ffad08"/><stop offset="1" stop-color="#ffe638"/></linearGradient>
+  </defs>
+  <g transform="translate(51 39) rotate(45)">
+    <path d="M-9 24Q-14 34 0 49 14 34 9 24Z" fill="url(#ad-exhaust)"/>
+    <path d="M-5 26Q-7 32 0 41 7 32 5 26Z" fill="#fff295"/>
+    <path d="M-13-4Q-32 4-28 29q1 4 4 1 10-12 24-12 14 0 24 12 3 3 4-1Q32 4 13-4" fill="url(#ad-fin)"/>
+    <path d="m-12 18-1 6q0 3 4 3H9q4 0 4-3l-1-6" fill="#314992"/>
+    <path d="M0-47C-21-29-21 6-13 20q13 4 26 0C21 6 21-29 0-47Z" fill="url(#ad-fuselage)" stroke="#9ebbfc"/>
+    <path d="M-13-25Q-9-39-2-47q2-2 4 0 7 8 11 22Q0-22-13-25Z" fill="url(#ad-fin)"/>
+    <path d="M-8-30-3-41" stroke="#ffce96" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cy="-7" r="11" fill="#fff"/><circle cy="-7" r="10" fill="#2548ad"/>
+    <circle cy="-7" r="8" fill="url(#ad-window)"/><path d="M-5-8q1-4 5-4" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M0 6Q-8 14-3 34q3 6 6 0Q8 14 0 6Z" fill="url(#ad-fin)"/>
+  </g>
+  <path fill="#ffb512" d="M21 10q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm57 43q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z"/>
+</svg>

@@ -80,10 +80,15 @@
       <summary>What if the team is busy?</summary>
       <p>You’ll see our calendar so you can pick a time that works for you.</p>
     </details>
-    <a class="primary faq-call" href="{{setup-url}}">{{call}}Start a setup call</a>
   </div>
 </section>
 </main>
+<div class="setup-dock" hidden>
+  <a href="{{setup-url}}" aria-describedby="call-benefits call-notice">
+    <span class="setup-icon" aria-hidden="true">{{call}}</span>
+    <span class="setup-label">Start an AI setup call<small>Free · 15 minutes with an AI expert</small></span>
+  </a>
+</div>
 </div>
 {{conversation}}
 <script>{{script}}</script>

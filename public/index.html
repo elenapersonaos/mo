@@ -1052,7 +1052,28 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .chat-compare caption{text-align:left;font-weight:700;font-size:16px;letter-spacing:-.025em;padding-bottom:5px}
 .chat-compare tbody th{font-weight:700;color:#161b24}
 
-.faq-call{margin:28px auto 0;min-height:50px;font-size:17px;padding-inline:26px}
+/* Leave room for the fixed call link when focusing a control or reading the last answer. */
+html{--dock-space:calc(84px + env(safe-area-inset-bottom));scroll-padding-bottom:var(--dock-space)}
+.mo-faq{padding-bottom:calc(var(--dock-space) + 32px)}
+.setup-dock{
+  position:fixed;inset:auto 0 0;z-index:45;
+  padding:9px 5% calc(9px + env(safe-area-inset-bottom));background:#fffffff5;
+  border-top:1px solid #e8ecf2;box-shadow:0 -6px 24px #17284909;
+}
+body:has(dialog[open]) .setup-dock{display:none}
+.setup-dock a{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:auto;width:min(100%,370px);min-height:56px;padding:7px 10px;border-radius:99px;
+  background:linear-gradient(#deff90,#bff448);color:#111b0c;
+  box-shadow:inset 0 -1px 2px #608b2244,0 3px 10px #8ece3340;
+  font-size:clamp(17px,4.9vw,20px);letter-spacing:-.035em;font-weight:700;
+}
+.setup-dock .setup-icon{width:38px;aspect-ratio:1;border-radius:50%;color:#caff58;background:#132110}
+.setup-dock .call-icon{width:20px;height:20px}
+.setup-dock .setup-label{justify-items:start}
+.setup-dock .setup-label small{font-size:12px}
+.setup-dock a:hover{background:#c7fc51}
+.setup-dock a:focus-visible{outline-color:#174928}
 
 /* Mo's monthly planner leads into the specialist examples. */
 .agent-stories{border-top:1px solid #e7ecf5}
@@ -1160,35 +1181,61 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   @keyframes show-plan{from{opacity:.55;transform:translateY(5px)}}
 }
 
-/* Match the artwork to its booking results at the same spend. */
+/* Each step shares the same grid cell so changing steps keeps the page still. */
+#agent-ads .goal-art{width:48%}
 .story-example .story-ads{
-  width:100%;overflow:hidden;text-align:left;background:white;
+  display:grid;width:100%;overflow:hidden;text-align:left;background:white;
   border-radius:4.4cqi;box-shadow:var(--shadow);
 }
+.story-ads [data-ad-panel]{grid-area:1/1;display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.story-ads [data-ad-panel][hidden]{visibility:hidden}
 .ad-heading{
   display:flex;align-items:center;gap:1.7cqi;padding:2.7cqi 4.8cqi;
   border-bottom:1px solid #e8edf5;
 }
 .ad-heading small{margin-right:auto;color:#475775;font-weight:700}
 .ad-heading .plan-icon{width:5.4cqi}
-.ad-comparison{
-  display:grid;grid-template-columns:41% 1fr;align-items:center;
-  gap:5cqi;padding:3.4cqi 4.8cqi;
+.ad-formats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;
+  padding:4cqi 3cqi 3.2cqi;gap:1cqi;text-align:center;
 }
-.ad-comparison .creative{border-radius:2.5cqi;box-shadow:0 1cqi 2.5cqi #1121371c}
-.ad-numbers b{font-size:.9em;color:#475775}
-.ad-numbers b span{text-transform:capitalize}
-.ad-numbers strong{font-size:6.3cqi;line-height:1.1;margin-top:.15em}
-.ad-numbers dl{margin:3.6cqi 0 0;color:#49556b;font-size:clamp(12px,3.65cqi,17px)}
-.ad-numbers dl div{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-block:2.1cqi;border-top:1px solid #e3e9f2;
+.ad-formats figure>div{position:relative;width:86%;margin:auto}
+.ad-formats figcaption{margin-top:2.4cqi;font-size:clamp(12px,3.75cqi,18px);font-weight:700}
+.ad-formats small{font-weight:400;font-size:clamp(11px,3.25cqi,15px)}
+.ad-film,.story-ads .creative{border-radius:2.2cqi;box-shadow:0 .7cqi 1.8cqi #11213720}
+.ad-film{aspect-ratio:4/5;overflow:hidden}
+.ad-film img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 61%}
+.ad-film::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:9px;
+  background:linear-gradient(90deg,#ff3549 34%,#fffa 34%);
 }
-.ad-numbers dd{margin:0;font-weight:700;color:#121722}
-.ad-numbers dl div:last-child{padding-bottom:0}
+.ad-slides{isolation:isolate}
+.ad-slides::before,.ad-slides::after{
+  content:"";position:absolute;z-index:-1;inset:5% -6% 7% 8%;rotate:6deg;border-radius:2cqi;
+  background:#ffc568;box-shadow:0 .4cqi 1cqi #12213a21;
+}
+.ad-slides::before{inset:7% 8% 5% -6%;rotate:-6deg;background:#91c4ad}
+.ad-search{display:flex;align-items:center;gap:3cqi;border-top:1px solid #e8edf5;padding:2.8cqi 5cqi}
+.ad-search .plan-icon{width:7cqi}
+.ad-search b{display:block;color:#1e2b9d;font-size:1.08em;font-weight:500;letter-spacing:-.03em}
+.ad-launch{display:grid;grid-template-columns:36% 1fr;gap:5cqi;align-items:center;padding:3cqi 5cqi}
+.ad-launch dl{margin:0}
+.ad-launch dl div+div{border-top:1px solid #e3e9f2;padding-top:2.1cqi;margin-top:2.1cqi}
+.ad-launch dt,.ad-performance thead{color:#56637a;font-size:clamp(12px,3.3cqi,16px)}
+.ad-launch dd{margin:0;font-weight:700;letter-spacing:-.03em}
+.ad-performance{
+  border-collapse:collapse;width:91%;margin:2.1cqi auto;
+  text-align:center;font-size:clamp(12px,3.8cqi,18px);font-variant-numeric:tabular-nums;
+}
+.ad-performance :is(th,td){padding:1.3cqi}
+.ad-performance th:first-child{text-align:left}
+.ad-performance th>span{display:inline-block;vertical-align:middle;width:7.5cqi;margin-right:2cqi}
+.ad-performance .creative{border-radius:1cqi;box-shadow:none}
+.ad-winner{background:#ecfbf1;color:#096235;font-weight:700}
+.ad-winner b{display:inline-block;margin-left:.15em;font-size:.78em;color:white;background:#087645;padding:.12em .52em;border-radius:99px}
 .ad-advice{
   display:flex;align-items:center;gap:2cqi;padding:2.1cqi 4.8cqi 2.1cqi 3.4cqi;
-  color:#334362;font-size:clamp(12px,3.7cqi,17px);line-height:1.36;
+  color:#334362;font-size:clamp(12px,3.6cqi,17px);line-height:1.36;
   background:#f4f8ff;text-wrap:pretty;
 }
 .ad-advice .guide-icon{width:11.4cqi}
@@ -1256,8 +1303,13 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
   .agent-story .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
   :is(#agent-mo,#agent-ads){row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
-  #agent-ads{row-gap:clamp(14px,3.4vw,16px);padding-block:16px}
+  #agent-ads{row-gap:14px;padding-block:14px}
+  #ads-job{font-size:clamp(26px,8.4vw,42px)}
+  #agent-ads .story-choices{margin-top:15px}
+  #agent-ads .story-choices button{padding-block:2.5cqi}
+  #agent-ads .story-choices .goal-art{width:min(48%,60px)}
   :is(#agent-mo,#agent-ads) .story-who .guide-icon{width:clamp(58px,18vw,81px)}
+  #agent-ads .story-who .guide-icon{width:clamp(58px,17vw,74px)}
   :is(#agent-mo,#agent-ads) .story-copy p{margin-top:11px}
   .story-choices{margin-top:clamp(16px,4.5cqi,19px)}
   .story-choices button{padding-block:3cqi 2.7cqi}
@@ -1269,6 +1321,15 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .story-example>div{width:96%;font-size:clamp(13px,4cqi,17px)}
   .story-example .story-social{width:88%}
   .story-example .story-site{width:98%}
+}
+@media(max-width:799px) and (max-height:700px){
+  #agent-ads{padding-block:9px;row-gap:10px}
+  #agent-ads .story-who{margin-bottom:5px}
+  #agent-ads .story-who .guide-icon{width:54px}
+  #agent-ads .story-copy p{margin-top:8px;font-size:15px}
+  #agent-ads .story-choices{margin-top:11px}
+  #agent-ads .story-choices button{gap:1.1cqi;padding-block:2cqi}
+  #agent-ads .story-choices .goal-art{width:42%}
 }
 </style>
 </head><body id="top">
@@ -1322,7 +1383,7 @@ Start a setup call</a></div></header>
     <b class="team-mark">Mo<span>.</span></b>
   </div>
   <button class="team-start" data-agent="mo" type="button" aria-label="Mo — Watch him plan your campaign and organize the team" aria-haspopup="dialog" aria-controls="agent-preview"></button>
-  <button class="specialist role-ads" data-agent="ads" type="button" aria-label="Ads — Image ads for Facebook and Instagram" aria-haspopup="dialog" aria-controls="agent-preview">
+  <button class="specialist role-ads" data-agent="ads" type="button" aria-label="Ads — Create, launch and optimize campaigns" aria-haspopup="dialog" aria-controls="agent-preview">
     <span class="role-art" aria-hidden="true">
       <span class="body-shape"><img src="assets/optimized/agent-ads.webp" alt="" width="800" height="800" draggable="false"><i class="role-eyes"></i></span>
       <span class="role-badge"><svg viewBox="0 0 64 64"><path d="M31 26Q24 14 18 14C8 14 3 35 3 42c0 10 11 11 16 5C26 39 36 14 45 14c9 0 16 19 16 29 0 8-9 11-15 4C39 39 24 12 18 14" fill="none" stroke="#0866ff" stroke-width="6.2" stroke-linecap="round"/></svg></span>
@@ -1336,7 +1397,7 @@ Start a setup call</a></div></header>
 <g id="brand-facebook"><rect x="2" y="2" width="28" height="28" rx="7" fill="#1877f2"/><path fill="white" d="M18 30v-11h4l.8-5h-4.7v-2c0-3 2-3 5-2.6V5C17 4 13 5 13 12v2H9v5h4v11Z"/></g>
 <g id="brand-instagram"><rect x="34" y="2" width="28" height="28" rx="7.5" fill="url(#insta)"/><g stroke="white" stroke-width="2" fill="none"><rect x="39" y="7" width="18" height="18" rx="5"/><circle cx="48" cy="16" r="4.3"/></g><circle cx="53.6" cy="10.4" r="1.25" fill="white"/></g>
 <rect x="2" y="34" width="28" height="28" rx="7" fill="#090a0c"/><g fill="none" stroke-width="3.6"><path id="tt-mark" d="M14 47a4.4 4.4 0 1 0 3.5 4.4V39q.5 6 6.5 6" stroke="#1bdbe2"/><use href="#tt-mark" stroke="#f30353" x="2" y="1.6"/><use href="#tt-mark" stroke="white" x="1" y=".8"/></g>
-<rect x="34" y="37.2" width="28" height="22" rx="6.8" fill="#f80812"/><path d="M45 43l9 5-9 5Z" fill="white"/></svg></span>
+<g id="brand-youtube"><rect x="34" y="37.2" width="28" height="22" rx="6.8" fill="#f80812"/><path d="M45 43l9 5-9 5Z" fill="white"/></g></svg></span>
     </span>
     <span class="role-label">Social</span>
   </button>
@@ -1626,99 +1687,154 @@ Compare bookings by ad</li>
           <span class="story-role">Your Advertising Specialist</span>
         </strong>
       </div>
-      <h2 id="ads-job">Which ad gets the most bookings?</h2>
-      <p>Your agent tests photos and headlines on Facebook and Instagram. Pick an ad to see the results.</p>
-      <div class="story-choices" role="group" aria-label="Choose what the sample ad highlights">
-        <button type="button" data-ad="price" aria-pressed="false" aria-controls="ad-preview">
+      <h2 id="ads-job">What ads can we run?</h2>
+      <p>Your agent creates and launches ads, then shifts your budget to the ones that bring in customers.</p>
+      <div class="story-choices" role="group" aria-label="Explore the steps of a sample ad campaign">
+        <button type="button" data-ad="create" aria-pressed="true" aria-controls="ad-preview">
           <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
   <defs>
-    <linearGradient id="tag-face" x2=".35" y2="1"><stop stop-color="#ffef96"/><stop offset=".5" stop-color="#ffbe28"/><stop offset="1" stop-color="#ff8014"/></linearGradient>
-    <linearGradient id="tag-dollar" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fffae1"/></linearGradient>
-    <linearGradient id="tag-loop" x2="1" y2=".2"><stop stop-color="#ff8860"/><stop offset=".45" stop-color="#ff371c"/><stop offset="1" stop-color="#dc1d12"/></linearGradient>
-    <path id="tag-shape" d="M10 40 44 10q3-3 9-2l23 4q5 1 6 6l3 22q1 5-4 9L48 74q-6 5-11-1L9 51q-6-6 1-11Z"/>
-    <path id="tag-s" d="M55 34c-3-7-19-7-19 1 0 8 19 4 19 12s-16 9-20 1m10-23v33"/>
+    <linearGradient id="ad-sky" x2=".3" y2="1"><stop stop-color="#3f9eff"/><stop offset="1" stop-color="#b5fbff"/></linearGradient>
+    <linearGradient id="ad-hill" x2=".2" y2="1"><stop stop-color="#86ff7b"/><stop offset=".55" stop-color="#24d678"/><stop offset="1" stop-color="#009e75"/></linearGradient>
+    <linearGradient id="ad-photo" x2=".7" y2="1"><stop stop-color="#96baff"/><stop offset=".5" stop-color="#4375ff"/><stop offset="1" stop-color="#173edb"/></linearGradient>
+    <linearGradient id="ad-play" x2=".25" y2="1"><stop stop-color="#ffada7"/><stop offset=".5" stop-color="#ff465d"/><stop offset="1" stop-color="#ef1046"/></linearGradient>
   </defs>
-  <use href="#tag-shape" fill="#d96a13" y="2"/>
-  <use href="#tag-shape" fill="url(#tag-face)" stroke="#ffe086"/>
-  <path d="m11 41 34-30q3-2 8-2l22 4" stroke="#fff" stroke-width="2" stroke-opacity=".66" stroke-linecap="round"/>
-  <circle cx="68" cy="25" r="7.4" fill="#ffdb87"/>
-  <circle cx="68" cy="24" r="6.6" fill="#ad4111"/>
-  <path d="M68 23C81-6 107 5 86 23" stroke="url(#tag-loop)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M68 21C74 10 81 5 89 6" stroke="#ffc4a7" stroke-width="1.6" stroke-linecap="round"/>
-  <g transform="rotate(-11 45 42)" stroke-width="5.8" stroke-linecap="round">
-    <use href="#tag-s" stroke="#d97b17" y="2"/><use href="#tag-s" stroke="url(#tag-dollar)"/>
+  <g transform="rotate(-10 42 39)">
+    <rect x="9" y="11" width="67" height="55" rx="10" fill="#1645c7"/>
+    <rect x="9" y="8" width="67" height="55" rx="10" fill="url(#ad-photo)" stroke="#94c1ff"/>
+    <rect x="14" y="13" width="57" height="45" rx="6" fill="white"/>
+    <rect x="17" y="16" width="51" height="39" rx="4" fill="url(#ad-sky)"/>
+    <circle cx="29" cy="28" r="7.5" fill="#fff497"/><circle cx="29" cy="28" r="6" fill="#ffcd34"/>
+    <path fill="#16bc8a" d="M17 47 29 37q3-3 7 0l23 18H21q-4 0-4-4Z"/>
+    <path fill="url(#ad-hill)" d="m25 55 25-25q4-4 8 0l10 11v10q0 4-4 4Z"/>
+    <path d="M16 11h46" stroke="#cce5ff" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(9 70 55)">
+    <rect x="48" y="40" width="44" height="33" rx="10" fill="#ba0643"/>
+    <rect x="48" y="37" width="44" height="33" rx="10" fill="url(#ad-play)" stroke="#ff949a"/>
+    <path d="M53 42Q55 39 62 39H79" stroke="#ffd6d2" stroke-width="2" stroke-linecap="round"/>
+    <path d="M64 47q0-3 3-1l12 6q3 1.5 0 3.5l-12 6q-3 2-3-1Z" fill="#fff"/>
   </g>
 </svg>
-<span>Price</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Create</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 
         </button>
-        <button type="button" data-ad="comfort" aria-pressed="true" aria-controls="ad-preview">
+        <button type="button" data-ad="launch" aria-pressed="false" aria-controls="ad-preview">
           <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
   <defs>
-    <linearGradient id="home-face" x2=".08" y2="1"><stop stop-color="#a6ccff"/><stop offset=".55" stop-color="#f8fcff"/><stop offset="1" stop-color="#d6e7ff"/></linearGradient>
-    <linearGradient id="home-roof" x2=".18" y2="1"><stop stop-color="#62d4ff"/><stop offset=".54" stop-color="#3384ff"/><stop offset="1" stop-color="#0955ed"/></linearGradient>
-    <linearGradient id="home-door" x2=".24" y2="1"><stop stop-color="#ffc840"/><stop offset="1" stop-color="#ff881b"/></linearGradient>
-    <radialGradient id="home-heart" cx=".25" cy=".1" r=".95"><stop stop-color="#ffccd3"/><stop offset=".4" stop-color="#ff6974"/><stop offset="1" stop-color="#ee1048"/></radialGradient>
+    <linearGradient id="ad-fuselage"><stop stop-color="#83a5fa"/><stop offset=".26" stop-color="#fff"/><stop offset=".52" stop-color="#f8faff"/><stop offset=".9" stop-color="#8da9ed"/><stop offset="1" stop-color="#6479cc"/></linearGradient>
+    <linearGradient id="ad-fin" x2=".86" y2="1"><stop stop-color="#ffb269"/><stop offset=".42" stop-color="#ff6023"/><stop offset=".77" stop-color="#fb301b"/><stop offset="1" stop-color="#c21b16"/></linearGradient>
+    <radialGradient id="ad-window" cx=".3" cy=".2" r=".8"><stop stop-color="#92f4ff"/><stop offset=".45" stop-color="#1ab0ff"/><stop offset="1" stop-color="#1253e4"/></radialGradient>
+    <linearGradient id="ad-exhaust" x2="0" y2="1"><stop stop-color="#ff5700"/><stop offset=".5" stop-color="#ffad08"/><stop offset="1" stop-color="#ffe638"/></linearGradient>
   </defs>
-  <g transform="rotate(-6 44 39)">
-    <rect x="58" y="10" width="12" height="25" rx="3" fill="#1355dc"/>
-    <path d="M15 33 43 10l31 23v31q0 7-7 7H22q-7 0-7-7Z" fill="#829fdd"/>
-    <path d="M13 31 42 9l30 22v30q0 7-7 7H20q-7 0-7-7Z" fill="url(#home-face)" stroke="#f6faff"/>
-    <path d="M9 36 39 11q3-3 7 0l30 25" stroke="#104dd7" stroke-width="12" stroke-linecap="round"/>
-    <path d="M9 33 39 8q3-3 7 0l30 25" stroke="url(#home-roof)" stroke-width="11" stroke-linecap="round"/>
-    <path d="M7 31 38 6q4-4 9 0" stroke="#bdefff" stroke-linecap="round" stroke-width="2"/>
-    <path d="M23 68V48a9 9 0 0 1 18 0v20" fill="url(#home-door)"/>
-    <circle cx="36" cy="57" r="1.6" fill="#a3591d"/>
-    <rect x="47" y="37" width="16" height="16" rx="3" fill="#ffbc21" stroke="#fff" stroke-width="2"/>
-    <path d="M55 37v16m-8-8h16" stroke="white" stroke-width="2"/>
+  <g transform="translate(51 39) rotate(45)">
+    <path d="M-9 24Q-14 34 0 49 14 34 9 24Z" fill="url(#ad-exhaust)"/>
+    <path d="M-5 26Q-7 32 0 41 7 32 5 26Z" fill="#fff295"/>
+    <path d="M-13-4Q-32 4-28 29q1 4 4 1 10-12 24-12 14 0 24 12 3 3 4-1Q32 4 13-4" fill="url(#ad-fin)"/>
+    <path d="m-12 18-1 6q0 3 4 3H9q4 0 4-3l-1-6" fill="#314992"/>
+    <path d="M0-47C-21-29-21 6-13 20q13 4 26 0C21 6 21-29 0-47Z" fill="url(#ad-fuselage)" stroke="#9ebbfc"/>
+    <path d="M-13-25Q-9-39-2-47q2-2 4 0 7 8 11 22Q0-22-13-25Z" fill="url(#ad-fin)"/>
+    <path d="M-8-30-3-41" stroke="#ffce96" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cy="-7" r="11" fill="#fff"/><circle cy="-7" r="10" fill="#2548ad"/>
+    <circle cy="-7" r="8" fill="url(#ad-window)"/><path d="M-5-8q1-4 5-4" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M0 6Q-8 14-3 34q3 6 6 0Q8 14 0 6Z" fill="url(#ad-fin)"/>
   </g>
-  <g transform="rotate(10 74 58)">
-    <path d="M74 77C37 55 61 33 74 48 88 33 111 55 74 77" fill="#bf215b"/>
-    <path d="M74 75C37 53 61 31 74 46 88 31 111 53 74 75" fill="url(#home-heart)" stroke="#ff95b3"/>
-    <path d="M59 52q0-5 6-6" stroke="white" stroke-width="2.8" stroke-linecap="round" opacity=".73"/>
-  </g>
+  <path fill="#ffb512" d="M21 10q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm57 43q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z"/>
 </svg>
-<span>Comfort</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Launch</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 
         </button>
-        <button type="button" data-ad="details" aria-pressed="false" aria-controls="ad-preview">
+        <button type="button" data-ad="optimize" aria-pressed="false" aria-controls="ad-preview">
           <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
   <defs>
-    <linearGradient id="checklist-board" x2=".4" y2="1"><stop stop-color="#c8aeff"/><stop offset=".5" stop-color="#9260ff"/><stop offset="1" stop-color="#5828ec"/></linearGradient>
-    <linearGradient id="checklist-clip" x2="0" y2="1"><stop stop-color="#eef3ff"/><stop offset=".48" stop-color="#c4d1f2"/><stop offset="1" stop-color="#899dc4"/></linearGradient>
-    <radialGradient id="checklist-badge" cx=".32" cy=".06" r="1"><stop stop-color="#8dffba"/><stop offset=".42" stop-color="#23e477"/><stop offset="1" stop-color="#00a95d"/></radialGradient>
+    <linearGradient id="ad-bars" x2=".2" y2="1"><stop stop-color="#74d7ff"/><stop offset=".38" stop-color="#28a2ff"/><stop offset="1" stop-color="#1761ef"/></linearGradient>
+    <linearGradient id="ad-rise" x2=".2" y2="1"><stop stop-color="#acff69"/><stop offset=".5" stop-color="#31df67"/><stop offset="1" stop-color="#01b466"/></linearGradient>
+    <path id="ad-trend" d="m11 39 22-21q3-3 7-1l12 7L66 12l-6-4q-3-3 1-4l25-1q5 0 3 5l-7 22q-1 4-5 1l-4-9-16 14q-4 3-7 1l-12-7-19 18q-6 5-10-2-2-4 2-7Z"/>
   </defs>
-  <g transform="rotate(-8 44 43)">
-    <rect x="16" y="10" width="56" height="64" rx="8" fill="#481db9"/>
-    <rect x="15" y="7" width="56" height="64" rx="8" fill="url(#checklist-board)" stroke="#b89bff"/>
-    <rect x="21" y="13" width="44" height="51" rx="4" fill="#feffff"/>
-    <rect x="29" y="8" width="28" height="10" rx="3" fill="#5c64a0"/>
-    <rect x="29" y="6" width="28" height="10" rx="3" fill="url(#checklist-clip)"/>
-    <circle cx="43" cy="7" r="5" fill="url(#checklist-clip)"/><circle cx="43" cy="7" r="2" fill="#6979a6"/>
-    <path d="m27 28 3 3 5-6m-8 16 3 3 5-6m-8 16 3 3 5-6" stroke="#834cff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M41 28h16M41 41h16M41 54h12" stroke="#a9b8d5" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(2 2)" fill="#1444ce">
+    <rect x="14" y="55" width="18" height="18" rx="5"/>
+    <rect x="40" y="44" width="18" height="29" rx="5"/>
+    <rect x="66" y="35" width="18" height="38" rx="5"/>
   </g>
-  <circle cx="71" cy="60" r="18" fill="#068648"/>
-  <circle cx="71" cy="58" r="18" fill="url(#checklist-badge)" stroke="#c2ffdd"/>
-  <path d="m62 58 6 6 12-13" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="url(#ad-bars)" stroke="#4cb5ff">
+    <rect x="14" y="55" width="18" height="18" rx="5"/>
+    <rect x="40" y="44" width="18" height="29" rx="5"/>
+    <rect x="66" y="35" width="18" height="38" rx="5"/>
+  </g>
+  <path d="M17 59q0-2 4-2h6M43 48q0-2 4-2h6M69 39q0-2 4-2h6" stroke="#ceffff" stroke-width="2" stroke-linecap="round"/>
+  <use href="#ad-trend" fill="#098952" y="2.5"/>
+  <use href="#ad-trend" fill="url(#ad-rise)" stroke="#65e984"/>
+  <path d="m14 39 20-19q2-2 5 0l9 5m16-19 19-1" stroke="#deffb9" stroke-width="2" stroke-linecap="round"/>
 </svg>
-<span>Details</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Optimize</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 
         </button>
       </div>
     </div>
     <div class="story-example">
-      <div class="story-ads">
-        <div class="ad-heading">
-          <small>Canyon Air · Sample results</small>
-          <svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
+      <div class="story-ads" id="ad-preview" aria-live="polite" aria-atomic="true">
+        <div data-ad-panel="create">
+          <div class="ad-heading">
+            <small>Canyon Air · Sample ads</small>
+            <svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
+<svg class="plan-icon" role="img" aria-label="Instagram" viewBox="34 2 28 28"><use href="#brand-instagram"/></svg>
+<svg class="plan-icon" role="img" aria-label="YouTube" viewBox="34 34 28 28"><use href="#brand-youtube"/></svg>
+<svg class="plan-icon" role="img" aria-label="Google" viewBox="0 0 24 24"><use href="#brand-google"/></svg>
+
+          </div>
+          <div class="ad-formats">
+            <figure>
+              <div data-ad-art="0"></div>
+              <figcaption>Image ads<small>Photos &amp; offers</small></figcaption>
+            </figure>
+            <figure>
+              <div class="ad-film">
+                <img src="assets/campaign/air-video-poster.webp" loading="lazy" alt="Video preview of a homeowner’s AC check">
+              </div>
+              <figcaption>Video ads<small>Demos &amp; FAQs</small></figcaption>
+            </figure>
+            <figure>
+              <div class="ad-slides" data-ad-art="2"></div>
+              <figcaption>Slideshows<small>How it works</small></figcaption>
+            </figure>
+          </div>
+          <div class="ad-search">
+            <svg class="plan-icon" role="img" aria-label="Google" viewBox="0 0 24 24"><use href="#brand-google"/></svg>
+<div><small>Search ads · Sponsored</small><b>$79 AC Tune-Up in Temecula</b></div>
+          </div>
+        </div>
+        <div data-ad-panel="launch" hidden>
+          <div class="ad-heading">
+            <small>Canyon Air · Sample launch</small>
+            <svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
 <svg class="plan-icon" role="img" aria-label="Instagram" viewBox="34 2 28 28"><use href="#brand-instagram"/></svg>
 
+          </div>
+          <div class="ad-launch">
+            <div data-ad-art="1"></div>
+            <dl>
+              <div><dt>Audience</dt><dd>Temecula homeowners</dd></div>
+              <div><dt>Budget</dt><dd><span data-ad-spend></span> per image ad</dd></div>
+              <div><dt>Where clicks go</dt><dd>Thursday booking page</dd></div>
+            </dl>
+          </div>
+          <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“I’ll run three ads on Facebook and Instagram and track bookings from each one.”</p>
         </div>
-        <div id="ad-preview" aria-live="polite" aria-atomic="true"></div>
+        <div data-ad-panel="optimize" hidden>
+          <div class="ad-heading">
+            <small>Canyon Air · Sample results</small>
+            <svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
+<svg class="plan-icon" role="img" aria-label="Instagram" viewBox="34 2 28 28"><use href="#brand-instagram"/></svg>
+
+          </div>
+          <table class="ad-performance">
+            <thead><tr><th scope="col">Image ad</th><th scope="col">Bookings</th><th scope="col">Per booking</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“I’ll pause Ad 3, shift its budget to Ad 2 and test a new headline next week.”</p>
+        </div>
       </div>
     </div>
-    <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See how we created these ads <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See Mo plan this campaign <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </section>
 
   <section class="agent-story" id="agent-pages" aria-labelledby="pages-job">
@@ -1876,11 +1992,16 @@ Compare bookings by ad</li>
       <summary>What if the team is busy?</summary>
       <p>You’ll see our calendar so you can pick a time that works for you.</p>
     </details>
-    <a class="primary faq-call" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
-Start a setup call</a>
   </div>
 </section>
 </main>
+<div class="setup-dock" hidden>
+  <a href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now" aria-describedby="call-benefits call-notice">
+    <span class="setup-icon" aria-hidden="true"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+</span>
+    <span class="setup-label">Start an AI setup call<small>Free · 15 minutes with an AI expert</small></span>
+  </a>
+</div>
 </div>
 <dialog id="agent-preview" aria-labelledby="demo-title" data-app="chatgpt">
   <div class="demo-top">
@@ -1933,8 +2054,8 @@ Start a setup call</a>
       <span id="demo-count" hidden></span>
       <button type="button" data-demo-action="next">What’s next? ↓</button>
     </div>
-    <a class="primary" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
-Start a setup call</a>
+    <a class="primary" href="https://talk.personaos.com/start/team?team=personaos&amp;talk=now" aria-describedby="call-benefits call-notice"><svg aria-hidden="true" class="call-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 16.5v3.1a2 2 0 0 1-2.26 2 18.3 18.3 0 0 1-8.03-2.86 18 18 0 0 1-5.48-5.48 18.3 18.3 0 0 1-2.85-8.09 2 2 0 0 1 2-2.23h3a2 2 0 0 1 2 1.73c.13.98.37 1.96.71 2.88a2 2 0 0 1-.45 2.11L8.27 10.9a15.04 15.04 0 0 0 4.8 4.81l1.27-1.27a2 2 0 0 1 2.1-.46c.92.34 1.9.58 2.88.71a2 2 0 0 1 1.58 1.81Z" fill="currentColor" stroke="none"/><path d="M14.9 3a8 8 0 0 1 6.1 6.1m-6-2.3a4.3 4.3 0 0 1 2.3 2.3"/></svg>
+Start an AI setup call</a>
   </div>
   <div class="demo-sr" role="status" aria-live="polite" aria-atomic="true"></div>
 </dialog>
@@ -2121,7 +2242,7 @@ window.moSamples = [
   const $ = (s, root = document) => root.querySelector(s);
   const list = (s, root = document) => Array.from(root.querySelectorAll(s));
   const compactNames = {mo:'Mo',ads:'Ads',social:'Social',pages:'Pages',google:'Google',followup:'Replies',data:'Data',competitors:'Rivals'};
-  const jobs = {mo:'Chief Marketing Officer',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
+  const jobs = {mo:'Chief Marketing Officer',ads:'Ad campaigns',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
@@ -2131,11 +2252,11 @@ window.moSamples = [
       advice:'I’ll coordinate all seven agents to help fill those eight openings. Here’s what each one will do.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
-      ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
-      adIdeas:[
-        {key:'price', note:'I’d try the $79 headline with the warm home photo next.'},
-        {key:'comfort', note:'I’d run this one again. It got the most bookings on the same budget.'},
-        {key:'details', note:'I’d save the checklist for the booking page and keep the ad simple.'}
+      ad:[
+        'Mo, what ads could we run for Thursday tune-ups?',
+        'We can show the price in a photo, make a video walkthrough, explain the steps in a slideshow or reach people searching for AC service. What do callers ask first?',
+        'They ask about the price and what’s included. I want to know which ad gets bookings.',
+        'I’ll start with three image ads on Facebook and Instagram. Each links to Thursday’s booking page. Every week I’ll compare the cost per booking, pause weak ads and test a new headline against the winner.'
       ],
       caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
       page:'Let them pick a Thursday without signing up for a service plan.',
@@ -2154,25 +2275,16 @@ window.moSamples = [
   const assigned = ['ads','pages','google','followup','social','competitors','data'];
   const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors','Ad results'];
   const weeks = [1,1,2,2,3,3,4];
-  // Use the same ad order, artwork and results as the Data agent.
-  function adPanels(brand, selected) {
+  // The ad test and the Data agent share artwork, spend and booking counts.
+  function adResultsRows(brand) {
     const {ids, counts, spend} = brand.adResults;
-    return plans[brand.key].adIdeas.map(({key,note},i)=>{
-      const bookings=counts[i];
-      return `<div data-ad-panel="${key}"${key===selected?'':' hidden'}>
-        <div class="ad-comparison">
-          ${window.moArt(brand,ids[i])}
-          <div class="ad-numbers">
-            <b>Ad ${i+1} · <span>${key}</span></b>
-            <strong>${bookings} booking${bookings===1?'':'s'}</strong>
-            <dl>
-              <div><dt>Ad spend</dt><dd>$${spend}</dd></div>
-              <div><dt>Per booking</dt><dd>$${spend/bookings}</dd></div>
-            </dl>
-          </div>
-        </div>
-        <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“${note}”</p>
-      </div>`;
+    const best = counts.indexOf(Math.max(...counts));
+    return counts.map((bookings,i)=>{
+      const winner = i === best;
+      return `<tr${winner?' class="ad-winner"':''}>
+        <th scope="row"><span aria-hidden="true">${window.moArt(brand,ids[i])}</span>Ad ${i+1}${winner?' <b>Best</b>':''}</th>
+        <td>${bookings}</td><td>$${spend/bookings}</td>
+      </tr>`;
     }).join('');
   }
   function taskCard(plan,key) {
@@ -2273,7 +2385,11 @@ window.moSamples = [
     const actions = Object.fromEntries(list('[data-demo-action]',dialog).map(b=>[b.dataset.demoAction,b]));
     const brand=window.moSamples.find(sample=>sample.key==='air');
     // Show the campaign's actual artwork before visitors open a conversation.
-    $('#ad-preview').innerHTML=adPanels(brand,$('[data-ad][aria-pressed="true"]').dataset.ad);
+    for (const art of list('[data-ad-art]')) {
+      art.innerHTML=window.moArt(brand,brand.adResults.ids[art.dataset.adArt]);
+    }
+    $('[data-ad-spend]').textContent='$'+brand.adResults.spend;
+    $('.ad-performance tbody').innerHTML=adResultsRows(brand);
     $('.story-social').innerHTML=window.moMeme(brand);
     const storageKey='mo:monthly-chat:v2';
     let progress={};
@@ -2300,7 +2416,7 @@ window.moSamples = [
     const card=$('#demo-next-card');
     let resultAt=0;
     const suggestions={
-      ads:'Let’s test three ways to introduce your offer.',
+      ads:'Let’s plan a campaign for your offer.',
       pages:'Let’s build a complete landing page where homeowners can request a Thursday tune-up.',
       google:'Let’s help people find that page when they search on Google.',
       followup:'Let’s draft a reply for the first person who gets in touch.',
@@ -2594,6 +2710,14 @@ window.moSamples = [
 'use strict';
 document.addEventListener('DOMContentLoaded',()=>{
   const $=selector=>document.querySelector(selector);
+  // The full hero includes the call details and team credits.
+  const dock=$('.setup-dock');
+  const hero=$('.proposal-hero');
+  new IntersectionObserver(entries=>{
+    const latest=entries[entries.length-1];
+    dock.hidden=latest.boundingClientRect.bottom>0;
+  },{threshold:[0,0.001]}).observe(hero);
+
   const stage=$('.team-stage');
   const members=[...stage.querySelectorAll('[data-agent]')];
   function portraitFor(button){

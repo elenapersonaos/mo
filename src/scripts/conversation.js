@@ -4,7 +4,7 @@
   const $ = (s, root = document) => root.querySelector(s);
   const list = (s, root = document) => Array.from(root.querySelectorAll(s));
   const compactNames = {mo:'Mo',ads:'Ads',social:'Social',pages:'Pages',google:'Google',followup:'Replies',data:'Data',competitors:'Rivals'};
-  const jobs = {mo:'Chief Marketing Officer',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
+  const jobs = {mo:'Chief Marketing Officer',ads:'Ad campaigns',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
@@ -14,11 +14,11 @@
       advice:'I’ll coordinate all seven agents to help fill those eight openings. Here’s what each one will do.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
-      ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
-      adIdeas:[
-        {key:'price', note:'I’d try the $79 headline with the warm home photo next.'},
-        {key:'comfort', note:'I’d run this one again. It got the most bookings on the same budget.'},
-        {key:'details', note:'I’d save the checklist for the booking page and keep the ad simple.'}
+      ad:[
+        'Mo, what ads could we run for Thursday tune-ups?',
+        'We can show the price in a photo, make a video walkthrough, explain the steps in a slideshow or reach people searching for AC service. What do callers ask first?',
+        'They ask about the price and what’s included. I want to know which ad gets bookings.',
+        'I’ll start with three image ads on Facebook and Instagram. Each links to Thursday’s booking page. Every week I’ll compare the cost per booking, pause weak ads and test a new headline against the winner.'
       ],
       caption:'Two tune-up spots open this Thursday in Temecula. Canyon Air checks one AC or heater for $79. No membership required. Request a time below.',
       page:'Let them pick a Thursday without signing up for a service plan.',
@@ -37,25 +37,16 @@
   const assigned = ['ads','pages','google','followup','social','competitors','data'];
   const taskNames = ['Ads','Landing page','Google','Customer replies','Social media','Competitors','Ad results'];
   const weeks = [1,1,2,2,3,3,4];
-  // Use the same ad order, artwork and results as the Data agent.
-  function adPanels(brand, selected) {
+  // The ad test and the Data agent share artwork, spend and booking counts.
+  function adResultsRows(brand) {
     const {ids, counts, spend} = brand.adResults;
-    return plans[brand.key].adIdeas.map(({key,note},i)=>{
-      const bookings=counts[i];
-      return `<div data-ad-panel="${key}"${key===selected?'':' hidden'}>
-        <div class="ad-comparison">
-          ${window.moArt(brand,ids[i])}
-          <div class="ad-numbers">
-            <b>Ad ${i+1} · <span>${key}</span></b>
-            <strong>${bookings} booking${bookings===1?'':'s'}</strong>
-            <dl>
-              <div><dt>Ad spend</dt><dd>$${spend}</dd></div>
-              <div><dt>Per booking</dt><dd>$${spend/bookings}</dd></div>
-            </dl>
-          </div>
-        </div>
-        <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“${note}”</p>
-      </div>`;
+    const best = counts.indexOf(Math.max(...counts));
+    return counts.map((bookings,i)=>{
+      const winner = i === best;
+      return `<tr${winner?' class="ad-winner"':''}>
+        <th scope="row"><span aria-hidden="true">${window.moArt(brand,ids[i])}</span>Ad ${i+1}${winner?' <b>Best</b>':''}</th>
+        <td>${bookings}</td><td>$${spend/bookings}</td>
+      </tr>`;
     }).join('');
   }
   function taskCard(plan,key) {
@@ -156,7 +147,11 @@
     const actions = Object.fromEntries(list('[data-demo-action]',dialog).map(b=>[b.dataset.demoAction,b]));
     const brand=window.moSamples.find(sample=>sample.key==='air');
     // Show the campaign's actual artwork before visitors open a conversation.
-    $('#ad-preview').innerHTML=adPanels(brand,$('[data-ad][aria-pressed="true"]').dataset.ad);
+    for (const art of list('[data-ad-art]')) {
+      art.innerHTML=window.moArt(brand,brand.adResults.ids[art.dataset.adArt]);
+    }
+    $('[data-ad-spend]').textContent='$'+brand.adResults.spend;
+    $('.ad-performance tbody').innerHTML=adResultsRows(brand);
     $('.story-social').innerHTML=window.moMeme(brand);
     const storageKey='mo:monthly-chat:v2';
     let progress={};
@@ -183,7 +178,7 @@
     const card=$('#demo-next-card');
     let resultAt=0;
     const suggestions={
-      ads:'Let’s test three ways to introduce your offer.',
+      ads:'Let’s plan a campaign for your offer.',
       pages:'Let’s build a complete landing page where homeowners can request a Thursday tune-up.',
       google:'Let’s help people find that page when they search on Google.',
       followup:'Let’s draft a reply for the first person who gets in touch.',

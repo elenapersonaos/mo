@@ -77,30 +77,76 @@
           <span class="story-role">Your Advertising Specialist</span>
         </strong>
       </div>
-      <h2 id="ads-job">Which ad gets the most bookings?</h2>
-      <p>Your agent tests photos and headlines on Facebook and Instagram. Pick an ad to see the results.</p>
-      <div class="story-choices" role="group" aria-label="Choose what the sample ad highlights">
-        <button type="button" data-ad="price" aria-pressed="false" aria-controls="ad-preview">
-          {{ad-price}}<span>Price</span>{{check}}
+      <h2 id="ads-job">What ads can we run?</h2>
+      <p>Your agent creates and launches ads, then shifts your budget to the ones that bring in customers.</p>
+      <div class="story-choices" role="group" aria-label="Explore the steps of a sample ad campaign">
+        <button type="button" data-ad="create" aria-pressed="true" aria-controls="ad-preview">
+          {{ad-create}}<span>Create</span>{{check}}
         </button>
-        <button type="button" data-ad="comfort" aria-pressed="true" aria-controls="ad-preview">
-          {{ad-comfort}}<span>Comfort</span>{{check}}
+        <button type="button" data-ad="launch" aria-pressed="false" aria-controls="ad-preview">
+          {{ad-launch}}<span>Launch</span>{{check}}
         </button>
-        <button type="button" data-ad="details" aria-pressed="false" aria-controls="ad-preview">
-          {{ad-details}}<span>Details</span>{{check}}
+        <button type="button" data-ad="optimize" aria-pressed="false" aria-controls="ad-preview">
+          {{ad-optimize}}<span>Optimize</span>{{check}}
         </button>
       </div>
     </div>
     <div class="story-example">
-      <div class="story-ads">
-        <div class="ad-heading">
-          <small>Canyon Air · Sample results</small>
-          {{facebook}}{{instagram}}
+      <div class="story-ads" id="ad-preview" aria-live="polite" aria-atomic="true">
+        <div data-ad-panel="create">
+          <div class="ad-heading">
+            <small>Canyon Air · Sample ads</small>
+            {{facebook}}{{instagram}}{{youtube-icon}}{{google}}
+          </div>
+          <div class="ad-formats">
+            <figure>
+              <div data-ad-art="0"></div>
+              <figcaption>Image ads<small>Photos &amp; offers</small></figcaption>
+            </figure>
+            <figure>
+              <div class="ad-film">
+                <img src="assets/campaign/air-video-poster.webp" loading="lazy" alt="Video preview of a homeowner’s AC check">
+              </div>
+              <figcaption>Video ads<small>Demos &amp; FAQs</small></figcaption>
+            </figure>
+            <figure>
+              <div class="ad-slides" data-ad-art="2"></div>
+              <figcaption>Slideshows<small>How it works</small></figcaption>
+            </figure>
+          </div>
+          <div class="ad-search">
+            {{google}}<div><small>Search ads · Sponsored</small><b>$79 AC Tune-Up in Temecula</b></div>
+          </div>
         </div>
-        <div id="ad-preview" aria-live="polite" aria-atomic="true"></div>
+        <div data-ad-panel="launch" hidden>
+          <div class="ad-heading">
+            <small>Canyon Air · Sample launch</small>
+            {{facebook}}{{instagram}}
+          </div>
+          <div class="ad-launch">
+            <div data-ad-art="1"></div>
+            <dl>
+              <div><dt>Audience</dt><dd>Temecula homeowners</dd></div>
+              <div><dt>Budget</dt><dd><span data-ad-spend></span> per image ad</dd></div>
+              <div><dt>Where clicks go</dt><dd>Thursday booking page</dd></div>
+            </dl>
+          </div>
+          <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“I’ll run three ads on Facebook and Instagram and track bookings from each one.”</p>
+        </div>
+        <div data-ad-panel="optimize" hidden>
+          <div class="ad-heading">
+            <small>Canyon Air · Sample results</small>
+            {{facebook}}{{instagram}}
+          </div>
+          <table class="ad-performance">
+            <thead><tr><th scope="col">Image ad</th><th scope="col">Bookings</th><th scope="col">Per booking</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="ad-advice"><span class="guide-icon" role="img" aria-label="Mo" data-portrait="mo"></span>“I’ll pause Ad 3, shift its budget to Ad 2 and test a new headline next week.”</p>
+        </div>
       </div>
     </div>
-    <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See how we created these ads {{arrow}}</button>
+    <button class="jump" type="button" data-agent-demo="ads" aria-haspopup="dialog" aria-controls="agent-preview">See Mo plan this campaign {{arrow}}</button>
   </section>
 
   <section class="agent-story" id="agent-pages" aria-labelledby="pages-job">

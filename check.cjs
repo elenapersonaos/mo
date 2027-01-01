@@ -35,6 +35,10 @@ assert.ok(callLinks.some(([a]) => a.includes('class="head-cta"') && a.includes('
 assert.ok(callLinks.some(([a]) => a.includes('id="setup-mo"') &&
   /Set up your business now\s*<small>Live call with an AI expert<\/small>/.test(a)));
 assert.ok(callLinks.some(([a]) => markup.split('id="agent-preview"')[1].split('</dialog>')[0].includes(a)));
+const dock = markup.split('<div class="setup-dock" hidden>')[1].split('</div>')[0];
+assert.ok(callLinks.some(([a]) => dock.includes(a) && a.includes('Start an AI setup call')));
+assert.match(dock, /aria-describedby="call-benefits call-notice"/);
+assert.doesNotMatch(dock, /class="setup-face"/);
 for (const [link] of callLinks) assert.doesNotMatch(link, /data-buy|moCart|disabled/);
 assert.doesNotMatch(markup, /coming soon|id="buy-mo"/i);
 const agents = [...markup.matchAll(/data-agent="([^"]+)"/g)].map(m => m[1]);
@@ -73,7 +77,7 @@ assert.match(markup, /monthly price/);
 console.log('Passed managed-service links, hero, call details, eight agents and Canyon Air HVAC.');
 
 const storyContext={window:{moMeme,moArt}};
-vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks,adPanels};window.moConversation ='),storyContext);
+vm.runInNewContext(fs.readFileSync('src/scripts/conversation.js','utf8').replace('  window.moConversation =','  window.story={plans,assigned,example,weeks,adResultsRows};window.moConversation ='),storyContext);
 const story=storyContext.window.story;
 const storyKeys = ['mo', ...story.assigned];
 assert.deepEqual([...storyKeys].sort(), agents);
@@ -115,22 +119,28 @@ assert.match(ads, /href="#brand-facebook"[\s\S]*href="#brand-instagram"/);
 assert.match(ads, /id="ad-preview" aria-live="polite"/);
 const adChoices = [...ads.matchAll(/<button [^>]*data-ad="([^"]+)"[^>]*>/g)];
 const adKeys = adChoices.map(m => m[1]);
-assert.deepEqual(adKeys, ['price','comfort','details']);
-assert.equal(adChoices.filter(([tag]) => tag.includes('aria-pressed="true"')).length, 1);
-const air = moSamples[0], {ids, counts, spend} = air.adResults;
-for (const [tag, key] of adChoices) {
+assert.deepEqual(adKeys, ['create','launch','optimize']);
+const panels = ads.split('<div data-ad-panel="').slice(1);
+assert.equal(panels.length, adKeys.length);
+for (const [i,[tag,key]] of adChoices.entries()) {
   assert.ok(tag.includes('aria-controls="ad-preview"'));
-  const panels = story.adPanels(air,key).split('<div data-ad-panel="').slice(1);
-  assert.equal(panels.length, adKeys.length);
-  for (const [i,panel] of panels.entries()) {
-    assert.ok(panel.startsWith(adKeys[i]+'"'+(key===adKeys[i]?'':' hidden')+'>'));
-    assert.ok(panel.includes(moArt(air,ids[i])));
-    assert.ok(panel.includes('<strong>'+counts[i]+' booking'+(counts[i]===1?'':'s')+'</strong>'));
-    assert.ok(panel.includes('<dd>$'+spend+'</dd>'));
-    assert.ok(panel.includes('Per booking</dt><dd>$'+spend/counts[i]+'</dd>'));
-  }
+  assert.ok(tag.includes('aria-pressed="' + (i===0) + '"'));
+  assert.ok(panels[i].startsWith(key + '"' + (i===0?'':' hidden') + '>'));
+  assert.ok(panels[i].includes('Sample '));
 }
-console.log('Passed the Ads selector, three campaign previews and booking costs.');
+for (const format of ['Image ads','Video ads','Slideshows','Search ads']) assert.ok(panels[0].includes(format));
+for (const channel of ['facebook','instagram','youtube','google']) assert.ok(panels[0].includes('href="#brand-'+channel+'"'));
+assert.match(panels[1], /Audience[\s\S]*data-ad-spend[\s\S]*booking page/);
+assert.match(panels[2], /Per booking[\s\S]*pause Ad 3[\s\S]*budget to Ad 2[\s\S]*new headline/);
+const air = moSamples[0], {ids, counts, spend} = air.adResults;
+const adRows = story.adResultsRows(air).split('</tr>').filter(Boolean);
+assert.equal(adRows.length, counts.length);
+for (const [i,row] of adRows.entries()) {
+  assert.ok(row.includes(moArt(air,ids[i])));
+  assert.ok(row.includes('<td>'+counts[i]+'</td><td>$'+spend/counts[i]+'</td>'));
+  assert.equal(row.includes('ad-winner'), counts[i]===Math.max(...counts));
+}
+console.log('Passed the ad format gallery, launch example and sample booking costs.');
 for(const brand of moSamples){
   for(const key of ['mo',...story.assigned]){
     const sample=story.example(key,brand);

@@ -4,7 +4,9 @@ This branch presents PersonaOS’s managed AI marketing service. Visitors can ex
 
 ## Live setup calls
 
-The header, **Set up your business now** button, agent chats and FAQ share the DoubleUp link in `SETUP_URL` in `build.py`. It opens the PersonaOS team room. If no one is available, DoubleUp shows the scheduling calendar.
+The header, **Set up your business now** button, agent chats and fixed **Start an AI setup call** button share the DoubleUp link in `SETUP_URL` in `build.py`. It opens the PersonaOS team room. If no one is available, DoubleUp shows the scheduling calendar.
+
+Once the hero scrolls out of view, the fixed button stays at the bottom through the FAQ. An open demo hides it and offers its own call link. The fixed button stays still while the hero button has a pulsing glow.
 
 **Opening a setup link can ring a team member**, including from an offline preview. The automated checks inspect link destinations without placing a call. The sample conversations and animations run locally. This build leaves out the self-service checkout and add-ons.
 
@@ -26,7 +28,7 @@ Serve `public/` for the hosted version. For an offline preview, open `preview.ht
 
 Mo’s three goal buttons switch between local sample plans for a café, a cleaning business and Canyon Air. Match each button’s `data-goal` with its `data-plan` in `src/sections/agents.html`. Each plan has four weeks. The buttons do not collect or send any information. The full conversation uses Canyon Air’s appointment goal.
 
-The Ads section compares price, comfort and service details for Canyon Air. The `data-ad` keys in `src/sections/agents.html` match the `adIdeas` entries in `src/scripts/conversation.js`. Keep them in the same order as the Data agent’s `adResults` in `src/scripts/samples.js`, which supply the artwork order, ad spend and bookings.
+The Ads section walks through Create, Launch and Optimize. Match each `data-ad` with a `data-ad-panel` in `src/sections/agents.html`. Create shows image, video, slideshow and search examples. The video preview uses a still from the Canyon Air walkthrough. Launch and Optimize illustrate a three-image campaign on Facebook and Instagram. The Data agent shares the artwork order, spend and bookings in `adResults` in `src/scripts/samples.js`. The examples are local and never launch ads.
 
 The scrolling sections between the hero and the FAQ live in `src/sections/agents.html` and `src/styles/agents.css`. They follow Mo’s plan in order. Each `data-portrait` reuses the hero character and its `data-agent-demo` button opens the corresponding sample conversation. Keep the example copy in sync with the campaign in `src/scripts/samples.js` and `src/scripts/conversation.js`.
 

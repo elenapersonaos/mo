@@ -2,6 +2,14 @@
 'use strict';
 document.addEventListener('DOMContentLoaded',()=>{
   const $=selector=>document.querySelector(selector);
+  // The full hero includes the call details and team credits.
+  const dock=$('.setup-dock');
+  const hero=$('.proposal-hero');
+  new IntersectionObserver(entries=>{
+    const latest=entries[entries.length-1];
+    dock.hidden=latest.boundingClientRect.bottom>0;
+  },{threshold:[0,0.001]}).observe(hero);
+
   const stage=$('.team-stage');
   const members=[...stage.querySelectorAll('[data-agent]')];
   function portraitFor(button){
