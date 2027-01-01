@@ -124,12 +124,6 @@
 .studio-outline::after{bottom:-2px}
 
 /* The three video styles share a silent clip. Keep the picker stable as it plays. */
-.ad-channels{
-  display:flex;align-items:center;gap:2.4cqi;margin-top:3.3cqi;
-  color:#526079;letter-spacing:-.015em;font-size:clamp(12px,3.54cqi,16px);font-weight:600;
-}
-.ad-channels span{margin-right:1cqi}
-.ad-channels .plan-icon{width:clamp(20px,6.1cqi,28px)}
 .format-name{color:#335991;font-size:.8em;font-weight:700}
 .format-stage [data-format-panel="video"]{
   display:grid;grid-template-columns:56cqi 1fr;align-items:center;gap:3cqi;padding-inline:3.2cqi;
@@ -161,15 +155,6 @@
 .spot-picker button[aria-pressed=true]{background:#edf5ff;box-shadow:0 0 0 1px #1060ef}
 .summer-slides{position:absolute;top:47%;left:50%;translate:-50% -50%;width:54cqi}
 .summer-slides>div{position:absolute;inset:0;overflow:hidden}
-@media(max-width:799px){
-  .ad-channels{justify-content:center;margin-top:10px}
-  #agent-ads .story-choices{margin-top:12px}
-}
-@media(min-width:450px) and (max-width:799px) and (max-height:880px){
-  #agent-ads .story-example{width:93%;justify-self:center}
-  #agent-ads .story-choices{margin-top:10px}
-  .ad-channels .plan-icon{width:24px}
-}
 @container (max-width:310px){
   .format-stage [data-format-panel="video"]{grid-template-columns:53cqi 1fr}
   .spot-picker button{gap:1cqi;padding:1.3cqi}

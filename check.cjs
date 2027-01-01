@@ -149,8 +149,9 @@ for (const [tag,format] of formatButtons) {
 for(const [,id] of ads.matchAll(/data-ad-art="(\d+)"/g)){
   assert.ok(moSamples[0].posters[moSamples[0].adResults.ids[id]]);
 }
-const channels=ads.split('class="ad-channels">')[1].split('</div>')[0];
+const channels=ads.match(/<div role="group" aria-label="Supported platforms" class="ad-channels">([\s\S]*?)<\/div>/)[1];
 assert.deepEqual([...channels.matchAll(/href="#brand-([^"]+)"/g)].map(m=>m[1]),['facebook','instagram','youtube','google','tiktok']);
+assert.deepEqual([...channels.matchAll(/aria-label="([^"]+)"/g)].map(m=>m[1]),['Facebook','Instagram','YouTube','Google','TikTok']);
 assert.deepEqual([...ads.matchAll(/data-spot="([^"]+)"/g)].map(m=>m[1]),['ugc','clay','cartoon']);
 assert.match(panels[0], /<video id="summer-spots" muted playsinline preload="none"[^>]*src="assets\/campaign\/summer-spots\.mp4"/);
 assert.ok(fs.existsSync('public/assets/campaign/summer-spots.mp4'));
