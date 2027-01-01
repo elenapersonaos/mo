@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Our team uses Mo’s AI to manage your ads, website and lead follow-up. Talk to PersonaOS about turning more leads into bookings.">
+<meta name="description" content="PersonaOS uses Mo’s AI to plan and manage your marketing each month, whether you want more walk-ins, leads or scheduled appointments.">
 <title>Mo by PersonaOS | Fully managed AI marketing</title>
 <link rel="icon" href="assets/mo.svg"><style>@font-face{font-family:DM;src:url(assets/sans-400.ttf);font-weight:400;font-display:swap}@font-face{font-family:DM;src:url(assets/sans-700.ttf);font-weight:600 900;font-display:swap}@font-face{font-family:Serif;src:url(assets/serif-italic.ttf);font-style:italic;font-display:swap}
 
@@ -1104,7 +1104,7 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 
 .faq-call{margin:28px auto 0;min-height:50px;font-size:17px;padding-inline:26px}
 
-/* One job and one sample from the same campaign per section. */
+/* Mo's monthly planner leads into the specialist examples. */
 .agent-stories{border-top:1px solid #e7ecf5}
 .agent-story{
   --glow:#d7c6ff;
@@ -1133,8 +1133,8 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   max-width:41ch;color:#414b5e;font-size:clamp(17px,1.65vw,20px);
   margin-top:17px;line-height:1.48;letter-spacing:-.018em;
 }
-.story-copy .jump{min-height:44px;margin-top:12px;font-size:clamp(16px,1.5vw,18px);text-align:left}
-.story-copy .jump:hover{color:#0347b6}
+.agent-story .jump{min-height:44px;margin-top:12px;font-size:clamp(16px,1.5vw,18px);text-align:left}
+.agent-story .jump:hover{color:#0347b6}
 .story-example{
   position:relative;isolation:isolate;container-type:inline-size;display:grid;
   place-items:center;min-height:clamp(285px,28vw,354px);
@@ -1150,16 +1150,57 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
 .story-plan,.story-site,.story-listing,.story-query,.story-comparison,.story-report{
   background:white;box-shadow:var(--shadow);border-radius:4.4cqi;
 }
-.story-plan,.story-comparison,.story-report{padding:5.4cqi}
+.story-comparison,.story-report{padding:5.4cqi}
 .story-example small{display:block;font-size:.86em;letter-spacing:-.012em;color:#5b6679}
 .story-example strong{display:block;font-size:1.36em;line-height:1.17;letter-spacing:-.046em;margin-top:.22em}
-.plan-goal{display:flex;align-items:center;gap:3cqi}
-.plan-goal strong{text-wrap:balance}
-.plan-goal svg{color:#5b3bce;width:9cqi;flex:none}
-.story-plan ol{margin:4cqi 0 0;padding:0;list-style:none;font-size:.92em}
-.story-plan li{display:flex;align-items:baseline;gap:3cqi;border-top:1px solid #eceef5;padding-block:2.6cqi}
-.story-plan li:last-child{padding-bottom:0}
-.story-plan b{color:#5d3cbd;flex:none}
+
+/* Keep all three outcomes visible while the sample month changes. */
+#agent-mo{--glow:#c8d9ff}
+#agent-mo .story-copy{container-type:inline-size;align-self:end}
+#agent-mo .story-example{grid-area:1/2/3/3}
+#agent-mo .jump{align-self:start}
+.goal-choices{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqi;margin-top:5cqi;
+}
+.goal-choices button{
+  display:grid;position:relative;justify-items:center;align-content:center;gap:1.8cqi;
+  color:#1d2637;background:white;border:1px solid #dce2ed;border-radius:4cqi;
+  padding:3.5cqi .3cqi 3cqi;box-shadow:0 1cqi 2cqi #193b6610;
+  font-size:clamp(12px,3.78cqi,17px);line-height:1.15;letter-spacing:-.035em;font-weight:700;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+.goal-choices button:hover{border-color:#79abff}
+.goal-choices [aria-pressed=true]{
+  border-color:#1669fa;color:#064bc8;background:linear-gradient(#f7fbff,#eaf2ff);
+  box-shadow:0 0 0 1px #1669fa,0 1.35cqi 3.5cqi #005cff1c;
+}
+.goal-art{display:block;width:55%;filter:drop-shadow(0 .65cqi .72cqi #12264a26)}
+.goal-choices button>svg:last-child{
+  position:absolute;top:.7cqi;right:.7cqi;width:clamp(18px,5.8cqi,26px);height:auto;
+  background:#1469fc;border:2px solid white;border-radius:50%;padding:.6cqi;color:white;
+  visibility:hidden;
+}
+.goal-choices [aria-pressed=true]>svg:last-child{visibility:visible}
+#agent-mo .story-plan{width:100%;overflow:hidden;text-align:left}
+.plan-goal{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  min-height:29cqi;padding:4cqi 0 4cqi 5cqi;background:#f7faff;
+}
+.plan-goal img{
+  position:absolute;inset:0 0 0 auto;width:48%;height:100%;object-fit:cover;z-index:-1;
+  mask-image:linear-gradient(to right,transparent,#000 49%);
+}
+.plan-goal small{color:#475775;font-weight:700}
+.plan-goal strong{max-width:51%;font-size:clamp(16px,5.55cqi,28px);line-height:1.05}
+.story-plan ol{margin:0;padding:0 5cqi 1cqi;list-style:none;font-size:clamp(12px,3.86cqi,17px)}
+.story-plan li{display:grid;grid-template-columns:3.5em 1.45em 1fr;align-items:center;gap:2.4cqi;min-height:12cqi;letter-spacing:-.026em}
+.story-plan li+li{border-top:1px solid #e5ebf4}
+.story-plan b{color:#485777;white-space:nowrap;font-size:.94em}
+.story-plan .plan-icon{display:block;width:100%}
+@media(prefers-reduced-motion:no-preference){
+  .story-plan [data-plan]:not([hidden]){animation:show-plan .26s var(--curve)}
+  @keyframes show-plan{from{opacity:.55;transform:translateY(5px)}}
+}
 
 /* The same three ad designs and social post appear in the chat demos. */
 .story-example .story-ads{width:100%;display:grid;place-items:center;aspect-ratio:1.58}
@@ -1231,7 +1272,16 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .story-who{justify-content:center;font-size:clamp(16px,5vw,22px);margin:0 0 7px}
   .story-who .guide-icon{width:clamp(64px,20vw,94px);margin-left:0}
   .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
-  .story-copy .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
+  .agent-story .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
+  #agent-mo{row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
+  #agent-mo .story-who{margin-bottom:3px}
+  #agent-mo .guide-icon{width:clamp(58px,18vw,81px)}
+  #agent-mo .story-copy p{margin-top:11px}
+  .goal-choices{margin-top:clamp(16px,4.5cqi,19px)}
+  .goal-choices button{padding-block:3cqi 2.7cqi}
+  .story-plan li{min-height:clamp(35px,12cqi,49px)}
+  #agent-mo .story-example{grid-area:auto}
+  #agent-mo .jump{margin-top:-9px}
   .story-example{min-height:0}
   .story-example::before{inset:-2% 0}
   .story-example>div{width:96%;font-size:clamp(13px,4cqi,17px)}
@@ -1251,7 +1301,7 @@ Start a setup call</a></div></header>
 <div class="hero-content">
 <div class="hero-intro">
   <h1 id="hero-title">Your marketing,<br>fully managed.</h1>
-  <p class="meet-mo">Our team uses Mo’s AI to run your ads, manage your site and turn leads into bookings.</p>
+  <p class="meet-mo">Our team uses Mo’s AI to run your ads, manage your site and follow up with leads.</p>
 </div>
 <div class="team-stage" role="group" aria-label="Mo assigns work to the team and collects the results. Choose Mo or one of his seven specialists to watch a sample chat.">
   <svg class="team-network" aria-hidden="true" viewBox="0 0 1000 950" fill="none">
@@ -1404,8 +1454,8 @@ Start a setup call</a></div></header>
     <span class="role-art" aria-hidden="true">
       <span class="body-shape"><img src="assets/optimized/agent-social.webp" alt="" width="800" height="800" draggable="false"><i class="role-eyes"></i></span>
       <span class="role-badge"><svg viewBox="0 0 64 64"><defs><radialGradient id="insta" cx="20%" cy="100%" r="110%"><stop stop-color="#ffdd45"/><stop offset=".45" stop-color="#ff383e"/><stop offset=".72" stop-color="#d40095"/><stop offset="1" stop-color="#554ae9"/></radialGradient></defs>
-<rect x="2" y="2" width="28" height="28" rx="7" fill="#1877f2"/><path fill="white" d="M18 30v-11h4l.8-5h-4.7v-2c0-3 2-3 5-2.6V5C17 4 13 5 13 12v2H9v5h4v11Z"/>
-<rect x="34" y="2" width="28" height="28" rx="7.5" fill="url(#insta)"/><g stroke="white" stroke-width="2" fill="none"><rect x="39" y="7" width="18" height="18" rx="5"/><circle cx="48" cy="16" r="4.3"/></g><circle cx="53.6" cy="10.4" r="1.25" fill="white"/>
+<g id="brand-facebook"><rect x="2" y="2" width="28" height="28" rx="7" fill="#1877f2"/><path fill="white" d="M18 30v-11h4l.8-5h-4.7v-2c0-3 2-3 5-2.6V5C17 4 13 5 13 12v2H9v5h4v11Z"/></g>
+<g id="brand-instagram"><rect x="34" y="2" width="28" height="28" rx="7.5" fill="url(#insta)"/><g stroke="white" stroke-width="2" fill="none"><rect x="39" y="7" width="18" height="18" rx="5"/><circle cx="48" cy="16" r="4.3"/></g><circle cx="53.6" cy="10.4" r="1.25" fill="white"/></g>
 <rect x="2" y="34" width="28" height="28" rx="7" fill="#090a0c"/><g fill="none" stroke-width="3.6"><path id="tt-mark" d="M14 47a4.4 4.4 0 1 0 3.5 4.4V39q.5 6 6.5 6" stroke="#1bdbe2"/><use href="#tt-mark" stroke="#f30353" x="2" y="1.6"/><use href="#tt-mark" stroke="white" x="1" y=".8"/></g>
 <rect x="34" y="37.2" width="28" height="22" rx="6.8" fill="#f80812"/><path d="M45 43l9 5-9 5Z" fill="white"/></svg></span>
     </span>
@@ -1421,7 +1471,7 @@ Start a setup call</a></div></header>
   <button class="specialist role-google" data-agent="google" type="button" aria-label="Google — Help local customers find your business" aria-haspopup="dialog" aria-controls="agent-preview">
     <span class="role-art" aria-hidden="true">
       <span class="body-shape"><img src="assets/optimized/agent-google.webp" alt="" width="800" height="800" draggable="false"><i class="role-eyes"></i></span>
-      <span class="role-badge"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.55h6.45c-.29 1.47-1.1 2.7-2.37 3.57v3h3.85c2.24-2.07 3.56-5.12 3.56-8.85z"/><path fill="#34a853" d="M12 24c3.24 0 5.96-1.08 7.93-2.88l-3.85-3c-1.06.71-2.44 1.11-4.08 1.11-3.13 0-5.81-2.1-6.76-4.97h-4v3.09A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.24 14.26a7 7 0 0 1 0-4.52V6.65h-4a12 12 0 0 0 0 10.7Z"/><path fill="#ea4335" d="M12 4.77c1.77 0 3.35.61 4.61 1.82l3.44-3.45A11.46 11.46 0 0 0 12 0 12 12 0 0 0 1.24 6.65l4 3.09C6.19 6.87 8.87 4.77 12 4.77Z"/></svg></span>
+      <span class="role-badge"><svg viewBox="0 0 24 24"><g id="brand-google"><path fill="#4285f4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.55h6.45c-.29 1.47-1.1 2.7-2.37 3.57v3h3.85c2.24-2.07 3.56-5.12 3.56-8.85z"/><path fill="#34a853" d="M12 24c3.24 0 5.96-1.08 7.93-2.88l-3.85-3c-1.06.71-2.44 1.11-4.08 1.11-3.13 0-5.81-2.1-6.76-4.97h-4v3.09A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.24 14.26a7 7 0 0 1 0-4.52V6.65h-4a12 12 0 0 0 0 10.7Z"/><path fill="#ea4335" d="M12 4.77c1.77 0 3.35.61 4.61 1.82l3.44-3.45A11.46 11.46 0 0 0 12 0 12 12 0 0 0 1.24 6.65l4 3.09C6.19 6.87 8.87 4.77 12 4.77Z"/></g></svg></span>
     </span>
     <span class="role-label">Google</span>
   </button>
@@ -1482,27 +1532,171 @@ No signup</li>
     <div class="story-copy">
       <h2 id="mo-job">
         <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="mo"></span>Mo<span class="mo-dot">.</span></span>
-        Plans your month.
+        How do you want to get customers?
       </h2>
-      <p>Tell us how many jobs you want to book. Mo breaks that goal into weekly tasks and assigns them to the team.</p>
-      <button class="jump" type="button" data-agent-demo="mo" aria-haspopup="dialog" aria-controls="agent-preview">See Mo’s plan <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="story-example">
-      <div class="story-plan">
-        <div class="plan-goal">
-          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6">
-            <rect x="4" y="7" width="32" height="29" rx="7"/><path d="M12 4v6m16-6v6M5 16h30m-21 9 4 4 8-8"/>
-          </svg>
-          <div><small>Canyon Air · Sample plan</small><strong>Book 8 Thursday tune‑ups</strong></div>
-        </div>
-        <ol>
-          <li><b>Week 1</b>Launch ads and a booking page</li>
-          <li><b>Week 2</b>Update page titles and text leads</li>
-          <li><b>Week 3</b>Share a post and compare offers</li>
-          <li><b>Week 4</b>Run the best ad again</li>
-        </ol>
+      <p>Choose a goal to see how Mo plans your marketing each month.</p>
+      <div class="goal-choices" role="group" aria-label="Choose a goal to see a sample marketing plan">
+        <button type="button" data-goal="visits" aria-pressed="false" aria-controls="monthly-plan">
+          <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="shop-front" x2=".15" y2="1"><stop stop-color="#a7caff"/><stop offset=".52" stop-color="#edf6ff"/><stop offset="1" stop-color="#9cbfff"/></linearGradient>
+    <linearGradient id="shop-glass" x2=".55" y2="1"><stop stop-color="#033999"/><stop offset=".5" stop-color="#208dff"/><stop offset="1" stop-color="#7ce3ff"/></linearGradient>
+    <linearGradient id="shop-red" x2=".08" y2="1"><stop stop-color="#ff8c72"/><stop offset=".4" stop-color="#ff4538"/><stop offset=".7" stop-color="#ff6447"/><stop offset="1" stop-color="#c01624"/></linearGradient>
+    <linearGradient id="shop-white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffebe3"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#ecbcbb"/></linearGradient>
+    <radialGradient id="shop-pin" cx=".3" cy=".15" r=".9"><stop stop-color="#ff937d"/><stop offset=".45" stop-color="#fa342d"/><stop offset="1" stop-color="#bb0720"/></radialGradient>
+  </defs>
+  <g transform="rotate(-5 47 42)">
+    <rect x="11" y="25" width="69" height="46" rx="6" fill="#6e8dbd"/>
+    <rect x="10" y="23" width="66" height="47" rx="5" fill="url(#shop-front)"/>
+    <rect x="15" y="36" width="30" height="26" rx="4" fill="url(#shop-glass)" stroke="white" stroke-width="2"/>
+    <rect x="51" y="36" width="18" height="33" rx="3" fill="url(#shop-glass)" stroke="white" stroke-width="2"/>
+    <path d="M19 52 27 39h5L20 58Zm6 6 11-19h2L27 58Z" fill="#fff" opacity=".42"/>
+    <circle cx="55" cy="54" r="1.7" fill="#fff"/>
+    <path d="M9 68h69" stroke="#7da1d8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M9 67h68" stroke="#e6f1ff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="10" y="28" width="66" height="14" rx="4" fill="#112c64" opacity=".2"/>
+    <path d="M4 28 14 12q2-3 6-3h47q4 0 6 3l9 16Z" fill="url(#shop-red)"/>
+    <path d="M25 9h12l-2 20H19Zm24 0h12l6 20H51Z" fill="url(#shop-white)"/>
+    <path d="M4 27h16v4a8 8 0 0 1-16 0zm31 0h16v4a8 8 0 0 1-16 0zm31 0h16v4a8 8 0 0 1-16 0z" fill="url(#shop-red)"/>
+    <path d="M20 27h15v4a7.5 7.5 0 0 1-15 0zm31 0h15v4a7.5 7.5 0 0 1-15 0z" fill="url(#shop-white)"/>
+    <path d="M17 12h52" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  </g>
+  <g transform="rotate(10 77 49)">
+    <path d="M77 74C73 69 61 53 61 45a16 16 0 0 1 32 0c0 9-11 23-16 29Z" fill="url(#shop-pin)" stroke="#fff" stroke-width="2.7"/>
+    <circle cx="77" cy="45" r="6.5" fill="white"/>
+  </g>
+</svg>
+<span>In-person<br>visits</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        </button>
+        <button type="button" data-goal="leads" aria-pressed="false" aria-controls="monthly-plan">
+          <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="lead-phone" x1=".55" y1="0" x2=".55" y2="1"><stop stop-color="#72f583"/><stop offset="1" stop-color="#00b839"/></linearGradient>
+    <linearGradient id="lead-mail" x2=".22" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#fbfbff"/><stop offset="1" stop-color="#d6dbee"/></linearGradient>
+    <linearGradient id="lead-message" x2=".18" y2="1"><stop stop-color="#67d9ff"/><stop offset=".5" stop-color="#2193ff"/><stop offset="1" stop-color="#074bea"/></linearGradient>
+  </defs>
+  <g transform="rotate(-13 30 43)">
+    <rect x="5" y="21" width="49" height="49" rx="13" fill="#029d34"/>
+    <rect x="5" y="19" width="49" height="49" rx="13" fill="url(#lead-phone)" stroke="#fff" stroke-opacity=".65"/>
+    <path d="M20 27c2-1 4 0 5 2l4 7c1 2-1 4-3 6 2 4 6 7 10 9 2-2 3-5 6-3l6 4c3 2 1 5-1 7-3 3-7 3-11 1-8-3-18-13-21-22-1-5 1-9 5-11Z" fill="white"/>
+  </g>
+  <g transform="rotate(11 69 30)">
+    <rect x="46" y="7" width="46" height="46" rx="12" fill="#bdc7df"/>
+    <rect x="46" y="5" width="46" height="46" rx="12" fill="url(#lead-mail)" stroke="#e0e6f5"/>
+    <path fill="#4285f4" d="M53 20v17q0 2 2 2h5V25Z"/>
+    <path fill="#34a853" d="M78 25v14h5q2 0 2-2V20Z"/>
+    <path fill="#ea4335" d="m60 18 9 7 9-7v8l-9 7-9-7Z"/>
+    <path fill="#fbbc04" d="m78 18 2-1.5q5-3 5 3V21l-7 5Z"/>
+    <path fill="#c5221f" d="m60 18-2-1.5q-5-3-5 3V21l7 5Z"/>
+  </g>
+  <g transform="rotate(4 65 55)">
+    <path d="M48 67c-5-3-8-8-8-14 0-11 11-19 25-19s25 8 25 19-11 19-25 19q-5 0-9-1l-13 6Z" fill="url(#lead-message)" stroke="#fff" stroke-width="2"/>
+    <g fill="#fff"><circle cx="54" cy="53" r="3.2"/><circle cx="65" cy="53" r="3.2"/><circle cx="76" cy="53" r="3.2"/></g>
+  </g>
+</svg>
+<span>Leads to call,<br>email or text</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        </button>
+        <button type="button" data-goal="appointments" aria-pressed="true" aria-controls="monthly-plan">
+          <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="cal-paper" x2=".2" y2="1"><stop stop-color="#bfcfff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e4eaff"/></linearGradient>
+    <linearGradient id="cal-top" x2=".3" y2="1"><stop stop-color="#ff9978"/><stop offset=".4" stop-color="#ff564d"/><stop offset="1" stop-color="#eb1828"/></linearGradient>
+    <linearGradient id="cal-rings"><stop stop-color="#37345c"/><stop offset=".4" stop-color="#8489b2"/><stop offset="1" stop-color="#181937"/></linearGradient>
+    <radialGradient id="cal-check" cx=".36" cy=".13" r=".9"><stop stop-color="#67f698"/><stop offset=".5" stop-color="#14d964"/><stop offset="1" stop-color="#00a653"/></radialGradient>
+  </defs>
+  <g transform="rotate(-7 47 42)">
+    <rect x="11" y="14" width="67" height="58" rx="12" fill="#839bc6"/>
+    <rect x="11" y="12" width="67" height="58" rx="12" fill="#bcccef"/>
+    <rect x="11" y="10" width="67" height="58" rx="12" fill="url(#cal-paper)" stroke="#ccd7ed"/>
+    <path d="M11 29V21q0-11 12-11h43q12 0 12 11v8Z" fill="url(#cal-top)"/>
+    <path d="M12 27h65" stroke="#ff7163" stroke-width="2"/>
+    <g fill="url(#cal-rings)"><rect x="24" y="4" width="7" height="16" rx="3.5"/><rect x="58" y="4" width="7" height="16" rx="3.5"/></g>
+    <g fill="#5360a1">
+      <rect x="20" y="36" width="9" height="9" rx="2.5"/><rect x="33" y="36" width="9" height="9" rx="2.5"/><rect x="46" y="36" width="9" height="9" rx="2.5"/><rect x="59" y="36" width="9" height="9" rx="2.5"/>
+      <rect x="20" y="49" width="9" height="9" rx="2.5"/><rect x="33" y="49" width="9" height="9" rx="2.5"/><rect x="46" y="49" width="9" height="9" rx="2.5"/>
+    </g>
+  </g>
+  <circle cx="73" cy="55" r="20" fill="url(#cal-check)" stroke="white" stroke-width="2.5"/>
+  <path d="m63 55 7 7 13-15" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span>Scheduled<br>appointments</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m2.5 8.3 3.4 3.4 7.6-7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        </button>
       </div>
     </div>
+    <div class="story-example">
+      <div class="story-plan" id="monthly-plan" aria-live="polite" aria-atomic="true">
+        <div data-plan="visits" hidden>
+          <div class="plan-goal">
+            <img src="assets/optimized/latte.webp" alt="" loading="lazy">
+            <small>Café · Sample plan</small>
+            <strong>Bring in more morning walk-ins</strong>
+          </div>
+          <ol>
+            <li><b>Week 1</b><svg class="plan-icon" role="img" aria-label="Instagram" viewBox="34 2 28 28"><use href="#brand-instagram"/></svg>
+Post a morning coffee deal</li>
+            <li><b>Week 2</b><svg class="plan-icon" role="img" aria-label="Google" viewBox="0 0 24 24"><use href="#brand-google"/></svg>
+Show hours and directions</li>
+            <li><b>Week 3</b><svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
+Run ads near the café</li>
+            <li><b>Week 4</b><svg class="plan-icon" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+  <rect x="1" y="14" width="7" height="13" rx="2" fill="#67adff"/>
+  <rect x="10.5" y="8" width="7" height="19" rx="2" fill="#1065fc"/>
+  <rect x="20" y="1" width="7" height="26" rx="2" fill="#6352ee"/>
+</svg>
+Count offers used in store</li>
+          </ol>
+        </div>
+        <div data-plan="leads" hidden>
+          <div class="plan-goal">
+            <img src="assets/optimized/interior.webp" alt="" loading="lazy">
+            <small>Cleaning · Sample plan</small>
+            <strong>Get 10 quote requests</strong>
+          </div>
+          <ol>
+            <li><b>Week 1</b><svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
+Launch a free quote form</li>
+            <li><b>Week 2</b><svg class="plan-icon" role="img" aria-label="Google" viewBox="0 0 24 24"><use href="#brand-google"/></svg>
+Run ads for “house cleaning”</li>
+            <li><b>Week 3</b><svg class="plan-icon" aria-hidden="true" viewBox="0 0 28 28">
+  <rect width="28" height="28" rx="7" fill="#16c655"/>
+  <path d="M4 13c0-4.6 4.5-8 10-8s10 3.4 10 8-4.5 8-10 8l-2.3-.2Q10 22 6 23l1.6-3.8C5 17.5 4 15.5 4 13Z" fill="#fff"/>
+</svg>
+Follow up with new leads</li>
+            <li><b>Week 4</b><svg class="plan-icon" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+  <rect x="1" y="14" width="7" height="13" rx="2" fill="#67adff"/>
+  <rect x="10.5" y="8" width="7" height="19" rx="2" fill="#1065fc"/>
+  <rect x="20" y="1" width="7" height="26" rx="2" fill="#6352ee"/>
+</svg>
+Compare cost per lead</li>
+          </ol>
+        </div>
+        <div data-plan="appointments">
+          <div class="plan-goal">
+            <img src="assets/optimized/technician.webp" alt="" loading="lazy">
+            <small>Canyon Air · Sample plan</small>
+            <strong>Book 8 Thursday tune‑ups</strong>
+          </div>
+          <ol>
+            <li><b>Week 1</b><svg class="plan-icon" role="img" aria-label="Facebook" viewBox="2 2 28 28"><use href="#brand-facebook"/></svg>
+Run a $79 tune-up ad</li>
+            <li><b>Week 2</b><svg class="plan-icon" role="img" aria-label="Google" viewBox="0 0 24 24"><use href="#brand-google"/></svg>
+Update the AC service page</li>
+            <li><b>Week 3</b><svg class="plan-icon" role="img" aria-label="Instagram" viewBox="34 2 28 28"><use href="#brand-instagram"/></svg>
+Share Thursday openings</li>
+            <li><b>Week 4</b><svg class="plan-icon" aria-hidden="true" viewBox="0 0 28 28" fill="none">
+  <rect x="1" y="14" width="7" height="13" rx="2" fill="#67adff"/>
+  <rect x="10.5" y="8" width="7" height="19" rx="2" fill="#1065fc"/>
+  <rect x="20" y="1" width="7" height="26" rx="2" fill="#6352ee"/>
+</svg>
+Compare bookings by ad</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <button class="jump" type="button" data-agent-demo="mo" aria-haspopup="dialog" aria-controls="agent-preview">See Mo’s plan for Canyon Air <svg aria-hidden="true" class="ico " width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </section>
 
   <section class="agent-story" id="agent-ads" aria-labelledby="ads-job">
@@ -1556,7 +1750,8 @@ No signup</li>
     <div class="story-example">
       <div class="story-search">
         <div class="story-query">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <svg class="plan-icon" role="img" aria-label="Google" viewBox="0 0 24 24"><use href="#brand-google"/></svg>
+
           AC tune-up in Temecula
         </div>
         <div class="story-listing">
@@ -1651,7 +1846,7 @@ No signup</li>
     <h2 id="faq-title">Frequently asked questions</h2>
     <details open>
       <summary>What happens on the setup call?</summary>
-      <p>Tell us what you sell, who you serve and what you want to book next. A PersonaOS specialist will walk you through what Mo can handle for your business, what it costs and how to get started.</p>
+      <p>Tell us what you sell and how you like to get customers. A PersonaOS specialist will show you how we’d plan your marketing for more visits, leads or appointments and walk you through pricing.</p>
     </details>
     <details>
       <summary>What will your team manage for me?</summary>
@@ -1663,7 +1858,7 @@ No signup</li>
     </details>
     <details>
       <summary>What should I have ready?</summary>
-      <p>Bring one goal, like filling two openings on Thursday. If you have a website or a current offer, we can start there.</p>
+      <p>Bring one goal, like getting more people through the door, finding leads you can call, email or text, or filling appointments. If you have a website or a current offer, we can start there.</p>
     </details>
     <details>
       <summary>Will my camera turn on?</summary>
@@ -1922,10 +2117,10 @@ window.moSamples = [
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
-      request:'Mo, I have eight openings this month for HVAC tune-ups. Can you help me fill them?',
-      ask:'Where do you work, which days are open and what’s the offer?',
-      details:'Canyon Air in Temecula. Two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
-      advice:'Here’s how we’ll promote those tune-ups over the next four weeks.',
+      request:'Mo, can you plan this month’s marketing for Canyon Air in Temecula?',
+      ask:'What do you want this month? More in-person visits, leads you can call, email or text, or scheduled appointments?',
+      details:'Appointments. We have two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
+      advice:'That gives us eight openings to fill. Here’s what our team will do each week.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
       ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
@@ -2383,6 +2578,17 @@ document.addEventListener('DOMContentLoaded',()=>{
     icon.append(portraitFor(member));
   }
   window.moConversation(members,portraitFor);
+
+  // Goal choices only switch the local four-week example.
+  const choices = [...document.querySelectorAll('.goal-choices button')];
+  const plans = document.querySelectorAll('#monthly-plan [data-plan]');
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      if (choice.getAttribute('aria-pressed') === 'true') return;
+      for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+      for (const plan of plans) plan.hidden = plan.dataset.plan !== choice.dataset.goal;
+    });
+  }
 
   const core=$('.mo-core'), route=$('.job-route'), task=$('.team-task');
   const brief=$('.work-brief'), busy=$('.work-busy'), result=$('.work-result');

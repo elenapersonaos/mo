@@ -92,6 +92,24 @@ for (const [i, key] of storyKeys.entries()) {
   assert.doesNotMatch(section, /<a\b/);
 }
 console.log('Passed the eight agent sections in campaign order and their demo controls.');
+const planner = sections[1][0];
+const goals = ['visits', 'leads', 'appointments'];
+const choices = [...planner.matchAll(/<button [^>]*data-goal="([^"]+)"[^>]*>/g)];
+const plans = [...planner.matchAll(/<div data-plan="([^"]+)"( hidden)?>([\s\S]*?)<\/ol>/g)];
+assert.deepEqual(choices.map(m => m[1]), goals);
+assert.deepEqual(plans.map(m => m[1]), goals);
+for (const [index, [button, goal]] of choices.entries()) {
+  const [, , hidden, plan] = plans[index];
+  assert.ok(button.includes('aria-controls="monthly-plan"'));
+  assert.ok(button.includes('aria-pressed="' + !hidden + '"'));
+  assert.equal(!hidden, goal === 'appointments');
+  assert.deepEqual([...plan.matchAll(/<b>Week (\d)<\/b>/g)].map(m => m[1]), ['1','2','3','4']);
+  assert.ok(plan.includes('Sample plan') && plan.includes('<img '));
+}
+for (const brand of ['google','facebook','instagram']) {
+  assert.ok(planner.includes('href="#brand-' + brand + '"'));
+}
+console.log('Passed the three monthly goals, matching four-week plans and channel logos.');
 for(const brand of moSamples){
   for(const key of ['mo',...story.assigned]){
     const sample=story.example(key,brand);

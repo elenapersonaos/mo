@@ -21,6 +21,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   window.moConversation(members,portraitFor);
 
+  // Goal choices only switch the local four-week example.
+  const choices = [...document.querySelectorAll('.goal-choices button')];
+  const plans = document.querySelectorAll('#monthly-plan [data-plan]');
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      if (choice.getAttribute('aria-pressed') === 'true') return;
+      for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+      for (const plan of plans) plan.hidden = plan.dataset.plan !== choice.dataset.goal;
+    });
+  }
+
   const core=$('.mo-core'), route=$('.job-route'), task=$('.team-task');
   const brief=$('.work-brief'), busy=$('.work-busy'), result=$('.work-result');
   const samples=$('.work-samples');

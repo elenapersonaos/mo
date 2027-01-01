@@ -8,10 +8,10 @@
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
-      request:'Mo, I have eight openings this month for HVAC tune-ups. Can you help me fill them?',
-      ask:'Where do you work, which days are open and what’s the offer?',
-      details:'Canyon Air in Temecula. Two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
-      advice:'Here’s how we’ll promote those tune-ups over the next four weeks.',
+      request:'Mo, can you plan this month’s marketing for Canyon Air in Temecula?',
+      ask:'What do you want this month? More in-person visits, leads you can call, email or text, or scheduled appointments?',
+      details:'Appointments. We have two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
+      advice:'That gives us eight openings to fill. Here’s what our team will do each week.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
       ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],

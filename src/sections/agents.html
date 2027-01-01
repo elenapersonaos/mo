@@ -3,27 +3,65 @@
     <div class="story-copy">
       <h2 id="mo-job">
         <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="mo"></span>Mo<span class="mo-dot">.</span></span>
-        Plans your month.
+        How do you want to get customers?
       </h2>
-      <p>Tell us how many jobs you want to book. Mo breaks that goal into weekly tasks and assigns them to the team.</p>
-      <button class="jump" type="button" data-agent-demo="mo" aria-haspopup="dialog" aria-controls="agent-preview">See Mo’s plan {{arrow}}</button>
-    </div>
-    <div class="story-example">
-      <div class="story-plan">
-        <div class="plan-goal">
-          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6">
-            <rect x="4" y="7" width="32" height="29" rx="7"/><path d="M12 4v6m16-6v6M5 16h30m-21 9 4 4 8-8"/>
-          </svg>
-          <div><small>Canyon Air · Sample plan</small><strong>Book 8 Thursday tune‑ups</strong></div>
-        </div>
-        <ol>
-          <li><b>Week 1</b>Launch ads and a booking page</li>
-          <li><b>Week 2</b>Update page titles and text leads</li>
-          <li><b>Week 3</b>Share a post and compare offers</li>
-          <li><b>Week 4</b>Run the best ad again</li>
-        </ol>
+      <p>Choose a goal to see how Mo plans your marketing each month.</p>
+      <div class="goal-choices" role="group" aria-label="Choose a goal to see a sample marketing plan">
+        <button type="button" data-goal="visits" aria-pressed="false" aria-controls="monthly-plan">
+          {{visits}}<span>In-person<br>visits</span>{{check}}
+        </button>
+        <button type="button" data-goal="leads" aria-pressed="false" aria-controls="monthly-plan">
+          {{leads}}<span>Leads to call,<br>email or text</span>{{check}}
+        </button>
+        <button type="button" data-goal="appointments" aria-pressed="true" aria-controls="monthly-plan">
+          {{appointments}}<span>Scheduled<br>appointments</span>{{check}}
+        </button>
       </div>
     </div>
+    <div class="story-example">
+      <div class="story-plan" id="monthly-plan" aria-live="polite" aria-atomic="true">
+        <div data-plan="visits" hidden>
+          <div class="plan-goal">
+            <img src="assets/optimized/latte.webp" alt="" loading="lazy">
+            <small>Café · Sample plan</small>
+            <strong>Bring in more morning walk-ins</strong>
+          </div>
+          <ol>
+            <li><b>Week 1</b>{{instagram}}Post a morning coffee deal</li>
+            <li><b>Week 2</b>{{google}}Show hours and directions</li>
+            <li><b>Week 3</b>{{facebook}}Run ads near the café</li>
+            <li><b>Week 4</b>{{results}}Count offers used in store</li>
+          </ol>
+        </div>
+        <div data-plan="leads" hidden>
+          <div class="plan-goal">
+            <img src="assets/optimized/interior.webp" alt="" loading="lazy">
+            <small>Cleaning · Sample plan</small>
+            <strong>Get 10 quote requests</strong>
+          </div>
+          <ol>
+            <li><b>Week 1</b>{{facebook}}Launch a free quote form</li>
+            <li><b>Week 2</b>{{google}}Run ads for “house cleaning”</li>
+            <li><b>Week 3</b>{{text}}Follow up with new leads</li>
+            <li><b>Week 4</b>{{results}}Compare cost per lead</li>
+          </ol>
+        </div>
+        <div data-plan="appointments">
+          <div class="plan-goal">
+            <img src="assets/optimized/technician.webp" alt="" loading="lazy">
+            <small>Canyon Air · Sample plan</small>
+            <strong>Book 8 Thursday tune‑ups</strong>
+          </div>
+          <ol>
+            <li><b>Week 1</b>{{facebook}}Run a $79 tune-up ad</li>
+            <li><b>Week 2</b>{{google}}Update the AC service page</li>
+            <li><b>Week 3</b>{{instagram}}Share Thursday openings</li>
+            <li><b>Week 4</b>{{results}}Compare bookings by ad</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <button class="jump" type="button" data-agent-demo="mo" aria-haspopup="dialog" aria-controls="agent-preview">See Mo’s plan for Canyon Air {{arrow}}</button>
   </section>
 
   <section class="agent-story" id="agent-ads" aria-labelledby="ads-job">
@@ -77,7 +115,7 @@
     <div class="story-example">
       <div class="story-search">
         <div class="story-query">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          {{google}}
           AC tune-up in Temecula
         </div>
         <div class="story-listing">

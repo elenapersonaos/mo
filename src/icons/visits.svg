@@ -1,0 +1,29 @@
+<svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="shop-front" x2=".15" y2="1"><stop stop-color="#a7caff"/><stop offset=".52" stop-color="#edf6ff"/><stop offset="1" stop-color="#9cbfff"/></linearGradient>
+    <linearGradient id="shop-glass" x2=".55" y2="1"><stop stop-color="#033999"/><stop offset=".5" stop-color="#208dff"/><stop offset="1" stop-color="#7ce3ff"/></linearGradient>
+    <linearGradient id="shop-red" x2=".08" y2="1"><stop stop-color="#ff8c72"/><stop offset=".4" stop-color="#ff4538"/><stop offset=".7" stop-color="#ff6447"/><stop offset="1" stop-color="#c01624"/></linearGradient>
+    <linearGradient id="shop-white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffebe3"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#ecbcbb"/></linearGradient>
+    <radialGradient id="shop-pin" cx=".3" cy=".15" r=".9"><stop stop-color="#ff937d"/><stop offset=".45" stop-color="#fa342d"/><stop offset="1" stop-color="#bb0720"/></radialGradient>
+  </defs>
+  <g transform="rotate(-5 47 42)">
+    <rect x="11" y="25" width="69" height="46" rx="6" fill="#6e8dbd"/>
+    <rect x="10" y="23" width="66" height="47" rx="5" fill="url(#shop-front)"/>
+    <rect x="15" y="36" width="30" height="26" rx="4" fill="url(#shop-glass)" stroke="white" stroke-width="2"/>
+    <rect x="51" y="36" width="18" height="33" rx="3" fill="url(#shop-glass)" stroke="white" stroke-width="2"/>
+    <path d="M19 52 27 39h5L20 58Zm6 6 11-19h2L27 58Z" fill="#fff" opacity=".42"/>
+    <circle cx="55" cy="54" r="1.7" fill="#fff"/>
+    <path d="M9 68h69" stroke="#7da1d8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M9 67h68" stroke="#e6f1ff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="10" y="28" width="66" height="14" rx="4" fill="#112c64" opacity=".2"/>
+    <path d="M4 28 14 12q2-3 6-3h47q4 0 6 3l9 16Z" fill="url(#shop-red)"/>
+    <path d="M25 9h12l-2 20H19Zm24 0h12l6 20H51Z" fill="url(#shop-white)"/>
+    <path d="M4 27h16v4a8 8 0 0 1-16 0zm31 0h16v4a8 8 0 0 1-16 0zm31 0h16v4a8 8 0 0 1-16 0z" fill="url(#shop-red)"/>
+    <path d="M20 27h15v4a7.5 7.5 0 0 1-15 0zm31 0h15v4a7.5 7.5 0 0 1-15 0z" fill="url(#shop-white)"/>
+    <path d="M17 12h52" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  </g>
+  <g transform="rotate(10 77 49)">
+    <path d="M77 74C73 69 61 53 61 45a16 16 0 0 1 32 0c0 9-11 23-16 29Z" fill="url(#shop-pin)" stroke="#fff" stroke-width="2.7"/>
+    <circle cx="77" cy="45" r="6.5" fill="white"/>
+  </g>
+</svg>

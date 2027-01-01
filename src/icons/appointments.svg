@@ -1,0 +1,22 @@
+<svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
+  <defs>
+    <linearGradient id="cal-paper" x2=".2" y2="1"><stop stop-color="#bfcfff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e4eaff"/></linearGradient>
+    <linearGradient id="cal-top" x2=".3" y2="1"><stop stop-color="#ff9978"/><stop offset=".4" stop-color="#ff564d"/><stop offset="1" stop-color="#eb1828"/></linearGradient>
+    <linearGradient id="cal-rings"><stop stop-color="#37345c"/><stop offset=".4" stop-color="#8489b2"/><stop offset="1" stop-color="#181937"/></linearGradient>
+    <radialGradient id="cal-check" cx=".36" cy=".13" r=".9"><stop stop-color="#67f698"/><stop offset=".5" stop-color="#14d964"/><stop offset="1" stop-color="#00a653"/></radialGradient>
+  </defs>
+  <g transform="rotate(-7 47 42)">
+    <rect x="11" y="14" width="67" height="58" rx="12" fill="#839bc6"/>
+    <rect x="11" y="12" width="67" height="58" rx="12" fill="#bcccef"/>
+    <rect x="11" y="10" width="67" height="58" rx="12" fill="url(#cal-paper)" stroke="#ccd7ed"/>
+    <path d="M11 29V21q0-11 12-11h43q12 0 12 11v8Z" fill="url(#cal-top)"/>
+    <path d="M12 27h65" stroke="#ff7163" stroke-width="2"/>
+    <g fill="url(#cal-rings)"><rect x="24" y="4" width="7" height="16" rx="3.5"/><rect x="58" y="4" width="7" height="16" rx="3.5"/></g>
+    <g fill="#5360a1">
+      <rect x="20" y="36" width="9" height="9" rx="2.5"/><rect x="33" y="36" width="9" height="9" rx="2.5"/><rect x="46" y="36" width="9" height="9" rx="2.5"/><rect x="59" y="36" width="9" height="9" rx="2.5"/>
+      <rect x="20" y="49" width="9" height="9" rx="2.5"/><rect x="33" y="49" width="9" height="9" rx="2.5"/><rect x="46" y="49" width="9" height="9" rx="2.5"/>
+    </g>
+  </g>
+  <circle cx="73" cy="55" r="20" fill="url(#cal-check)" stroke="white" stroke-width="2.5"/>
+  <path d="m63 55 7 7 13-15" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

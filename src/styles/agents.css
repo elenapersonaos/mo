@@ -1,4 +1,4 @@
-/* One job and one sample from the same campaign per section. */
+/* Mo's monthly planner leads into the specialist examples. */
 .agent-stories{border-top:1px solid #e7ecf5}
 .agent-story{
   --glow:#d7c6ff;
@@ -27,8 +27,8 @@
   max-width:41ch;color:#414b5e;font-size:clamp(17px,1.65vw,20px);
   margin-top:17px;line-height:1.48;letter-spacing:-.018em;
 }
-.story-copy .jump{min-height:44px;margin-top:12px;font-size:clamp(16px,1.5vw,18px);text-align:left}
-.story-copy .jump:hover{color:#0347b6}
+.agent-story .jump{min-height:44px;margin-top:12px;font-size:clamp(16px,1.5vw,18px);text-align:left}
+.agent-story .jump:hover{color:#0347b6}
 .story-example{
   position:relative;isolation:isolate;container-type:inline-size;display:grid;
   place-items:center;min-height:clamp(285px,28vw,354px);
@@ -44,16 +44,57 @@
 .story-plan,.story-site,.story-listing,.story-query,.story-comparison,.story-report{
   background:white;box-shadow:var(--shadow);border-radius:4.4cqi;
 }
-.story-plan,.story-comparison,.story-report{padding:5.4cqi}
+.story-comparison,.story-report{padding:5.4cqi}
 .story-example small{display:block;font-size:.86em;letter-spacing:-.012em;color:#5b6679}
 .story-example strong{display:block;font-size:1.36em;line-height:1.17;letter-spacing:-.046em;margin-top:.22em}
-.plan-goal{display:flex;align-items:center;gap:3cqi}
-.plan-goal strong{text-wrap:balance}
-.plan-goal svg{color:#5b3bce;width:9cqi;flex:none}
-.story-plan ol{margin:4cqi 0 0;padding:0;list-style:none;font-size:.92em}
-.story-plan li{display:flex;align-items:baseline;gap:3cqi;border-top:1px solid #eceef5;padding-block:2.6cqi}
-.story-plan li:last-child{padding-bottom:0}
-.story-plan b{color:#5d3cbd;flex:none}
+
+/* Keep all three outcomes visible while the sample month changes. */
+#agent-mo{--glow:#c8d9ff}
+#agent-mo .story-copy{container-type:inline-size;align-self:end}
+#agent-mo .story-example{grid-area:1/2/3/3}
+#agent-mo .jump{align-self:start}
+.goal-choices{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqi;margin-top:5cqi;
+}
+.goal-choices button{
+  display:grid;position:relative;justify-items:center;align-content:center;gap:1.8cqi;
+  color:#1d2637;background:white;border:1px solid #dce2ed;border-radius:4cqi;
+  padding:3.5cqi .3cqi 3cqi;box-shadow:0 1cqi 2cqi #193b6610;
+  font-size:clamp(12px,3.78cqi,17px);line-height:1.15;letter-spacing:-.035em;font-weight:700;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+.goal-choices button:hover{border-color:#79abff}
+.goal-choices [aria-pressed=true]{
+  border-color:#1669fa;color:#064bc8;background:linear-gradient(#f7fbff,#eaf2ff);
+  box-shadow:0 0 0 1px #1669fa,0 1.35cqi 3.5cqi #005cff1c;
+}
+.goal-art{display:block;width:55%;filter:drop-shadow(0 .65cqi .72cqi #12264a26)}
+.goal-choices button>svg:last-child{
+  position:absolute;top:.7cqi;right:.7cqi;width:clamp(18px,5.8cqi,26px);height:auto;
+  background:#1469fc;border:2px solid white;border-radius:50%;padding:.6cqi;color:white;
+  visibility:hidden;
+}
+.goal-choices [aria-pressed=true]>svg:last-child{visibility:visible}
+#agent-mo .story-plan{width:100%;overflow:hidden;text-align:left}
+.plan-goal{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  min-height:29cqi;padding:4cqi 0 4cqi 5cqi;background:#f7faff;
+}
+.plan-goal img{
+  position:absolute;inset:0 0 0 auto;width:48%;height:100%;object-fit:cover;z-index:-1;
+  mask-image:linear-gradient(to right,transparent,#000 49%);
+}
+.plan-goal small{color:#475775;font-weight:700}
+.plan-goal strong{max-width:51%;font-size:clamp(16px,5.55cqi,28px);line-height:1.05}
+.story-plan ol{margin:0;padding:0 5cqi 1cqi;list-style:none;font-size:clamp(12px,3.86cqi,17px)}
+.story-plan li{display:grid;grid-template-columns:3.5em 1.45em 1fr;align-items:center;gap:2.4cqi;min-height:12cqi;letter-spacing:-.026em}
+.story-plan li+li{border-top:1px solid #e5ebf4}
+.story-plan b{color:#485777;white-space:nowrap;font-size:.94em}
+.story-plan .plan-icon{display:block;width:100%}
+@media(prefers-reduced-motion:no-preference){
+  .story-plan [data-plan]:not([hidden]){animation:show-plan .26s var(--curve)}
+  @keyframes show-plan{from{opacity:.55;transform:translateY(5px)}}
+}
 
 /* The same three ad designs and social post appear in the chat demos. */
 .story-example .story-ads{width:100%;display:grid;place-items:center;aspect-ratio:1.58}
@@ -125,7 +166,16 @@
   .story-who{justify-content:center;font-size:clamp(16px,5vw,22px);margin:0 0 7px}
   .story-who .guide-icon{width:clamp(64px,20vw,94px);margin-left:0}
   .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
-  .story-copy .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
+  .agent-story .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
+  #agent-mo{row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
+  #agent-mo .story-who{margin-bottom:3px}
+  #agent-mo .guide-icon{width:clamp(58px,18vw,81px)}
+  #agent-mo .story-copy p{margin-top:11px}
+  .goal-choices{margin-top:clamp(16px,4.5cqi,19px)}
+  .goal-choices button{padding-block:3cqi 2.7cqi}
+  .story-plan li{min-height:clamp(35px,12cqi,49px)}
+  #agent-mo .story-example{grid-area:auto}
+  #agent-mo .jump{margin-top:-9px}
   .story-example{min-height:0}
   .story-example::before{inset:-2% 0}
   .story-example>div{width:96%;font-size:clamp(13px,4cqi,17px)}
