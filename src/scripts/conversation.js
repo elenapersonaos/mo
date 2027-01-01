@@ -4,14 +4,14 @@
   const $ = (s, root = document) => root.querySelector(s);
   const list = (s, root = document) => Array.from(root.querySelectorAll(s));
   const compactNames = {mo:'Mo',ads:'Ads',social:'Social',pages:'Pages',google:'Google',followup:'Replies',data:'Data',competitors:'Rivals'};
-  const jobs = {mo:'Team lead',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
+  const jobs = {mo:'Chief Marketing Officer',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
       request:'Mo, can you plan this month’s marketing for Canyon Air in Temecula?',
       ask:'What do you want this month? More in-person visits, leads you can call, email or text, or scheduled appointments?',
       details:'Appointments. We have two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
-      advice:'That gives us eight openings to fill. Here’s what our team will do each week.',
+      advice:'I’ll coordinate all seven agents to help fill those eight openings. Here’s what each one will do.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
       ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
@@ -316,7 +316,7 @@
       dialog.dataset.agentKey=key;
       list('[data-chat-agent]',dialog).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
       $('#demo-scope').textContent=index?'Week '+weeks[index-1]+' of 4':'Four-week plan';
-      list('.demo-job',dialog).forEach(el=>el.textContent=index?jobs[key]:'Monthly plan');
+      list('.demo-job',dialog).forEach(el=>el.textContent=jobs[key]);
       live.textContent=jobs[key]+' sample chat';
       result.hidden=card.hidden=true;
       card.replaceChildren();

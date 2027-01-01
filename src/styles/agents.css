@@ -20,7 +20,12 @@
   display:flex;align-items:center;margin:0 0 12px;
   font-size:clamp(20px,2.05vw,25px);letter-spacing:-.045em;
 }
-#agent-mo .story-who{font-size:clamp(32px,3.3vw,42px);letter-spacing:-.102em}
+#agent-mo .story-who{margin-bottom:clamp(9px,2.3cqi,15px)}
+.mo-profile{
+  display:grid;gap:5px;text-align:left;color:#101114;
+  font-size:clamp(32px,3.3vw,42px);line-height:1;letter-spacing:-.102em;
+}
+.mo-role{font-size:clamp(14px,4.1cqi,19px);line-height:1.17;letter-spacing:-.026em;color:#245ac0}
 .mo-dot{color:#1264f6}
 .story-who .guide-icon{width:clamp(78px,8.3vw,104px);margin:0 9px 0 -7px}
 .story-copy p{
@@ -168,7 +173,6 @@
   .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
   .agent-story .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
   #agent-mo{row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
-  #agent-mo .story-who{margin-bottom:3px}
   #agent-mo .guide-icon{width:clamp(58px,18vw,81px)}
   #agent-mo .story-copy p{margin-top:11px}
   .goal-choices{margin-top:clamp(16px,4.5cqi,19px)}

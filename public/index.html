@@ -1126,7 +1126,12 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   display:flex;align-items:center;margin:0 0 12px;
   font-size:clamp(20px,2.05vw,25px);letter-spacing:-.045em;
 }
-#agent-mo .story-who{font-size:clamp(32px,3.3vw,42px);letter-spacing:-.102em}
+#agent-mo .story-who{margin-bottom:clamp(9px,2.3cqi,15px)}
+.mo-profile{
+  display:grid;gap:5px;text-align:left;color:#101114;
+  font-size:clamp(32px,3.3vw,42px);line-height:1;letter-spacing:-.102em;
+}
+.mo-role{font-size:clamp(14px,4.1cqi,19px);line-height:1.17;letter-spacing:-.026em;color:#245ac0}
 .mo-dot{color:#1264f6}
 .story-who .guide-icon{width:clamp(78px,8.3vw,104px);margin:0 9px 0 -7px}
 .story-copy p{
@@ -1274,7 +1279,6 @@ main .brand-toggle:focus-visible,main .brand-toggle:hover{outline:3px solid #679
   .story-copy p{font-size:clamp(16px,4.2vw,18px);margin:13px auto 0;text-wrap:balance;line-height:1.42}
   .agent-story .jump{margin:6px auto 0;text-align:center;font-size:clamp(15px,4vw,17px)}
   #agent-mo{row-gap:clamp(14px,4.2vw,19px);padding-block:clamp(16px,4vw,22px)}
-  #agent-mo .story-who{margin-bottom:3px}
   #agent-mo .guide-icon{width:clamp(58px,18vw,81px)}
   #agent-mo .story-copy p{margin-top:11px}
   .goal-choices{margin-top:clamp(16px,4.5cqi,19px)}
@@ -1530,11 +1534,15 @@ No signup</li>
 <div class="agent-stories">
   <section class="agent-story" id="agent-mo" aria-labelledby="mo-job">
     <div class="story-copy">
-      <h2 id="mo-job">
-        <span class="story-who"><span class="guide-icon" aria-hidden="true" data-portrait="mo"></span>Mo<span class="mo-dot">.</span></span>
-        How do you want to get customers?
-      </h2>
-      <p>Choose a goal to see how Mo plans your marketing each month.</p>
+      <div class="story-who">
+        <span class="guide-icon" aria-hidden="true" data-portrait="mo"></span>
+        <strong class="mo-profile">
+          <span>Mo<span class="mo-dot">.</span></span>
+          <span class="mo-role">Your Chief Marketing Officer</span>
+        </strong>
+      </div>
+      <h2 id="mo-job">How do you want to get customers?</h2>
+      <p>Choose a goal. Mo builds your monthly plan and manages all seven AI agents to help you reach it.</p>
       <div class="goal-choices" role="group" aria-label="Choose a goal to see a sample marketing plan">
         <button type="button" data-goal="visits" aria-pressed="false" aria-controls="monthly-plan">
           <svg class="goal-art" aria-hidden="true" viewBox="0 0 100 80" fill="none">
@@ -2113,14 +2121,14 @@ window.moSamples = [
   const $ = (s, root = document) => root.querySelector(s);
   const list = (s, root = document) => Array.from(root.querySelectorAll(s));
   const compactNames = {mo:'Mo',ads:'Ads',social:'Social',pages:'Pages',google:'Google',followup:'Replies',data:'Data',competitors:'Rivals'};
-  const jobs = {mo:'Team lead',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
+  const jobs = {mo:'Chief Marketing Officer',ads:'Image ads',social:'Social posts',pages:'Landing page',google:'Google search',followup:'Follow-up',data:'Ad results',competitors:'Competitors'};
   // Each brief supplies the owner's opening, the calendar, and the decisions behind the drafts.
   const plans = {
     air: {
       request:'Mo, can you plan this month’s marketing for Canyon Air in Temecula?',
       ask:'What do you want this month? More in-person visits, leads you can call, email or text, or scheduled appointments?',
       details:'Appointments. We have two spots every Thursday. A tune-up is $79 for one AC or heater. No membership.',
-      advice:'That gives us eight openings to fill. Here’s what our team will do each week.',
+      advice:'I’ll coordinate all seven agents to help fill those eight openings. Here’s what each one will do.',
       title:'Book eight Thursday tune-ups',
       steps:['Test three $79 ads in Temecula.', 'Build a landing page for Thursday tune-ups.', 'Help locals find the tune-up page.', 'Turn texts into appointment requests.', 'Share a joke about the AC.', 'Compare membership requirements.', 'Count bookings and fill the gaps.'],
       ad:['What ads will you run for Thursday?', 'Let’s test three ideas on Facebook. What do callers usually ask first?', 'They want the price before they’ll even pick a day.', 'We’ll test three angles. One ad leads with $79, one with a warm home and one with what’s included. Here’s the first.'],
@@ -2425,7 +2433,7 @@ window.moSamples = [
       dialog.dataset.agentKey=key;
       list('[data-chat-agent]',dialog).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
       $('#demo-scope').textContent=index?'Week '+weeks[index-1]+' of 4':'Four-week plan';
-      list('.demo-job',dialog).forEach(el=>el.textContent=index?jobs[key]:'Monthly plan');
+      list('.demo-job',dialog).forEach(el=>el.textContent=jobs[key]);
       live.textContent=jobs[key]+' sample chat';
       result.hidden=card.hidden=true;
       card.replaceChildren();

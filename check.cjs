@@ -93,6 +93,8 @@ for (const [i, key] of storyKeys.entries()) {
 }
 console.log('Passed the eight agent sections in campaign order and their demo controls.');
 const planner = sections[1][0];
+assert.match(planner, /Your Chief Marketing Officer/);
+assert.match(planner, /monthly plan and manages all seven AI agents/);
 const goals = ['visits', 'leads', 'appointments'];
 const choices = [...planner.matchAll(/<button [^>]*data-goal="([^"]+)"[^>]*>/g)];
 const plans = [...planner.matchAll(/<div data-plan="([^"]+)"( hidden)?>([\s\S]*?)<\/ol>/g)];
