@@ -12,10 +12,10 @@ assert.doesNotMatch(page, /watch-agents|demo-video|<video\b|agent-demo\.mp4/i);
 const hero = markup.split('<section class="proposal-hero"')[1].split('</section>')[0];
 const details = hero.split('class="call-details"')[1];
 assert.ok(details && hero.indexOf('class="call-details"') > hero.indexOf('id="setup-mo"'));
-assert.match(hero, /aria-describedby="call-camera call-notice"/);
-assert.match(details, /Free call[\s\S]*15 minutes[\s\S]*No signup/);
-assert.match(details.replace(/<[^>]+>/g, ''), /Your camera stays off unless you turn it on/);
-assert.match(details, /id="call-notice"[\s\S]*record call audio/);
+assert.match(hero, /aria-describedby="call-benefits call-notice"/);
+assert.match(details, /id="call-benefits"/);
+assert.match(details.replace(/<[^>]+>/g, ''), /Free 15-min call\s+Camera stays off\s+No signup/);
+assert.match(details, /id="call-notice">Audio is recorded/);
 for (const policy of ['terms', 'privacy']) {
   assert.ok(details.includes('href="https://personaos.com/' + policy + '"'));
 }
