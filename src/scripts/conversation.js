@@ -128,8 +128,6 @@
       const saved=JSON.parse(sessionStorage.getItem(storageKey));
       if(saved && typeof saved==='object' && !Array.isArray(saved))progress=saved;
     } catch {} // Keep in-memory progress when browser storage is unavailable.
-    $('#mo-question-text').textContent=plans[brand.key].request;
-    $('#open-mo-chat').addEventListener('click',()=>open(0));
     list('.speaker .mo-face',dialog).forEach(el=>{
       el.innerHTML='<img src="assets/optimized/mo.webp" alt=""><span class="pupils"></span>';
     });
