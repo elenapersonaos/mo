@@ -43,20 +43,23 @@
 #setup-mo{
   --size:clamp(56px,7.65svh,66px);
   display:grid;grid-template-columns:calc(var(--size) - 14px) 1fr calc(var(--size) - 14px);
-  position:relative;isolation:isolate;overflow:hidden;
+  position:relative;isolation:isolate;
   width:min(360px,calc(100% - 350px));min-height:var(--size);padding:7px;gap:0;
-  background:
-    radial-gradient(ellipse 41% 145% at 0% -8%,#43c8ff,transparent 80%),
-    radial-gradient(ellipse 42% 140% at 104% 115%,#7b62fe,transparent 84%),
-    linear-gradient(116deg,#0788ff,#0758fb 27%,#144cf0 62%,#363ef4);
-  box-shadow:0 7px 17px -6px #094efa87,0 2px 4px #2344ee29,inset 0 -2px 3px #062da963,inset 0 2px 4px #94e8ff98;
+  color:#111811;background:linear-gradient(180deg,#deff8b,#caf95b 54%,#b7ef37);
+  box-shadow:0 4px 10px -4px #4a850a70,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6;
   font-size:clamp(20px,2.9vw,23px);font-weight:700;line-height:1.1;
-  white-space:nowrap;letter-spacing:-.04em;text-shadow:0 1px 2px #052c9342;
+  white-space:nowrap;letter-spacing:-.04em;
   transition:scale .2s ease-out,box-shadow .22s ease-out;
+}
+/* Pulse only the outer light so the text and tap target stay still. */
+#setup-mo::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  box-shadow:0 0 0 3px #a3ed362e,0 0 14px 4px #a6ef3699,0 1px 26px 4px #8fe82f66;
+  opacity:.45;
 }
 #setup-mo::after{
   position:absolute;content:"";inset:1.5px;pointer-events:none;
-  border:1px solid #d9f4ff38;border-top-color:#effdff80;border-bottom-color:#8cddff26;
+  border:1px solid #f7ffcc73;border-top-color:#ffffe6ad;border-bottom-color:#609b0b30;
   border-radius:inherit;
 }
 .setup-gem{
@@ -65,17 +68,17 @@
 }
 .setup-gem .guide-icon{width:110%;position:absolute;transform:rotate(-9deg)}
 .setup-gem .role-eyes{--look-x:14%}
-.setup-gem svg{position:absolute;width:122%;height:122%;pointer-events:none}
+.setup-gem svg{position:absolute;width:122%;height:122%;pointer-events:none;filter:drop-shadow(0 1px 1px #467b174d)}
 .setup-icon{
   display:grid;place-items:center;justify-self:end;margin-right:1px;
-  width:calc(var(--size) - 16px);aspect-ratio:1;border-radius:50%;color:#164bf2;
-  background:linear-gradient(140deg,#fff 38%,#e7eeff);
-  box-shadow:0 2px 6px #00189a5c,inset 0 0 0 1px white;
+  width:calc(var(--size) - 16px);aspect-ratio:1;border-radius:50%;color:#cbfc5e;
+  background:linear-gradient(145deg,#213422,#0f1813);
+  box-shadow:0 2px 5px #386f1645,inset 0 1px 1px #ffffff52;
 }
 .setup-label{display:grid;justify-items:center;gap:2px;line-height:1.07}
-.setup-label small{font-size:clamp(12px,.6em,14px);font-weight:400;letter-spacing:-.008em;line-height:1.12}
-.setup-icon .call-icon{width:54%;height:54%}
-#setup-mo:focus-visible{outline:3px solid #1439aa;outline-offset:3px}
+.setup-label small{font-size:clamp(12px,.6em,14px);font-weight:600;letter-spacing:-.008em;line-height:1.12}
+.setup-icon .call-icon{width:54%;height:54%;transition:transform .2s ease-out}
+#setup-mo:focus-visible{outline:3px solid #174928;outline-offset:3px}
 @media(min-width:611px) and (max-width:730px){
   #setup-mo{--size:54px;display:flex;gap:10px;justify-content:center;font-size:18px}
   .setup-icon{order:-1}
@@ -94,20 +97,16 @@
   #setup-mo{--size:51px}
 }
 @media(prefers-reduced-motion:no-preference){
-  #setup-mo::before{
-    content:"";position:absolute;inset:-35% auto -35% 0;width:34%;z-index:-1;
-    background:linear-gradient(90deg,transparent,#ddfbff1c 50%,#fff3 58%,transparent 85%);
-    animation:setup-light 6.8s cubic-bezier(.34,.05,.22,1) infinite;
-  }
+  #setup-mo::before{animation:setup-glow 2.4s ease-in-out infinite}
   .setup-gem .role-eyes{animation:setup-blink 6.8s ease-in-out infinite}
   body:has(dialog[open]) #setup-mo::before,body:has(dialog[open]) .setup-gem .role-eyes{animation-play-state:paused}
-  @keyframes setup-light{
-    0%,9%{transform:translateX(-145%) skewX(-26deg)}
-    33%,100%{transform:translateX(350%) skewX(-26deg)}
+  @keyframes setup-glow{
+    0%,100%{opacity:.2;transform:scale(1)}
+    50%{opacity:1;transform:scale(1.014,1.075)}
   }
   @keyframes setup-blink{0%,7%,10%,100%{scale:1}8.4%{scale:1 .1}}
   @media(hover:hover){
-    #setup-mo:hover{box-shadow:0 8px 24px -4px #165bf997,inset 0 2px 4px #b4edffad}
+    #setup-mo:hover{box-shadow:0 4px 16px #8cdc248c,inset 0 -2px 3px #639b1459,inset 0 2px 3px #f7ffbda6}
     #setup-mo:hover .setup-gem svg{transform:none}
     #setup-mo:hover .call-icon{transform:rotate(-9deg)}
   }
