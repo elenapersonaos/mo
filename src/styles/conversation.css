@@ -25,9 +25,14 @@
 }
 .proposal-hero #hero-title{
   font-size:min(10.1cqi,46px);line-height:1.045;letter-spacing:-.058em;
-  color:inherit;margin:0 auto;
+  color:inherit;margin:0 auto;padding-bottom:.14em;
 }
 .proposal-hero #hero-title br{display:initial}
+.hero-emphasis{display:inline-block;position:relative;white-space:nowrap}
+.hero-emphasis::after{
+  content:"";position:absolute;inset:auto 0 -.22em;height:.14em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 7' preserveAspectRatio='none'%3E%3Cpath fill='%231264f6' d='M1 5Q92-4 238 4Q242 5 238 6Q112 1 2 7Q-1 7 1 5Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
 .meet-mo{
   max-width:23.2em;margin:13px auto 0;color:#465268;
   font-size:clamp(14px,3.94cqi,16.5px);line-height:1.44;letter-spacing:-.017em;text-wrap:balance;
