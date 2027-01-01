@@ -15,6 +15,7 @@ assert.match(hero, /Built by people from[\s\S]*YouTube[\s\S]*The White House[\s\
 assert.doesNotMatch(hero, /class="compat"|ChatGPT|Claude/);
 const details = hero.split('class="call-details"')[1];
 assert.ok(details && hero.indexOf('class="call-details"') > hero.indexOf('id="setup-mo"'));
+assert.ok(details.includes('class="mo-builders"'), 'Team credit belongs below the live-call details');
 assert.match(hero, /aria-describedby="call-benefits call-notice"/);
 assert.match(details, /id="call-benefits"/);
 assert.match(details.replace(/<[^>]+>/g, ''), /Free 15-min call\s+Camera stays off\s+No signup/);
@@ -31,24 +32,19 @@ const setupURL = 'https://talk.personaos.com/start/team?team=personaos&talk=now'
 const callLinks = [...markup.matchAll(/<a\b[^>]*href="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .filter(([, href]) => href.replaceAll('&amp;', '&') === setupURL);
 assert.ok(callLinks.some(([a]) => a.includes('class="head-cta"') && a.includes('Start a setup call')));
-assert.ok(callLinks.some(([a]) => a.includes('id="setup-mo"') && a.includes('Set up my AI now') && a.includes('live call')));
+assert.ok(callLinks.some(([a]) => a.includes('id="setup-mo"') &&
+  /Set up your business now\s*<small>Live call with an AI expert<\/small>/.test(a)));
 assert.ok(callLinks.some(([a]) => markup.split('id="agent-preview"')[1].split('</dialog>')[0].includes(a)));
 for (const [link] of callLinks) assert.doesNotMatch(link, /data-buy|moCart|disabled/);
 assert.doesNotMatch(markup, /coming soon|id="buy-mo"/i);
 const agents = [...markup.matchAll(/data-agent="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(agents.sort(), ['ads','competitors','data','followup','google','mo','pages','social']);
 assert.doesNotMatch(markup, /class="team-lead"/);
-assert.match(markup, /class="team-task"/);
-const routes = [...markup.matchAll(/data-link="([^"]+)"/g)].map(m => m[1]);
-assert.deepEqual(routes.sort(), agents.filter(name => name !== 'mo'));
-const spokes = [...markup.matchAll(/data-spoke="([^"]+)" d="([^"]+)"/g)];
-assert.deepEqual(spokes.map(m => m[1]).sort(), routes);
+assert.doesNotMatch(hero, /class="(?:team-task|team-flow|setup-gem)"/);
+assert.match(hero, /class="job-route"/);
+const spokes = [...hero.matchAll(/data-spoke="([^"]+)" d="([^"]+)"/g)];
+assert.deepEqual(spokes.map(m => m[1]).sort(), agents.filter(name => name !== 'mo'));
 for (const [,agent,d] of spokes) assert.doesNotMatch(d, /[ACQST]/i, agent + ' needs a straight connection');
-const jobs = [...fs.readFileSync('src/scripts/team.js', 'utf8').matchAll(/job\('([^']+)','([^']+)'/g)];
-assert.deepEqual([...new Set(jobs.map(m => m[1]))].sort(), routes);
-for (const [,agent,sample] of jobs) {
-  assert.ok(markup.includes('data-sample="' + sample + '"'), 'Missing work sample for ' + agent);
-}
 const context = {window: {}};
 for (const script of ['samples', 'art']) {
   vm.runInNewContext(fs.readFileSync('src/scripts/' + script + '.js', 'utf8'), context);

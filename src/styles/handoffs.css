@@ -1,75 +1,21 @@
-/* The SVG routes and these overlays share the stage's 1000 × 950 coordinate space. */
-.mo-core .mo-character{translate:var(--receive,0) 0}
-/* The tail and body share a shadow so the message reads as one shape. */
-.team-task{
-  position:absolute;top:129.8%;left:50%;width:max-content;max-width:38cqi;
-  display:flex;align-items:center;justify-content:center;gap:.84cqi;
-  color:#075be5;background:white;border-radius:3.9cqi;
-  padding:.92cqi 2.35cqi;font-size:min(3.48cqi,17px);
-  font-weight:700;line-height:1.12;letter-spacing:-.035em;
-  filter:drop-shadow(0 .24cqi .25cqi #26357114) drop-shadow(0 .8cqi 1.45cqi #203b7c1c);
-  opacity:var(--show,1);transform-origin:20% 90%;
-  transform:translateX(-50%) scale(calc(.94 + .06 * var(--show,1)));
-  pointer-events:none;
+/* The orbit and all its tap targets share the stage’s coordinate system. */
+.team-network>g{opacity:.35}
+.team-stage::before{inset:-8%;opacity:.85}
+.team-stage .mo-core{top:29.5cqi;left:34.5%;width:31%}
+.team-stage .team-mark{top:102%;font-size:8.3cqi}
+.team-start{
+  position:absolute;top:29.5cqi;left:34.5%;width:31%;height:40cqi;
+  border-radius:48% 48% 24% 24%;z-index:1;
 }
-.team-task::before{
-  content:"";position:absolute;bottom:0;left:-1.05cqi;
-  width:4cqi;height:3.35cqi;background:white;
-  clip-path:polygon(41% 0,100% 0,100% 82%,77% 84%,53% 96%,28% 100%,0 94%,17% 84%,29% 72%,37% 56%,41% 34%);
+.team-stage:has(.team-start:hover) .mo-character{filter:brightness(1.025)}
+/* The planner references SVGs inside these badges. Cloned portraits in
+   the agent sections still display them in color. */
+.team-stage .role-badge{opacity:0}
+.team-stage .role-label{
+  left:50%;top:calc(6cqi + var(--drop));letter-spacing:-.033em;
+  font-size:clamp(11px,4cqi,17px);
+  color:color-mix(in srgb,#222631, #075feb calc(var(--answer,0)*100%));
 }
-.mo-speech{display:block;text-align:left}
-.task-line{display:grid;white-space:pre}
-.task-line::before,.task-line b{grid-area:1/1;justify-self:start}
-.task-line::before{content:attr(data-line);visibility:hidden}
-.task-line b{position:relative}
-.task-line .writing::after{
-  content:"";position:absolute;left:100%;top:.05em;height:1em;
-  width:.38cqi;min-width:1px;border-radius:1px;background:currentColor;
-}
-.team-task svg{display:none;flex:none;width:3.5cqi;fill:none;stroke-width:2;stroke-linecap:round;opacity:var(--ack,1)}
-.team-stage[data-phase="done"] .team-task svg{display:block}
-.team-task circle{fill:currentColor;stroke:currentColor}
-.team-task path{stroke:white}
-.team-flow{position:absolute;inset:0;z-index:2;pointer-events:none}
-.work-brief,.work-busy,.work-result{
-  position:absolute;top:0;left:0;opacity:0;pointer-events:none;will-change:transform,opacity;
-}
-.work-brief{width:7.3cqi;filter:drop-shadow(0 .6cqi .8cqi #0349b34f)}
-.work-busy,.work-result{
-  background:#fff;box-shadow:0 0 0 .2cqi #3639770f,0 .65cqi 1cqi #16234a14,0 1.25cqi 2.9cqi #23386e29;
-}
-.work-busy{display:flex;align-items:center;justify-content:center;gap:.77cqi;width:10cqi;height:5.9cqi;border-radius:9cqi}
-.work-busy i{width:1.39cqi;aspect-ratio:1;border-radius:50%;background:#1165fd}
-.work-result{
-  width:18.5cqi;height:17.6cqi;overflow:hidden;
-  border-radius:2.9cqi;border:.57cqi solid white;letter-spacing:-.05em;
-  font-weight:700;line-height:1.02;font-size:2.46cqi;color:#10141b;
-}
-.work-result>div{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:space-evenly}
-.work-result svg{display:block;width:88%}
-.team-stage .work-result img{object-fit:cover;min-height:0}
-/* Use the full tile for the post so its header stays legible on phones. */
-.team-stage[data-job="ads"] .work-result{border:none;border-radius:1.85cqi}
-.work-result[data-palette="blue"]{--tint:#a2d2ff;--light:#65c4ff;--accent:#0866ff;--shade:#0b2a9a}
-.work-result[data-palette="violet"]{--tint:#d7c4ff;--light:#c8a3ff;--accent:#8042f3;--shade:#461796}
-.work-result[data-palette="teal"]{--tint:#97e9e4;--light:#62e2d7;--accent:#009c9f;--shade:#005269}
-.work-result [data-sample="image-ad"] svg{width:100%;height:100%;letter-spacing:-.025em}
-[data-sample="results"] b{font-size:2.8cqi;letter-spacing:-.06em}
-.work-result [data-sample="post"]{justify-content:space-between;padding-bottom:.25cqi}
-.post-photo{width:100%;height:12.8cqi;overflow:hidden}
-.team-stage .post-photo img{width:300%;height:300%;transform:translate(-33.333%,-33.333%)}
-[data-sample="reply"] svg{width:7cqi;align-self:flex-start;margin-left:1cqi}
-[data-sample="reply"] span,[data-sample="reply"] b{padding:1cqi .92cqi;border-radius:2cqi;align-self:flex-start;background:#e9edf2}
-[data-sample="reply"] b{align-self:flex-end;background:#0966fa;color:white}
-.team-stage [data-sample="page"] img{height:8.35cqi;object-position:center 30%;border-radius:.6cqi}
-[data-sample="page"] b{background:#075bf3;color:white;line-height:1.6;border-radius:5cqi;width:87%}
-[data-sample="search"] b{font-size:2.7cqi;text-align:left;color:#1a41c5;letter-spacing:-.06em}
-[data-sample="search"] i{height:.88cqi;background:#cad1df;border-radius:2cqi;width:88%}
-
-.work-result [data-sample="prices"]{display:grid;grid-template-columns:4.3cqi 9cqi;font-size:3.25cqi}
-[data-sample="prices"] svg{grid-row:span 3;width:100%}
-
-@container (max-width:300px){
-  .team-stage .role-competitors{--offset:-5cqi}
-  .team-task{gap:.65cqi;font-size:3.62cqi;padding:.82cqi 1.95cqi}
+@container(max-width:250px){
+  .team-stage .role-competitors .role-label{left:41%}
 }

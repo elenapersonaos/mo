@@ -4,7 +4,7 @@ This branch presents PersonaOS’s managed AI marketing service. Visitors can ex
 
 ## Live setup calls
 
-The header, **Set up my AI now** button, agent chats and FAQ share the DoubleUp link in `SETUP_URL` in `build.py`. It opens the PersonaOS team room. If no one is available, DoubleUp shows the scheduling calendar.
+The header, **Set up your business now** button, agent chats and FAQ share the DoubleUp link in `SETUP_URL` in `build.py`. It opens the PersonaOS team room. If no one is available, DoubleUp shows the scheduling calendar.
 
 **Opening a setup link can ring a team member**, including from an offline preview. The automated checks inspect link destinations without placing a call. The sample conversations and animations run locally. This build leaves out the self-service checkout and add-ons.
 
@@ -28,6 +28,6 @@ Mo’s three goal buttons switch between local sample plans for a café, a clean
 
 The scrolling sections between the hero and the FAQ live in `src/sections/agents.html` and `src/styles/agents.css`. They follow Mo’s plan in order. Each `data-portrait` reuses the hero character and its `data-agent-demo` button opens the corresponding sample conversation. Keep the example copy in sync with the campaign in `src/scripts/samples.js` and `src/scripts/conversation.js`.
 
-The animation uses `src/scripts/team.js`, `src/sections/team.html` and `src/styles/handoffs.css`. A vertical bar in the script marks a deliberate line break in Mo’s speech bubble. The animation pauses when a dialog is open or the team is out of view and stays still when visitors request reduced motion.
+The animation uses `src/scripts/team.js`, `src/sections/team.html` and `src/styles/handoffs.css`. A subtle line connects Mo to each specialist in turn. Tapping a character opens its example conversation. The animation pauses when a dialog is open or the team is out of view and stays still when visitors request reduced motion.
 
 The interactive conversations use `src/scripts/conversation.js`.

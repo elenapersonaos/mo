@@ -7,16 +7,8 @@
       <radialGradient id="junction" cx=".32" cy=".2" r=".92">
         <stop stop-color="white"/><stop offset=".46" stop-color="#deebff"/><stop offset="1" stop-color="#97b9ff"/>
       </radialGradient>
-      <!-- Only the moving plane and cards follow these arcs to clear the labels. -->
-      <path data-link="ads" d="M573 340 Q714 212 519 105"/>
-      <path data-link="social" d="M621 371 Q660 238 801 244"/>
-      <path data-link="pages" d="M624 462 Q754 446 850 545"/>
-      <path data-link="google" d="M605 505 Q807 610 725 785"/>
-      <path data-link="followup" d="M395 505 Q193 610 270 792"/>
-      <path data-link="data" d="M376 462 Q246 446 150 545"/>
-      <path data-link="competitors" d="M387 359 Q360 216 211 232"/>
     </defs>
-    <ellipse cx="500" cy="485" rx="392" ry="380" stroke="url(#orbit)" stroke-width="5"/>
+    <ellipse cx="500" cy="485" rx="392" ry="380" stroke="url(#orbit)" stroke-width="3.5"/>
     <ellipse cx="500" cy="485" rx="389" ry="378" stroke="white" stroke-width="1.7" opacity=".68"/>
     <g class="team-wires" stroke="#b9b9eb" stroke-opacity=".72" stroke-width="3">
       <path data-spoke="ads" d="M500 431V245 M500 172V116"/>
@@ -27,7 +19,7 @@
       <path data-spoke="data" d="M500 431 150 545"/>
       <path data-spoke="competitors" d="M500 431 211 232"/>
     </g>
-    <path class="job-route" stroke-linecap="round" stroke-width="4.5" pathLength="1" stroke-dasharray="1" opacity="0"/>
+    <path class="job-route" stroke="#5795ff" stroke-linecap="round" stroke-width="3.5" pathLength="1" stroke-dasharray="1" opacity="0"/>
     <g fill="url(#junction)" stroke="white" stroke-width="2">
       <circle cx="500" cy="280" r="10"/><circle cx="686" cy="315" r="10"/>
       <circle cx="715" cy="501" r="10"/><circle cx="617" cy="630" r="10"/>
@@ -35,107 +27,12 @@
       <circle cx="326" cy="311" r="10"/>
     </g>
   </svg>
-  <div class="team-flow" aria-hidden="true">
-    <svg class="work-brief" viewBox="0 0 36 36">
-      <path d="M4 3.5 33 18 4 32.5 8 18Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M4 3.5 33 18 4 32.5 8 18Z" fill="#1266ff" stroke="#1266ff" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M8 18h24L4 32.5Z" fill="#0a3bcc"/>
-      <path d="M7 16.3 28 18 7 19.7Z" fill="white"/>
-    </svg>
-    <div class="work-busy"><i></i><i></i><i></i></div>
-    <div class="work-result"></div>
-    <!-- Preload the small examples so the first result is ready for the return trip. -->
-    <div class="work-samples" hidden>
-      <div data-sample="image-ad">
-        <!-- A schematic Facebook feed ad. The CTA is artwork, not a second tap target. -->
-        <svg viewBox="0 0 76 72" fill="none" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="ad-backdrop" x2="1" y2=".2">
-              <stop stop-color="var(--tint)"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="var(--tint)"/>
-            </linearGradient>
-            <linearGradient id="ad-cone" x2="0" y2="1">
-              <stop stop-color="var(--accent)"/><stop offset=".25" stop-color="var(--light)"/>
-              <stop offset=".8" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--shade)"/>
-            </linearGradient>
-          </defs>
-          <circle cx="13" cy="12" r="10" fill="#0866ff"/>
-          <path fill="white" d="M14.9 22v-7.3h2.5l.5-3.1h-3V9.7c0-1.5.8-2 2-2h1.2V5c-4.6-.9-6.9.7-6.9 4.4v2.2H8.6v3.1h2.6V22Z"/>
-          <rect x="26" y="4.5" width="29" height="4" rx="2" fill="#253346"/>
-          <g fill="#5d6775"><circle cx="62" cy="6.5" r="1.25"/><circle cx="66" cy="6.5" r="1.25"/><circle cx="70" cy="6.5" r="1.25"/></g>
-          <text x="26" y="18.5" fill="#495364" font-size="8.7">Sponsored</text>
-          <path fill="url(#ad-backdrop)" d="M0 24h76v30H0z"/>
-          <g transform="rotate(-16 38 39)">
-            <rect x="26" y="40" width="5.6" height="11" rx="2" fill="var(--shade)" transform="rotate(-9 26 40)"/>
-            <rect x="21" y="33" width="14" height="11" rx="4" fill="url(#ad-cone)"/>
-            <path fill="url(#ad-cone)" d="M31 33Q38 33 46 27v23q-8-6-15-6Z"/>
-            <rect x="29" y="32.6" width="2.4" height="11.7" rx="1" fill="white"/>
-            <ellipse cx="46" cy="38.5" rx="4.3" ry="11.7" fill="var(--shade)" stroke="var(--light)" stroke-width="1.8"/>
-            <path d="m54 34 4-2m-4 6.5h5M54 43l4 2" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round"/>
-          </g>
-          <rect y="54" width="76" height="18" fill="#f3f5f8"/>
-          <circle cx="10" cy="63" r="6.8" fill="#0866ff"/>
-          <path fill="white" d="M5.8 62h1.7v4.5H5.8zm2.3 0q2-1.6 2-3.7c1.8-.4 1.9 1.5 1.2 3h2q1.2 0 .9 1.4l-.9 3q-.2.8-1.1.8h-4.1Z"/>
-          <circle cx="21" cy="63" r="7.1" fill="#fb3356" stroke="#fff" stroke-width="1.1"/>
-          <path d="M21 67C12.6 61 19 57.6 21 61.2 23 57.6 29.4 61 21 67Z" fill="white"/>
-          <rect x="31" y="56.5" width="42" height="13" rx="2.8" fill="#dfe4eb"/>
-          <text x="52" y="65.6" font-size="7.45" text-anchor="middle" fill="#151a23">Learn more</text>
-        </svg>
-      </div>
-      <div data-sample="results">
-        <svg viewBox="0 0 60 32" fill="#aac9ff">
-          <rect x="3" y="11" width="14" height="20" rx="3"/>
-          <rect x="23" y="1" width="14" height="30" rx="3" fill="#0fa86d"/>
-          <rect x="43" y="21" width="14" height="10" rx="3"/>
-        </svg>
-        <b>3 bookings</b>
-      </div>
-      <div data-sample="post">
-        <div class="post-photo"><img src="assets/optimized/kit-dog.webp" alt=""></div>
-        <svg viewBox="0 0 68 14" fill="none" stroke="#10131a" stroke-width="1.5" stroke-linejoin="round">
-          <path fill="#ff2c54" stroke="#ff2c54" d="M7 12C-5 5 4-1 7 4 10-1 19 5 7 12Z"/>
-          <path d="M19 12l1-3a5 5 0 1 1 2 2Z M57 2h8v10l-4-3-4 3Z"/>
-        </svg>
-      </div>
-      <div data-sample="reply">
-        <svg viewBox="0 0 30 12" fill="#1cc36a"><path d="M1 11 3 8C-4-3 20-2 13 8Q10 11 5 10Z"/><rect width="12" height="2" x="17" y="3" rx="1" fill="#becada"/><rect width="9" height="2" x="17" y="7" rx="1" fill="#becada"/></svg>
-        <span>Any spots?</span><b>Thu at 2?</b>
-      </div>
-      <div data-sample="page">
-        <svg viewBox="0 0 64 8" fill="#adb6c5">
-          <circle cx="4" cy="4" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="4" r="2"/>
-          <rect x="22" width="40" height="6" y="1" rx="3" fill="#e6ebf3"/>
-        </svg>
-        <img src="assets/optimized/technician.webp" alt=""><b>Book now</b>
-      </div>
-      <div data-sample="search">
-        <svg viewBox="0 0 64 16" fill="none" stroke-width="2.8">
-          <path stroke="#e94235" d="M2.7 5.5A6 6 0 0 1 12 3.5"/><path stroke="#fbbc05" d="M2.7 5.4Q1.3 8 2.7 10.6"/>
-          <path stroke="#34a853" d="M2.6 10.5A6 6 0 0 0 12 12.4"/><path stroke="#4285f4" d="M12 12.5Q14 11 14 8H8"/>
-          <rect x="18" y="2" width="45" height="12" rx="6" fill="#e7ecf3"/>
-          <path stroke="#7685a2" stroke-width="1.5" d="M58 11 56 9a2.5 2.5 0 1 0-.01.01"/>
-        </svg>
-        <b>AC tune-ups<br>in Temecula</b><i></i>
-      </div>
-      <div data-sample="prices">
-        <svg viewBox="0 0 16 51" stroke="white" stroke-width="1.5" fill="none">
-          <circle cx="8" cy="8" r="8" fill="#7768ea" stroke="none"/><path d="m4 10 4-5 4 5"/>
-          <circle cx="8" cy="26" r="8" fill="#fa8c39" stroke="none"/><path d="m4 26 4-3 4 3-4 3Z"/>
-          <circle cx="8" cy="44" r="7" fill="#139b99" stroke="none"/><path d="m4 45 3-4 2 3 2-2 2 3"/>
-        </svg>
-        <b>$69</b><b>$89</b><b>$75</b>
-      </div>
-    </div>
-  </div>
   <div class="mo-core" aria-hidden="true">
     <div class="mo-character">
       <img src="assets/optimized/mo.webp" alt="" width="800" height="800" fetchpriority="high" draggable="false">
       <i class="role-eyes"></i>
     </div>
     <b class="team-mark">Mo<span>.</span></b>
-    <span class="team-task">
-      <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m4.9 8.1 2 2.1 4.4-4.5"/></svg>
-      <span class="mo-speech">Let’s plan next month’s ads.</span>
-    </span>
   </div>
   <button class="team-start" data-agent="mo" type="button" aria-label="Mo — Watch him plan your campaign and organize the team" aria-haspopup="dialog" aria-controls="agent-preview"></button>
   <button class="specialist role-ads" data-agent="ads" type="button" aria-label="Ads — Image ads for Facebook and Instagram" aria-haspopup="dialog" aria-controls="agent-preview">
